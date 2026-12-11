@@ -1,0 +1,48 @@
+// Liste des résultats d'un listing : grille de cartes ou liste sur fond blanc.
+// Contrat de classes pour `components.listing_results()` (`components/listing.lua`).
+// Chaque résultat contient ses deux vues (`.ife-card`, `.ife-card-row`) : seule celle
+// de la vue choisie s'affiche.
+.ife-results {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    &__item {
+        min-width: 0;
+        &[hidden] {
+            display: none;
+        }
+    }
+    &--cards {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--ife-gutter);
+        .ife-card-row {
+            display: none;
+        }
+    }
+    &--list {
+        padding: 0 var(--ife-spacer-3);
+        background-color: var(--ife-blanc);
+        .ife-card {
+            display: none;
+        }
+        // Aucun résultat : pas de cadre blanc vide.
+        &:not(:has(.ife-results__item:not([hidden]))) {
+            display: none;
+        }
+    }
+}
+
+@include ife-below($ife-bp-sm) {
+    .ife-results--cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+// Vue liste entre le mobile et 1150 px : la colonne des résultats, à côté des filtres,
+// est trop étroite ; les lignes s'empilent comme sur mobile.
+@include ife-below($ife-bp-list) {
+    .ife-results--list .ife-card-row {
+        @include ife-card-row-stacked;
+    }
+}

@@ -1,0 +1,15 @@
+// Pastille de filtre : filtre actif qui n'est pas une catégorie (pays, mot-clé, auteur…).
+// Fond blanc arrondi, petites capitales. Bandeau Explorer (`band/explorer.js`).
+.ife-filter-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.3125rem;
+    padding: 0 var(--ife-spacer-3);
+    border-radius: 99px;
+    background-color: var(--ife-blanc);
+    color: var(--ife-primary);
+    @include ife-tag;
+    font-weight: 400;
+    text-transform: uppercase;
+    white-space: nowrap;
+}

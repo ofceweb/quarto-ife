@@ -1,0 +1,18 @@
+// Titres du texte d'une page de sous-site : un niveau plus bas que dans un article
+// (une partie est un h3, une sous-partie un h4…), sous le titre du contenu. Ils gardent
+// l'apparence de leur rôle dans un article (mixins de `default.scss`, ceux des h2, h3 et
+// h4 du site). Rôles posés par le filtre `subsite/structure.lua`.
+// Propre aux pages de sous-site : les articles et les autres pages n'ont pas ces classes.
+// Quarto recopie la classe du titre sur la `section` qui l'entoure : la règle ne vise que
+// les titres, sinon tout le texte de la partie prendrait leur style.
+:is(h1, h2, h3, h4, h5, h6).ife-heading--part {
+    @include ife-heading-part;
+}
+
+:is(h1, h2, h3, h4, h5, h6).ife-heading--subpart {
+    @include ife-heading-subpart;
+}
+
+:is(h1, h2, h3, h4, h5, h6).ife-heading--subsubpart {
+    @include ife-heading-subsubpart;
+}

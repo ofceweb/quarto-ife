@@ -2,16 +2,20 @@
 # Construit les fichiers communs de la bande, servis par le site sous /assets/,
 # à partir des sources de l'extension (docs/injection-bande.md) :
 #   - _extensions/ife/assets/ife-band.js, à partir de html/ife-band.js, où il
-#     place le fragment tiré de html/header.html et html/footer.html, avec
+#     place le fragment tiré de html/header.html et html/footer.html (menu et
+#     recherche de menu.yml), avec
 #     l'habillage IFE par défaut, et le bouton du menu de html/nav-toggle.js ;
 #   - _extensions/ife/assets/ife-band.css, à partir de sass/band.scss.
 # Il construit aussi la feuille des images des pages, livrée par la dépendance
 # ife-img de brand.lua :
-#   - _extensions/ife/ife-images.css, à partir de sass/ife-images.scss.
+#   - _extensions/ife/ife-images.css, à partir de sass/ife-images.scss ;
+# et les couleurs des catégories de contenu, avant les feuilles qui les emploient :
+#   - _extensions/ife/sass/base/_categories.scss, à partir de categories.yml
+#     (scripts/categories-scss.lua).
 # img/ et .htaccess sont des sources, écrites à la main.
 #
 # Usage, depuis la racine du dépôt :
-#   scripts/build-assets.sh          écrit les trois fichiers ;
+#   scripts/build-assets.sh          écrit les quatre fichiers ;
 #   scripts/build-assets.sh --check  échoue s'ils ne correspondent pas aux
 #                                    sources, ou si une image appelée par
 #                                    l'extension manque dans assets/img/.
@@ -42,12 +46,20 @@ fi
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
+# Catégories : le partiel est écrit avant de compiler les feuilles qui l'importent.
+quarto pandoc lua scripts/categories-scss.lua "$ext/categories.yml" > "$tmp/_categories.scss"
+if ! $check; then
+  cp "$tmp/_categories.scss" "$ext/sass/base/_categories.scss"
+fi
+
 # Fragment : un modèle minimal qui appelle les deux partials. Pandoc les
-# cherche dans le dossier du modèle. La bande injectée n'est servie que par
-# ife.eco, qui publie les images sous /assets/img/.
-cp "$ext/html/header.html" "$ext/html/footer.html" "$tmp/"
+# cherche dans le dossier du modèle.
+# L'en-tête appelle les partials du menu et de la recherche, remplis par les
+# métadonnées de menu.yml, comme au rendu des pages. La bande injectée n'est
+# servie que par ife.eco, qui publie les images sous /assets/img/.
+cp "$ext/html/header.html" "$ext/html/footer.html" "$ext/html/ife-nav.html" "$ext/html/ife-search.html" "$tmp/"
 printf '%s\n' '$header.html()$' '$footer.html()$' > "$tmp/band.html"
-echo "" | quarto pandoc -f markdown -t html --eol=lf -V ife-img=/assets/img --template "$tmp/band.html" -o "$tmp/fragment.html"
+echo "" | quarto pandoc -f markdown -t html --eol=lf --metadata-file "$ext/menu.yml" -V ife-img=/assets/img --template "$tmp/band.html" -o "$tmp/fragment.html"
 tr -d '\r' < "$tmp/fragment.html" > "$tmp/fragment.lf"
 
 # Le fragment entre dans une chaîne String.raw`…` du script : il ne doit
@@ -70,7 +82,7 @@ tr -d '\r' < "$ext/html/ife-band.js" \
 "$sass" --silence-deprecation=import --no-source-map --style=expanded "$ext/sass/band.scss" "$tmp/ife-band.css"
 "$sass" --silence-deprecation=import --no-source-map --style=expanded "$ext/sass/ife-images.scss" "$tmp/ife-images.css"
 
-# Contrôle des images (D16 de OP #4118) : toute image du format vit dans
+# Contrôle des images : toute image du format vit dans
 # assets/img/. Échoue si un fichier de l'extension appelle /www/ hors d'une
 # ligne de commentaire, ou si une image appelée par son chemin dans
 # l'extension manque dans assets/img/.
@@ -104,7 +116,7 @@ check_images() {
 
 if $check; then
   status=0
-  for f in "$out/ife-band.js" "$out/ife-band.css" "$ext/ife-images.css"; do
+  for f in "$out/ife-band.js" "$out/ife-band.css" "$ext/ife-images.css" "$ext/sass/base/_categories.scss"; do
     if ! diff -q --strip-trailing-cr "$tmp/$(basename "$f")" "$f" > /dev/null 2>&1; then
       echo "$f ne correspond pas aux sources : lancer scripts/build-assets.sh" >&2
       status=1
@@ -118,4 +130,4 @@ fi
 mkdir -p "$out"
 cp "$tmp/ife-band.js" "$tmp/ife-band.css" "$out/"
 cp "$tmp/ife-images.css" "$ext/"
-echo "Écrits : $out/ife-band.js, $out/ife-band.css, $ext/ife-images.css"
+echo "Écrits : $out/ife-band.js, $out/ife-band.css, $ext/ife-images.css, $ext/sass/base/_categories.scss"

@@ -1,0 +1,52 @@
+// Boîte : boîte grise bordée, coin coupé. Trois variantes de même apparence, qui ne
+// diffèrent que par leur titre et leur façon de s'écrire :
+//   .ife-box--abstract  résumé de l'article, shortcode `ife-article-abstract` ;
+//   .ife-box--tip       encadré, bloc Quarto `.callout-tip` (filtre `callouts.lua`) ;
+//   .ife-box--note      note, bloc Quarto `.callout-note` (filtre `callouts.lua`).
+// L'ancien bloc `.exergue` (article/exergue.lua) prend la même boîte, sans variante.
+// `.ife-box--collapsible` : repli par le script `box.js`, qui pose `.is-collapsed`.
+// Sans le script, la boîte reste ouverte.
+.ife-box {
+    margin-block: var(--ife-spacer-4);
+    color: var(--ife-primary);
+    &__box {
+        padding: var(--ife-spacer-3);
+        background-color: var(--ife-grey-light);
+        border: 1px solid var(--ife-primary);
+        @include ife-cut-corner(sm, var(--ife-primary));
+    }
+    // Le titre est un vrai titre de section (h2 à h6) ou, pour l'ancien `.exergue`, un
+    // `<p>` : même apparence quel que soit son niveau. La balise est nommée, car Quarto
+    // recopie la classe d'un titre sur la `section` qui l'entoure.
+    :is(h2, h3, h4, h5, h6, p).ife-box__title {
+        margin: 0;
+        @include ife-h2-sm;
+    }
+    &__body {
+        @include ife-text-base;
+        > :last-child {
+            margin-bottom: 0;
+        }
+    }
+    // Replié : un peu plus de deux lignes, fondues vers le bas.
+    &.is-collapsed &__body {
+        max-height: 3.375em;
+        overflow: hidden;
+        mask-image: linear-gradient(to bottom, #000, transparent);
+    }
+    // Bouton accroché sous la boîte, à gauche.
+    &__toggle {
+        cursor: pointer;
+    }
+}
+
+// Impression : tout le texte, sans bouton.
+@media print {
+    .ife-box.is-collapsed .ife-box__body {
+        max-height: none;
+        mask-image: none;
+    }
+    .ife-box__toggle {
+        display: none;
+    }
+}

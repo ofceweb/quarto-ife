@@ -1,0 +1,32 @@
+// Date de publication : icône stylo, « Publié le … », puis « - Màj : … » optionnel.
+// Contrat de classes pour `components.pub_date()` (`components/badges.lua`).
+// Police, couleur et marge haute viennent du bloc (`<bloc>__date`).
+.ife-pubdate {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ife-spacer-2);
+    // Icône décorative découpée par un masque SVG : elle prend la couleur du texte.
+    // Le masque est dans _img-pages.scss.
+    &__icon {
+        flex: none;
+        width: var(--ife-icon-size);
+        height: var(--ife-icon-size);
+        background-color: currentColor;
+    }
+    &__label {
+        font-weight: 600;
+    }
+    abbr[title] {
+        text-decoration: none;
+        cursor: inherit;
+    }
+}
+
+// Contraste élevé : le fond de l'icône serait remplacé par la couleur du fond.
+@media (forced-colors: active) {
+    .ife-pubdate__icon {
+        forced-color-adjust: none;
+        background-color: CanvasText;
+    }
+}

@@ -1,0 +1,55 @@
+// Bandeau de page personne : photo, nom (h1), fonction, description, mots-clés.
+// Contrat de classes pour `components.person_band()` (`components/bands.lua`).
+// Figma : composant `personne` du gabarit « Page personne ». Mêmes styles de texte
+// que la carte personne des résultats (`listing/_others.scss`), nom en grand titre.
+.ife-band-person {
+    color: var(--ife-primary);
+    &__inner {
+        display: flex;
+        align-items: center;
+        gap: var(--ife-spacer-4);
+    }
+    &__photo {
+        flex: none;
+        width: 12.5rem;
+        border: 4px solid var(--ife-blanc);
+        img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 200 / 181;
+            object-fit: cover;
+        }
+    }
+    &__content {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: var(--ife-spacer-3);
+        min-width: 0;
+    }
+    &__title {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        @include ife-h2-lg;
+        color: var(--ife-primary);
+    }
+    // Nom et fonction groupés : 8px entre eux, 16px avec le reste.
+    &__role {
+        margin: calc(var(--ife-spacer-2) - var(--ife-spacer-3)) 0 0;
+        @include ife-text-base-bold;
+    }
+    &__description {
+        margin: 0;
+        @include ife-text-base;
+        font-style: italic;
+    }
+}
+
+// Mobile : la photo passe au-dessus du texte.
+@include ife-below($ife-bp-sm) {
+    .ife-band-person__inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

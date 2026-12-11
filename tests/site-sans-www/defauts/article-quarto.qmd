@@ -1,0 +1,24 @@
+---
+title: "Article aux clés de Quarto"
+format:
+  ife-html:
+    toc: false
+# Un article écrit avec les seules clés standard de Quarto, sans bloc
+# `ife-article`. Il affiche son bandeau, ses informations et ses auteurs, avec un
+# seul h1, celui du bandeau (scripts/check-structure.py).
+date: "2026-11-19"
+author:
+  - name: "Prénom Nom"
+    affiliations: "OFCE"
+keywords: ["dette publique"]
+jel: "F13"
+abstract: "Résumé de l'article."
+---
+
+{{< ife-article-band >}}
+
+{{< ife-article-info >}}
+
+Texte de l'article.
+
+{{< ife-article-authors >}}

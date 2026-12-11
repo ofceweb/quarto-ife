@@ -1,0 +1,31 @@
+// Mobile : le header suit la page, et des bandes restent collées dessous en pleine
+// largeur, les unes sous les autres (menu d'un sous-site, sommaire d'un article,
+// filtres d'un listing). Tous disparaissent quand on descend et reviennent dès qu'on
+// remonte. Contrat : `components/sticky-bar.js`, qui pose les classes, les hauteurs et
+// la position de chaque bande (`--ife-sticky-top`).
+@include ife-below($ife-bp-nav) {
+    html.ife-has-sticky-bar {
+        header.ife-header:not(.is-open) {
+            position: sticky;
+            top: 0;
+            z-index: 1001;
+            transition: transform 0.2s;
+        }
+        .ife-sticky-bar {
+            position: sticky;
+            top: var(--ife-sticky-top, var(--ife-header-h, 0px));
+            z-index: 1000;
+            transition: top 0.2s;
+        }
+        &.ife-bars-hidden {
+            header.ife-header:not(.is-open) {
+                transform: translateY(-100%);
+            }
+            // Un `top` négatif ne cache la bande qu'une fois collée ; un `transform`
+            // la décalerait aussi avant, par-dessus ce qui la précède.
+            .ife-sticky-bar {
+                top: calc(-1 * var(--ife-bar-h, 0px));
+            }
+        }
+    }
+}

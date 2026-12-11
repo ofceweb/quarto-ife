@@ -1,0 +1,137 @@
+// Colonne d'actions d'un article : « Partage & Citation », « Télécharger »,
+// « Annexes et évènements ». Contrat de classes pour `components.article_actions()`
+// (`components/article.lua`) et son script `actions.js`.
+// Ordinateur : boutons pleine largeur, qui suivent le défilement à 16px du haut de
+// l'écran jusqu'à la fin de l'article. Mobile : barre fixée en bas de l'écran.
+.ife-actions {
+    position: sticky;
+    top: var(--ife-spacer-3);
+    &__list {
+        display: flex;
+        flex-direction: column;
+        gap: var(--ife-spacer-3);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+    &__item {
+        position: relative;
+        margin: 0;
+    }
+    &__btn {
+        justify-content: center;
+        width: 100%;
+        // Brouillon : bouton inactif, sans effet de survol.
+        &:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+    }
+    // Message de brouillon, au-dessus des boutons. À dessiner.
+    &__draft {
+        margin: 0 0 var(--ife-spacer-3);
+        color: var(--ife-ofce);
+        @include ife-text-base-bold;
+    }
+    &__chevron {
+        transition: transform 0.2s;
+        [aria-expanded="true"] > & {
+            transform: rotate(180deg);
+        }
+    }
+    // Icône de partage, blanche : noire quand le bouton s'évide au survol.
+    &__icon {
+        display: block;
+    }
+    &__item--share .ife-btn:hover &__icon {
+        filter: brightness(0);
+    }
+    // Formats de « Télécharger », dépliés sous le bouton.
+    &__formats {
+        display: flex;
+        flex-direction: column;
+        gap: var(--ife-spacer-2);
+        margin: var(--ife-spacer-2) 0 0;
+        padding: var(--ife-spacer-2) var(--ife-spacer-3);
+        border-left: 1px solid var(--ife-primary);
+        list-style: none;
+        @include ife-text-small;
+        a {
+            color: var(--ife-primary);
+            text-decoration: underline;
+            text-underline-offset: 0.2em;
+            &:hover {
+                text-decoration: none;
+            }
+        }
+    }
+}
+
+// Mobile : barre anthracite fixée en bas de l'écran. Télécharger et Partager en icônes
+// seules (nom accessible gardé en texte masqué), Annexes au milieu.
+@include ife-below($ife-bp-nav) {
+    .ife-actions {
+        position: fixed;
+        top: auto;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 1000;
+        padding: var(--ife-spacer-2) var(--ife-spacer-3);
+        background-color: var(--ife-primary);
+        &__list {
+            flex-direction: row;
+            gap: var(--ife-spacer-3);
+        }
+        &__item--download {
+            order: 1;
+        }
+        &__item--annexes {
+            order: 2;
+            flex: 1;
+        }
+        &__item--share {
+            order: 3;
+            margin-left: auto;
+        }
+        .ife-btn {
+            @include ife-btn-outline-light;
+        }
+        &__draft {
+            margin-bottom: var(--ife-spacer-2);
+            color: var(--ife-blanc);
+        }
+        &__item--download &__btn,
+        &__item--share &__btn {
+            width: 3rem;
+            height: 3rem;
+            padding: 0;
+        }
+        // Plusieurs formats : icône et chevron ; le bouton s'élargit pour garder de
+        // l'espace autour d'eux, à la même hauteur.
+        &__item--download &__btn:has(.bi-chevron-down) {
+            width: auto;
+            min-width: 3rem;
+            padding-inline: var(--ife-spacer-3);
+        }
+        &__item--download &__label,
+        &__item--share &__label {
+            @include visually-hidden;
+        }
+        // La liste des formats s'ouvre au-dessus de la barre.
+        &__formats {
+            position: absolute;
+            bottom: calc(100% + var(--ife-spacer-2));
+            left: 0;
+            min-width: 12rem;
+            margin: 0;
+            border: 1px solid var(--ife-primary);
+            background-color: var(--ife-blanc);
+        }
+    }
+    // La barre ne cache pas la fin de la page.
+    html.page-article body:has(.ife-actions) {
+        padding-bottom: 4rem;
+    }
+}

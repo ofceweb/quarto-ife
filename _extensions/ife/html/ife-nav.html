@@ -1,0 +1,40 @@
+    <nav class="ife-nav" aria-label="Menu principal">
+      <ul class="ife-nav__list">
+$for(ife-menu)$
+        <li class="ife-nav__item">
+          <button type="button" class="ife-btn ife-btn--menu-principal" aria-expanded="false" aria-controls="ife-subnav-$it.id$"><i class="bi bi-chevron-down" aria-hidden="true"></i>$it.label$</button>
+          <div class="ife-subnav ife-subnav--$it.id$" id="ife-subnav-$it.id$" hidden>
+            <div class="ife-subnav__inner">
+$if(it.intro)$
+              <p class="ife-subnav__intro">$it.intro$</p>
+$endif$
+$if(it.columns)$
+              <div class="ife-subnav__cols">
+$for(it.columns)$
+                <ul class="ife-subnav__col">
+$for(it.items)$
+                  <li><a class="ife-subnav__cat" href="$it.href$"$if(it.external)$ target="_blank" rel="noopener noreferrer"$endif$><span class="ife-badge ife-badge--$it.category$"><span class="ife-badge__label">$it.label$</span></span>$if(it.description)$<span class="ife-subnav__desc">$it.description$</span>$endif$$if(it.external)$<span class="visually-hidden"> (nouvelle fenêtre)</span>$endif$</a></li>
+$endfor$
+$if(it.link)$
+                  <li><a class="ife-subnav__link" href="$it.link.href$"$if(it.link.external)$ target="_blank" rel="noopener noreferrer"$endif$>$it.link.label$$if(it.link.external)$<span class="visually-hidden"> (nouvelle fenêtre)</span>$endif$</a></li>
+$endif$
+                </ul>
+$endfor$
+              </div>
+$endif$
+$if(it.more)$
+              <a class="ife-btn ife-btn--outline-dark ife-subnav__more" href="$it.more.href$"><i class="bi bi-arrow-right" aria-hidden="true"></i>$it.more.label$</a>
+$endif$
+$if(it.links)$
+              <ul class="ife-subnav__links">
+$for(it.links)$
+                <li><a class="ife-btn ife-btn--sous-menu" href="$it.href$"$if(it.external)$ target="_blank" rel="noopener noreferrer"$endif$>$it.label$$if(it.external)$<span class="visually-hidden"> (nouvelle fenêtre)</span>$endif$</a></li>
+$endfor$
+              </ul>
+$endif$
+            </div>
+          </div>
+        </li>
+$endfor$
+      </ul>
+    </nav>

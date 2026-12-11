@@ -1,0 +1,57 @@
+// Suggestions sous un champ de recherche, pendant la saisie.
+// Contrat de classes pour `components/suggestions.js`. Pas de maquette Figma : panneau
+// des listes à cocher des filtres (`ife-dropdown`), suggestion active en blanc sur fond
+// sombre.
+.ife-search:has(.ife-suggest) {
+    position: relative;
+}
+
+// Aligné à droite du champ, plus large que lui pour lire les titres.
+.ife-suggest {
+    position: absolute;
+    top: calc(100% + var(--ife-spacer-1));
+    right: -1px;
+    // Comme les sous-menus du header : au-dessus des blocs pleine largeur de Quarto
+    // (`column-screen`, z-index 998).
+    z-index: 1000;
+    box-sizing: border-box;
+    width: max(100%, 24rem);
+    max-width: calc(100vw - 2 * var(--ife-page-pad));
+    max-height: 22rem;
+    padding: var(--ife-spacer-2) 0;
+    color: var(--ife-primary);
+    @include ife-dropdown;
+    // Contour blanc : le panneau se détache quand il passe sur un bandeau sombre.
+    border: 1px solid var(--ife-blanc);
+    &[hidden] {
+        display: none;
+    }
+    &__group + &__group {
+        margin-top: var(--ife-spacer-2);
+        padding-top: var(--ife-spacer-2);
+        border-top: 1px solid var(--ife-grey-light);
+    }
+    &__label {
+        padding: var(--ife-spacer-1) 0.75rem;
+        color: var(--ife-grey-dark);
+        @include ife-text-small;
+    }
+    &__option {
+        padding: var(--ife-spacer-2) 0.75rem;
+        cursor: pointer;
+        @include ife-text-base;
+        &:hover,
+        &[aria-selected="true"] {
+            background-color: var(--ife-primary);
+            color: var(--ife-blanc);
+        }
+    }
+}
+
+// Mobile : la recherche occupe la largeur, le panneau aussi.
+@include ife-below($ife-bp-nav) {
+    .ife-suggest {
+        left: -1px;
+        width: auto;
+    }
+}

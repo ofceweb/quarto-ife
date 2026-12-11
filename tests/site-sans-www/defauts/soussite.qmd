@@ -1,0 +1,14 @@
+---
+title: "Page titrée avec un bandeau de sous-site"
+format:
+  ife-html:
+    toc: false
+ife-subsite:
+  title: "Prévisions"
+  author: "Département Analyse et Prévision"
+  date: "2026-07-27"
+---
+
+<!-- Une page avec `title` et un bandeau de sous-site n'a qu'un `<h1>`. -->
+
+{{< ife-band-subsite >}}

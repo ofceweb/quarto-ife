@@ -6,34 +6,81 @@
 @import "base/fonts";
 @import "base/content";
 
-// Components
-@import "components/skip-link";
-@import "components/badge";
-@import "components/button";
-@import "components/brand-button";
-@import "components/social";
-@import "components/keywords";
-@import "components/author";
-@import "components/pubdate";
-@import "components/band";
-@import "components/bandeauinformatif";
-@import "components/section-header";
-@import "components/section";
-@import "components/band-publication";
-@import "components/bandeauspecial";
-@import "components/alaune";
-@import "components/ecograph";
-@import "components/bandeaupublication";
-@import "components/outils";
-@import "components/actualite";
-@import "components/bandeaupresentation";
-@import "components/publications";
-@import "components/cookie-consent";
+// Composants, blocs et bandeaux. Les dossiers suivent ceux des shortcodes Lua (ife-website) :
+//   composants/  réutilisable partout, par catégorie du design system
+//                (boutons, etiquettes, icones, formulaires, bandeaux, cartes, article)
+//   home/        blocs propres à l'accueil
+//   bandeaux/    bandeaux pleine largeur posables sur toute page
+// L'ordre des imports compte : un bloc peut surcharger un composant importé avant lui.
+@import "layout/skip-link";
+@import "composants/etiquettes/badge";
+@import "composants/boutons/button";
+@import "composants/boutons/brand-button";
+@import "composants/icones/social";
+@import "composants/icones/chevron";
+@import "composants/formulaires/search";
+@import "composants/etiquettes/keywords";
+@import "composants/etiquettes/author";
+@import "composants/etiquettes/pubdate";
+@import "composants/bandeaux/band";
+@import "bandeaux/bandeauinformatif";
+@import "layout/section-header";
+@import "layout/section";
+@import "composants/bandeaux/band-publication";
+@import "composants/bandeaux/band-article";
+@import "composants/bandeaux/band-category";
+@import "composants/bandeaux/band-explorer";
+@import "composants/bandeaux/band-listing";
+@import "composants/bandeaux/band-rubrique";
+@import "composants/bandeaux/band-subsite";
+@import "composants/bandeaux/band-person";
+@import "composants/bandeaux/subsite-nav";
+@import "composants/soussite/indicators";
+@import "composants/soussite/data-actions";
+@import "composants/soussite/breadcrumb";
+@import "composants/soussite/headings";
+@import "composants/etiquettes/filter-chip";
+@import "composants/formulaires/filters";
+@import "composants/formulaires/suggestions";
+@import "composants/listing/pagination";
+@import "composants/listing/results";
+@import "composants/listing/others";
+@import "composants/listing/sections";
+@import "composants/article/article-info";
+@import "composants/article/article-authors";
+@import "composants/article/box";
+@import "composants/article/note";
+@import "composants/article/graph";
+@import "composants/article/links";
+@import "composants/article/share";
+@import "composants/article/free-text";
+@import "composants/article/modal";
+@import "composants/article/actions";
+@import "composants/article/toc";
+@import "bandeaux/bandeauspecial";
+@import "composants/cartes/card";
+@import "composants/cartes/card-row";
+@import "composants/cartes/related";
+@import "home/alaune";
+@import "bandeaux/ecograph";
+@import "bandeaux/bandeaupublication";
+@import "home/outils";
+@import "home/actualite";
+@import "bandeaux/bandeaupresentation";
+@import "home/publications";
+@import "layout/cookie-consent";
 
 // Layout
 @import "layout/page";
 @import "layout/header";
+@import "layout/sticky-bar";
+@import "layout/nav";
 @import "layout/footer";
 
 // Pages
 @import "pages/qui-sommes-nous";
+@import "pages/article";
+@import "pages/listing";
+@import "pages/subsite";
+@import "pages/marque";
+@import "pages/personne";

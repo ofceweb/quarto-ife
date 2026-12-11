@@ -1,0 +1,124 @@
+// Sommaire d'un article, dans la colonne de gauche. Contrat de classes pour le filtre
+// `article/toc.lua` et son script `toc.js`.
+// Ordinateur : titre puis intertitres, qui suivent le défilement à 16px du haut de l'écran.
+// L'entrée active (`aria-current`) est en gras, avec un trait à gauche.
+// Mobile : bande « ☰ Sommaire » sous le header, qui déplie la liste.
+.ife-toc {
+    position: sticky;
+    top: var(--ife-spacer-3);
+    display: flex;
+    flex-direction: column;
+    gap: var(--ife-spacer-3);
+    color: var(--ife-primary);
+    &__title {
+        margin: 0;
+        @include ife-h2-sm;
+    }
+    &__toggle {
+        display: none;
+    }
+    &__list {
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        a {
+            display: block;
+            padding: var(--ife-spacer-1) 0 var(--ife-spacer-1) var(--ife-spacer-2);
+            border-left: 1px solid transparent;
+            color: var(--ife-primary);
+            text-decoration: none;
+            @include ife-text-small;
+            &:hover {
+                text-decoration: underline;
+                text-underline-offset: 0.2em;
+            }
+            &[aria-current="true"] {
+                border-left-color: var(--ife-primary);
+                font-weight: 600;
+            }
+        }
+    }
+}
+
+// Fenêtre du sommaire : seulement sur mobile.
+.ife-toc__dialog:not([open]) {
+    display: none;
+}
+
+@include ife-below($ife-bp-nav) {
+    .ife-toc {
+        position: static;
+        gap: 0;
+        padding: var(--ife-spacer-3) var(--ife-page-pad);
+        background-color: var(--ife-grey-light);
+        &__title,
+        &__toggle {
+            display: none;
+        }
+        // Avec le script, la liste passe dans la fenêtre ; sans script, elle reste visible.
+        &.is-enhanced {
+            > .ife-toc__list {
+                display: none;
+            }
+            .ife-toc__toggle {
+                display: flex;
+            }
+        }
+        &__toggle {
+            align-items: center;
+            gap: var(--ife-spacer-2);
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: var(--ife-primary);
+            cursor: pointer;
+            @include ife-h2-sm;
+            i {
+                font-size: 1.875rem;
+                line-height: 1;
+            }
+        }
+        // Fenêtre plein écran, comme le menu du header : titre à gauche, croix à droite.
+        &__dialog {
+            box-sizing: border-box;
+            width: 100%;
+            max-width: none;
+            height: 100%;
+            max-height: none;
+            margin: 0;
+            padding: var(--ife-spacer-3) var(--ife-page-pad);
+            border: 0;
+            background-color: var(--ife-grey-light);
+            color: var(--ife-primary);
+            overscroll-behavior: contain;
+            &[open] {
+                display: flex;
+                flex-direction: column;
+                gap: var(--ife-spacer-4);
+            }
+        }
+        &__dialog-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--ife-spacer-3);
+        }
+        &__dialog-title {
+            margin: 0;
+            @include ife-h2-sm;
+        }
+        &__dialog &__list a {
+            padding-block: var(--ife-spacer-2);
+            @include ife-text-base;
+            &[aria-current="true"] {
+                font-weight: 600;
+            }
+        }
+    }
+    // Fenêtre ouverte : la page ne défile plus derrière.
+    html:has(.ife-toc__dialog[open]) {
+        overflow: hidden;
+    }
+}

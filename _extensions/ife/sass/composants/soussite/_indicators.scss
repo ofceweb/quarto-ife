@@ -1,0 +1,61 @@
+// Indicateurs chiffrés d'un sous-site (Figma « indicateur ») : cartes de couleur côte à
+// côte, icône et intitulé en haut, valeur en grand dessous. Quatre couleurs : CEPII,
+// OFCE, anthracite (texte blanc) et gris clair (texte anthracite).
+// Contrat de classes pour `components.indicators()` (`components/subsite.lua`).
+.ife-indicators {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+    gap: var(--ife-spacer-2);
+    margin: 0;
+}
+
+.ife-indicator {
+    --ife-indicator-bg: var(--ife-primary);
+    --ife-indicator-color: var(--ife-blanc);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ife-spacer-4);
+    padding: var(--ife-spacer-3);
+    background-color: var(--ife-indicator-bg);
+    color: var(--ife-indicator-color);
+    text-align: center;
+    &--cepii {
+        --ife-indicator-bg: var(--ife-cepii);
+    }
+    &--ofce {
+        --ife-indicator-bg: var(--ife-ofce);
+    }
+    &--clair {
+        --ife-indicator-bg: var(--ife-grey-light);
+        --ife-indicator-color: var(--ife-primary);
+    }
+    // Icône à gauche, intitulé centré dans la place qui reste.
+    &__label {
+        display: flex;
+        align-items: flex-start;
+        width: 100%;
+        @include ife-h3-sm;
+        i {
+            flex: none;
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+        span {
+            flex: 1;
+            padding: 0 var(--ife-spacer-3) 0 var(--ife-spacer-1);
+        }
+    }
+    &__value {
+        margin: 0;
+        font-family: var(--ife-font-body);
+        font-size: 2.25rem;
+        font-weight: 600;
+        line-height: 1.875rem;
+    }
+    // Valeur en mots (« Activité ») ou date : plus petite.
+    &--text &__value {
+        font-size: var(--ife-fs-lg);
+    }
+}

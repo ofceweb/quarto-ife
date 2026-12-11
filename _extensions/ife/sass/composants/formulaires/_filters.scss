@@ -1,0 +1,253 @@
+// Filtres d'un listing : champs, bouton « Filtrer », choix de la vue.
+// Contrat de classes pour `components.listing_filters()` (`components/filters.lua`)
+// et son script `listing/filters.js`.
+// Ordinateur : colonne de la page (`__panel`). Mobile : bouton « Filtres » qui ouvre la
+// même colonne dans une fenêtre plein écran (`__dialog`), croix à droite, comme le menu.
+.ife-filters {
+    color: var(--ife-primary);
+    // Cible d'un lien d'évitement : le focus s'y pose sans contour, le Tab suivant
+    // va au premier élément de la colonne.
+    &:focus {
+        outline: 0;
+        box-shadow: none;
+    }
+    // Au focus, le lien d'évitement s'écarte du titre « Filtres ».
+    &__skip:focus {
+        margin-bottom: var(--ife-spacer-3);
+    }
+    // `&__open` et `&__open-icon`.
+    &__open {
+        @include ife-open-button;
+    }
+    &__panel {
+        display: flex;
+        flex-direction: column;
+        gap: var(--ife-spacer-3);
+        &[hidden] {
+            display: none;
+        }
+    }
+    &__dialog {
+        box-sizing: border-box;
+        margin: 0;
+        border: 0;
+        color: inherit;
+        &:modal {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            max-height: none;
+            padding: var(--ife-spacer-3) var(--ife-page-pad);
+            background-color: var(--ife-grey-light);
+            overflow-y: auto;
+            overscroll-behavior: contain;
+        }
+    }
+    &__head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--ife-spacer-3);
+    }
+    &__title {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        @include ife-h2-sm;
+    }
+    // « Réinitialiser » : discret, centré sous « Filtrer », visible tant qu'un filtre est
+    // appliqué. Même allure que « Vision carte / Vision liste ».
+    &__reset {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--ife-spacer-1);
+        align-self: center;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--ife-primary);
+        cursor: pointer;
+        @include ife-text-small;
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+        &:hover {
+            text-decoration: none;
+        }
+        &[hidden] {
+            display: none;
+        }
+    }
+    // Le bouton reprend le style du bouton de menu, affiché sous $ife-bp-menu : on le
+    // masque tant que la colonne n'est pas une fenêtre.
+    &__close[hidden] {
+        display: none;
+    }
+    // 12px entre deux champs : la colonne reste aérée sans trop défiler.
+    &__form {
+        display: flex;
+        flex-direction: column;
+        gap: calc(var(--ife-spacer-2) + var(--ife-spacer-1));
+    }
+    &__submit {
+        justify-content: center;
+        width: 100%;
+    }
+    // Bouton « Toutes nos publications » (Ecograph, blog) : sous la vue, après un filet.
+    &__views {
+        display: flex;
+        gap: var(--ife-spacer-3);
+        button {
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: var(--ife-primary);
+            cursor: pointer;
+            @include ife-text-base;
+            text-underline-offset: 0.2em;
+            &[aria-pressed="true"],
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+}
+
+// Hauteur des champs : 36px à la souris, 40px au doigt (zone plus sûre à toucher).
+.ife-filters {
+    --ife-field-height: 2.25rem;
+}
+
+// Mobile : bande « Filtres » aux mêmes marges que la bande du sommaire d'un article.
+@include ife-below($ife-bp-nav) {
+    .ife-filters .ife-filters__skip {
+        display: none;
+    }
+    .ife-filters {
+        --ife-field-height: 2.5rem;
+        padding: var(--ife-spacer-3) var(--ife-page-pad);
+        background-color: var(--ife-grey-light);
+    }
+}
+
+// Champ de formulaire : libellé au-dessus, champ blanc arrondi.
+.ife-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ife-spacer-1);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    &__label {
+        margin: 0;
+        padding: 0;
+        @include ife-text-small;
+        line-height: 1.3;
+    }
+    // Période : « Du » et « Au » côte à côte, libellé au-dessus de chaque champ.
+    // Trop serrés pour afficher la date, ils passent l'un sous l'autre.
+    &__pair {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--ife-spacer-2);
+    }
+    &__col {
+        display: flex;
+        flex: 1 1 8rem;
+        flex-direction: column;
+        gap: var(--ife-spacer-1);
+        min-width: 0;
+    }
+    &__sublabel {
+        @include ife-text-small;
+    }
+    &__input {
+        box-sizing: border-box;
+        width: 100%;
+        min-width: 0;
+        height: var(--ife-field-height);
+        padding: 0 var(--ife-spacer-2);
+        border: 0;
+        border-radius: var(--ife-radius-field);
+        background-color: var(--ife-blanc);
+        color: var(--ife-primary);
+        @include ife-text-base;
+    }
+}
+
+// Choix multiple à l'allure de liste déroulante : bouton, puis cases à cocher qui
+// s'ouvrent par-dessus les champs suivants.
+.ife-field--choices {
+    position: relative;
+}
+
+.ife-select {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ife-spacer-2);
+    width: 100%;
+    height: var(--ife-field-height);
+    padding: 0 0.75rem;
+    border: 0;
+    border-radius: var(--ife-radius-field);
+    background-color: var(--ife-blanc);
+    color: var(--ife-primary);
+    text-align: start;
+    cursor: pointer;
+    @include ife-text-base;
+    // Chevron qui se retourne à l'ouverture : `icones/_chevron.scss`.
+    &__value {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    &__options {
+        position: absolute;
+        top: calc(100% + var(--ife-spacer-1));
+        right: 0;
+        left: 0;
+        z-index: 10;
+        max-height: 15rem;
+        margin: 0;
+        padding: var(--ife-spacer-2) 0;
+        @include ife-dropdown;
+        &[hidden] {
+            display: none;
+        }
+        ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        // Toute la ligne est cliquable. Survol ou focus clavier : blanc sur fond sombre,
+        // comme une suggestion de recherche active.
+        label {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--ife-spacer-2);
+            padding: var(--ife-spacer-1) 0.75rem;
+            cursor: pointer;
+            @include ife-text-small;
+            &:hover,
+            &:has(input:focus-visible) {
+                background-color: var(--ife-primary);
+                color: var(--ife-blanc);
+                input {
+                    accent-color: var(--ife-blanc);
+                }
+            }
+        }
+        input {
+            flex: none;
+            margin: 0.2em 0 0;
+            accent-color: var(--ife-primary);
+            cursor: pointer;
+            &:focus-visible {
+                outline: 0;
+            }
+        }
+    }
+}

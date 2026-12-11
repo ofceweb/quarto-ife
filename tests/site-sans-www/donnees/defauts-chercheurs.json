@@ -1,0 +1,7 @@
+{ "items": [
+  { "kind": "personne", "title": "Anne Martin", "last_name": "Martin", "role": "Économiste", "image": "https://www.ofce.fr/images/martin.jpg" },
+  { "kind": "personne", "title": "Šimić Ivana", "last_name": "Šimić", "role": "Économiste" },
+  { "kind": "personne", "title": "José Álvarez", "last_name": "Álvarez", "role": "Économiste" },
+  { "kind": "personne", "title": "Paul Bernard", "last_name": "Bernard", "role": "Économiste" },
+  { "kind": "personne", "title": "Fiche sans nom", "role": "Économiste" }
+] }

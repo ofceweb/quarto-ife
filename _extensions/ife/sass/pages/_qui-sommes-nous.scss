@@ -11,9 +11,9 @@ html.page-qui-sommes-nous {
         padding: 0 !important;
         border-left: none !important;
     }
-    // Les pages légales partagent cette page-class sans le bloc `.qui-sommes-nous-body` : la carte se pose sur `#quarto-content`.
-    #quarto-content:not(:has(.qui-sommes-nous-body)),
-    .qui-sommes-nous-body {
+    // Les pages légales partagent cette page-class sans le bloc `.ife-about-body` : la carte se pose sur `#quarto-content`.
+    #quarto-content:not(:has(.ife-about-body)),
+    .ife-about-body {
         padding-block: var(--ife-spacer-5);
         padding-inline: var(--ife-page-pad);
         background-color: var(--ife-blanc);
@@ -26,7 +26,7 @@ html.page-qui-sommes-nous {
         }
     }
     // Les bandeaux `column-screen` passent `main` en grille : la carte reprend toute la largeur.
-    .qui-sommes-nous-body {
+    .ife-about-body {
         grid-column: screen-start / screen-end;
         // Sans bordure : inutile de redessiner le trait diagonal.
         @include ife-cut-corner(lg);

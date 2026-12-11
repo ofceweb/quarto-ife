@@ -1,0 +1,146 @@
+// Page article : fond gris, zone à trois colonnes, puis deux bandes pleine largeur.
+// Ciblée par `page-class: page-article` dans le front matter du .qmd.
+// Colonnes de la maquette (1280px) : sommaire 228px, article 680px, actions 228px.
+html.page-article {
+    body {
+        background-color: var(--ife-grey-light);
+    }
+    #quarto-content {
+        display: block;
+    }
+}
+
+// Zone de l'article : sommaire à gauche, article sur fond blanc au centre, actions à droite.
+// Pleine largeur comme `column-screen`, sans la classe : Quarto la retirerait
+// de la zone pour la descendre sur les figures de l'article.
+.ife-article {
+    grid-column: screen-start / screen-end;
+    margin: 0;
+    &__inner {
+        display: grid;
+        grid-template-columns: minmax(0, 228fr) minmax(0, 680fr) minmax(0, 228fr);
+        align-items: start;
+        gap: var(--ife-gutter);
+        box-sizing: border-box;
+        max-width: var(--ife-page-max);
+        margin-inline: auto;
+        padding: var(--ife-spacer-5) var(--ife-page-pad);
+    }
+    // Toute la hauteur de l'article : le sommaire y suit le défilement.
+    &__start {
+        grid-column: 1;
+        align-self: stretch;
+    }
+    &__main {
+        grid-column: 2;
+        display: flex;
+        flex-direction: column;
+        gap: var(--ife-spacer-5);
+        padding: var(--ife-spacer-4);
+        background-color: var(--ife-blanc);
+        // Coin coupé en bas à droite, comme la carte de « Qui sommes-nous » (maquette
+        // « Gabarit — Page article »).
+        @include ife-cut-corner(lg);
+        // L'espace entre les blocs de l'article vient du `gap`.
+        > * {
+            margin-block: 0;
+        }
+    }
+    // Toute la hauteur de l'article : la colonne d'actions y suit le défilement.
+    &__end {
+        grid-column: 3;
+        align-self: stretch;
+    }
+    // Sous le contenu (sous-site) : rubriques précédente et suivante.
+    &__nav {
+        grid-column: 2;
+    }
+}
+
+// Rubrique précédente à gauche, suivante à droite ; la suivante reste à droite seule.
+// Le titre de la rubrique est écrit sous chaque bouton, aligné sur lui.
+.ife-rubriques {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--ife-spacer-3);
+    &__item {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--ife-spacer-1);
+        &--next {
+            align-items: flex-end;
+            margin-left: auto;
+            text-align: end;
+        }
+    }
+    &__title {
+        margin: 0;
+        @include ife-text-small;
+        color: var(--ife-primary);
+    }
+}
+
+// Fin d'article : auteurs, Partager et champ libre se suivent de près (16px, Figma).
+// Le `gap` de la colonne (48px) est réduit quand ces blocs sont voisins.
+.ife-article__main > :is(.ife-article-authors, .ife-share) + :is(.ife-share, .ife-free-text) {
+    margin-top: calc(var(--ife-spacer-3) - var(--ife-spacer-5));
+}
+
+// Sans sommaire (`toc: false`) : le fond blanc couvre aussi la colonne de gauche,
+// mais le texte garde la largeur qu'il a avec sommaire, centré.
+// Marge = (colonne sommaire + gouttière) / 2 ; la colonne sommaire vaut 228/908
+// de la zone moins la gouttière.
+@media (min-width: $ife-bp-nav) {
+    .ife-article__inner:not(:has(.ife-toc)) {
+        .ife-article__start {
+            display: none;
+        }
+        .ife-article__main,
+        .ife-article__nav {
+            grid-column: 1 / 3;
+            padding-inline: calc(
+                (100% - var(--ife-gutter)) * 228 / 908 / 2 + var(--ife-gutter) / 2 + var(--ife-spacer-4)
+            );
+        }
+    }
+}
+
+// Mobile : les colonnes s'empilent (sommaire, article, actions).
+@include ife-below($ife-bp-nav) {
+    .ife-article__inner {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .ife-article__start,
+    .ife-article__main,
+    .ife-article__end,
+    .ife-article__nav {
+        grid-column: auto;
+    }
+    .ife-article__start:not(:has(.ife-toc)) {
+        display: none;
+    }
+    // La bande du sommaire, en pleine largeur, suit directement la barre de date. Elle
+    // reste collée sous le header, et les deux se masquent au défilement
+    // (`layout/_sticky-bar.scss`).
+    html.page-article:has(.ife-toc) {
+        scroll-padding-top: var(--ife-spacer-5);
+        .ife-article__inner {
+            padding-top: 0;
+        }
+        .ife-article__start {
+            margin-inline: calc(-1 * var(--ife-page-pad));
+        }
+    }
+}
+
+// Liens d'évitement des colonnes (article/skip-links.lua) : au focus, 16px les séparent
+// de ce qui suit (sommaire, contenu, actions).
+.ife-article__start,
+.ife-article__main,
+.ife-article__end {
+    > .ife-skip-inline:focus {
+        margin-bottom: var(--ife-spacer-3);
+    }
+}

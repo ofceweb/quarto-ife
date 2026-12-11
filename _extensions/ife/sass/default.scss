@@ -24,21 +24,16 @@ $ife-primary: #29242F;
 $ife-bg-primary: #29242F;
 $ife-blanc: #FFFFFF;
 $ife-grey-light: #E3E2E4;
+$ife-grey-dark: #4C4851;
 $ife-ofce: #7D0000;
 $ife-cepii: #21606E;
 $ife-primary-opacity-85: rgba($ife-primary, 0.85);
 
-// Catégories de contenu : couleurs décoratives de la barre du badge.
-// `default` couvre toute catégorie absente de la liste.
-$ife-category-default: #8D4B9C;
-$ife-category-blog: #96DCF8;
-$ife-category-ecograph: #44C0C7;
-$ife-category-prevision: #AAC044;
-$ife-category-lettre: #21606E;
-$ife-category-policy: #7EA415;
-$ife-category-working: #EF4622;
-$ife-category-revue: #7D0000;
-$ife-category-rapport: #E39A14;
+// Catégories de contenu : couleurs décoratives de la barre du badge, écrites dans
+// ife/categories.yml (`$ife-category-colors`, `$ife-categories`).
+// `default` (anthracite) couvre toute catégorie absente de la liste.
+$ife-category-default: $ife-primary;
+@import "base/categories";
 
 // Voile : primary à 72 %, lisibilité du texte blanc sur les photos des bandeaux.
 $ife-voile: rgba($ife-primary, 0.72);
@@ -60,6 +55,12 @@ $ife-page-max: 1280px;
 $ife-header-height: 119px;
 $ife-bp-nav: 900px;
 $ife-bp-sm: 600px;
+// Header et menu principal : burger en dessous. Dépend de la longueur des libellés
+// de `ife-menu` (menu.yml) : le header desktop a besoin d'environ 1100px.
+$ife-bp-menu: 1120px;
+// Listing : sous ce seuil, la colonne des résultats est trop étroite pour les trois
+// colonnes d'une ligne de publication, qui s'empilent comme sur mobile.
+$ife-bp-list: 1150px;
 
 // Bootstrap / Quarto mapping
 $font-size-root: 100%;
@@ -111,6 +112,66 @@ $callout-color-tip: $ife-grey-light;
     color: var(--ife-blanc);
 }
 
+// Ligne de publication empilée (`.ife-card-row`) : méta, titre et source l'un sous
+// l'autre. Mobile (`_card-row.scss`) et listing étroit (`_results.scss`).
+@mixin ife-card-row-stacked {
+    grid-template-columns: 1fr;
+    gap: var(--ife-spacer-3);
+    .ife-card-row__meta,
+    .ife-card-row__body,
+    .ife-card-row__aside {
+        grid-column: auto;
+    }
+}
+
+// Bouton qui ouvre un panneau sur mobile : icône dans un carré bordé, puis libellé
+// (« Filtres » d'un listing, « Menu Prévisions » d'un sous-site).
+@mixin ife-open-button {
+    display: flex;
+    align-items: center;
+    gap: var(--ife-spacer-3);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ife-primary);
+    cursor: pointer;
+    @include ife-h2-sm;
+    &[hidden] {
+        display: none;
+    }
+    &-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        border: 1px solid var(--ife-primary);
+        i {
+            font-size: calc(var(--ife-icon-size) * 1.5);
+            line-height: 1;
+        }
+    }
+}
+
+// Titres du texte, par rôle : partie, sous-partie, sous-sous-partie. Apparence des h2,
+// h3 et h4 du site (`base/_fonts.scss`), réutilisée par les pages de sous-site, où ces
+// titres sont un ou deux niveaux plus bas (`composants/soussite/_headings.scss`).
+@mixin ife-heading-part {
+    margin-top: var(--ife-spacer-3);
+    margin-bottom: var(--ife-spacer-2);
+    @include ife-h2-sm;
+}
+
+@mixin ife-heading-subpart {
+    margin-top: var(--ife-spacer-2);
+    @include ife-h3-sm;
+}
+
+@mixin ife-heading-subsubpart {
+    margin-top: var(--ife-spacer-2);
+    font-size: var(--ife-fs-h4);
+}
+
 // Coin coupé en diagonale en bas à droite : `@include ife-cut-corner(sm|lg, $border-color)`.
 // Biseau natif (corner-shape) quand il est supporté : la bordure et le focus suivent la diagonale.
 // Sinon clip-path, qui coupe aussi la bordure : si $border-color est fourni (bordure de 1px),
@@ -157,8 +218,102 @@ $callout-color-tip: $ife-grey-light;
     }
 }
 
+// Croix de fermeture d'une fenêtre : zone cliquable de 32px dans le coin, icône de 16px.
+@mixin ife-close-button {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ife-primary);
+    cursor: pointer;
+    i {
+        font-size: var(--ife-icon-size);
+        line-height: 1;
+    }
+    &:focus-visible {
+        outline: 2px solid var(--ife-primary);
+        outline-offset: -4px;
+        box-shadow: none;
+    }
+}
+
+// Bouton contour clair : fond anthracite translucide, bord et texte blancs, qui
+// s'inverse au survol. Sur fond sombre ou image (`.ife-btn--outline-light`, barre d'actions mobile).
+@mixin ife-btn-outline-light {
+    background-color: var(--ife-primary-opacity-85);
+    border-color: var(--ife-blanc);
+    color: var(--ife-blanc);
+    &:link,
+    &:visited {
+        color: var(--ife-blanc);
+    }
+    &:hover {
+        background-color: var(--ife-blanc);
+        color: var(--ife-primary);
+        img {
+            filter: brightness(0);
+        }
+    }
+    // Focus clavier distinct du survol : anneau blanc détaché du bouton (RGAA 10.7).
+    &:focus-visible {
+        outline: 2px solid var(--ife-blanc);
+        outline-offset: 4px;
+        box-shadow: none;
+    }
+}
+
+// Panneau gris à bord blanc de 10px et coin coupé : fenêtre de note, bloc Partager.
+@mixin ife-panel {
+    box-sizing: border-box;
+    border: 10px solid var(--ife-blanc);
+    background-color: var(--ife-grey-light);
+    color: var(--ife-primary);
+    @include ife-cut-corner(sm);
+}
+
+// Panneau déroulant sous un champ : liste à cocher d'un filtre, suggestions de recherche.
+@mixin ife-dropdown {
+    border: 0;
+    border-radius: var(--ife-radius-field);
+    background-color: var(--ife-blanc);
+    box-shadow: 0 var(--ife-spacer-1) var(--ife-spacer-3) rgba($ife-primary, 0.25);
+    overflow-y: auto;
+}
+
+// Modificateurs `&--<clé>` qui règlent `--ife-category-color` (badge, bandeau d'article).
+@mixin ife-category-modifiers {
+    @each $key in $ife-categories {
+        &--#{$key} {
+            --ife-category-color: var(--ife-category-#{$key});
+        }
+    }
+}
+
 // Styles de texte du design system IFE, un par style Figma.
 // Les tailles lisent --ife-fs-*, qui changent sous $ife-bp-nav.
+// Titre h1 par défaut du site.
+@mixin ife-h1-lg {
+    font-family: var(--ife-font-title);
+    font-size: var(--ife-fs-h1-lg);
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+// Petit titre h1 : titre d'un article, dans son bandeau.
+@mixin ife-h1-sm {
+    font-family: var(--ife-font-title);
+    font-size: var(--ife-fs-h1-sm);
+    font-weight: 600;
+    line-height: 1.3;
+}
+
 // Grand titre de section, réservé aux blocs de la page d'accueil.
 @mixin ife-h2-lg {
     font-family: var(--ife-font-title);
@@ -236,6 +391,22 @@ $callout-color-tip: $ife-grey-light;
 @mixin ife-category {
     font-family: var(--ife-font-body);
     font-size: var(--ife-fs-category);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+// Entrées du menu principal du header (style Figma `Heading/Menu`).
+@mixin ife-menu {
+    font-family: var(--ife-font-title);
+    font-size: var(--ife-fs-base);
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+// Entrées des sous-menus (style Figma `Contenu spécifique/sous-menu`).
+@mixin ife-sous-menu {
+    font-family: var(--ife-font-body);
+    font-size: var(--ife-fs-sm);
     font-weight: 600;
     line-height: 1.2;
 }

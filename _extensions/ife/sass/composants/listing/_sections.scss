@@ -1,0 +1,33 @@
+// Sections de résultats d'un listing : titre facultatif, puis la liste de cartes
+// (`_results.scss` pour les publications, `_others.scss` pour les autres résultats).
+// Contrat de classes pour `components.listing_section()` (`components/listing.lua`).
+// Maquette « Listes » : Gouvernance (sections par groupe), Chercheurs (sections A, B…).
+.ife-listing__section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ife-spacer-3);
+    min-width: 0;
+    // Section vide après filtrage (`listing/list.js`) : `display` ne doit pas l'afficher.
+    &[hidden] {
+        display: none;
+    }
+}
+
+// Bloc des sections sans en-tête de résultats (Gouvernance, Chercheurs) : cible des liens
+// d'évitement. Le focus s'y pose sans contour, le Tab suivant va à la première carte.
+.ife-listing__sections {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ife-spacer-3);
+    &:focus {
+        outline: 0;
+        box-shadow: none;
+    }
+}
+
+// Sections par groupe (Gouvernance) : 48px entre la fin d'une section et le titre de la
+// suivante, gap de la colonne compris. Les sections par lettre (Chercheurs) se suivent
+// au gap de la colonne.
+.ife-listing__section:not(.ife-listing__others, .ife-listing__section--letter) + .ife-listing__section:not(.ife-listing__others, .ife-listing__section--letter) {
+    margin-top: calc(var(--ife-spacer-5) - var(--ife-spacer-3));
+}

@@ -1,0 +1,52 @@
+// À la une : grille 3 puis 4 de cartes de publication (`_card.scss`).
+// Contrat de classes pour le shortcode `ife-home-featured` (ife-website).
+.column-screen-inset-shaded:has(.alaune),
+.ife-section-block:has(.alaune) {
+    background-color: var(--ife-grey-light);
+}
+
+.alaune {
+    color: var(--ife-primary);
+    &__grid {
+        display: flex;
+        flex-direction: column;
+        gap: var(--ife-gutter);
+    }
+    &__row {
+        display: grid;
+        gap: var(--ife-gutter);
+        align-items: stretch;
+        &--featured {
+            grid-template-columns: minmax(0, 508fr) minmax(0, 314fr) minmax(0, 314fr);
+        }
+        &--compact {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+    }
+    // Première carte : image plus haute.
+    &__row--featured > .ife-card:first-child .ife-card__media img {
+        max-height: 14rem;
+    }
+}
+
+@include ife-below($ife-bp-nav) {
+    .alaune__row--featured {
+        grid-template-columns: 1fr 1fr;
+        > .ife-card:first-child {
+            grid-column: 1 / -1;
+        }
+    }
+    .alaune__row--compact {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@include ife-below($ife-bp-sm) {
+    .alaune__row--featured,
+    .alaune__row--compact {
+        grid-template-columns: 1fr;
+    }
+    .alaune__row--featured > .ife-card:first-child {
+        grid-column: auto;
+    }
+}

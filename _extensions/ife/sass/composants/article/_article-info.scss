@@ -1,0 +1,27 @@
+// Barre d'informations d'un article, sous son bandeau : type et source à gauche, date à droite.
+// Contrat de classes pour `components.article_info()` (`components/article.lua`).
+.ife-article-info {
+    background-color: var(--ife-blanc);
+    color: var(--ife-primary);
+    &__inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--ife-spacer-3);
+        box-sizing: border-box;
+        max-width: var(--ife-page-max);
+        margin-inline: auto;
+        padding: var(--ife-spacer-3) var(--ife-page-pad);
+    }
+    &__labels {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--ife-spacer-2);
+    }
+    &__date {
+        margin: 0;
+        @include ife-date;
+    }
+}

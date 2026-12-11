@@ -3,11 +3,21 @@ a {
     text-decoration: none;
 }
 
-// Lien dans le texte : souligné, la couleur seule ne le distingue pas (RGAA 10.6).
-main p a,
-main li a {
+// Lien dans le texte courant, partout sur le site (contenu de la page et fenêtres,
+// entrées de bibliographie comprises) :
+// souligné, la couleur seule ne le distingue pas (RGAA 10.6). Le soulignement
+// disparaît au survol. Au focus clavier : le contour du site (:focus-visible ci-dessous).
+// :where() ne compte pas dans la priorité CSS : un composant qui a sa propre règle
+// (auteurs, mots-clés, boutons, menu, cartes) la garde.
+// Quarto retire le soulignement des appels de citation, « (Amiti et al. 2019) » :
+// `.citation a` le rétablit.
+:where(main, dialog) :where(p, li, dd, td, th, figcaption, blockquote, .csl-entry) a,
+.citation a {
     text-decoration: underline;
     text-underline-offset: 0.2em;
+    &:hover {
+        text-decoration: none;
+    }
 }
 
 // Focus à deux couleurs (WCAG C40) : anneau blanc collé à l'élément, anneau anthracite autour.
@@ -25,12 +35,6 @@ main li a {
     opacity: 1;
 }
 
-// Pas d'icône de lien externe Quarto sur les boutons ni dans le header et le footer.
-.ife-btn.external::after,
-.ife-chrome a.external::after {
-    content: none;
-}
-
 .table {
     font-size: var(--ife-fs-sm) !important;
     text-align: start;
@@ -44,8 +48,9 @@ caption,
 figcaption.quarto-float-caption {
     color: var(--ife-primary) !important;
     text-align: start !important;
-    font-size: var(--ife-fs-base) !important;
+    font-size: var(--ife-fs-sm) !important;
     font-weight: 600 !important;
+    line-height: 1.5;
     margin-bottom: var(--ife-spacer-2);
 }
 

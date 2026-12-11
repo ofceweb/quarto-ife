@@ -1,0 +1,39 @@
+// Bandeau d'un sous-site (Prévision, Nowcast), en haut de page : nom du sous-site (h1),
+// service qui le publie, dates. Contenu des bandeaux de publication
+// (`_band-publication.scss`) avec le filet de couleur de la catégorie
+// (`_band-category.scss`). Contrat de classes pour `components.subsite_band()`.
+.ife-band-subsite {
+    @include ife-band-publication;
+    .ife-band__media::after {
+        background: var(--ife-band-gradient);
+    }
+    // Titre de la page, à la taille d'un grand titre de section (maquette).
+    &__title {
+        @include ife-h2-lg;
+    }
+    // Service : sous le titre, la date dessous (maquette : 24px, puis 16px).
+    &__author {
+        margin-top: var(--ife-spacer-4);
+    }
+    &__date {
+        margin-top: var(--ife-spacer-3);
+    }
+}
+
+// Mobile : le filet reste à gauche, comme dans la maquette (les autres bandeaux le
+// passent en haut).
+@include ife-below($ife-bp-nav) {
+    .ife-band-subsite.ife-band-category {
+        &::before {
+            inset: 0 auto 0 0;
+            width: var(--ife-spacer-3);
+            height: auto;
+            border-right: 1px solid var(--ife-blanc);
+            border-bottom: none;
+        }
+        .ife-band__inner {
+            padding-top: var(--ife-spacer-5);
+            padding-left: calc(var(--ife-page-pad) + var(--ife-spacer-3));
+        }
+    }
+}

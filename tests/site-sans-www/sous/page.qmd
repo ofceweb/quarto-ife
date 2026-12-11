@@ -8,13 +8,13 @@ format:
 Les mêmes images, appelées depuis une page rangée dans un dossier : leurs chemins doivent remonter d'un niveau.
 
 ::: column-screen
-{{< bandeauinformatif >}}
+{{< ife-band-info >}}
 :::
 
 ::: column-screen
-{{< publications >}}
+{{< ife-home-publications >}}
 :::
 
 ::: column-screen-inset
-{{< actualite >}}
+{{< ife-home-news >}}
 :::

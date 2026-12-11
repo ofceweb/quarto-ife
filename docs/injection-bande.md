@@ -36,6 +36,8 @@ Une page rendue avec `ife-html` charge `/assets/ife-band.css` et `/assets/ife-ba
 
 Au chargement, `ife-band.js` remplace `header.ife-header` et `footer.ife-footer`. Une page IFE|OFCE ou IFE|CEPII garde son logo : le script le lit dans la classe `ife-brand--ofce` ou `ife-brand--cepii` de `<body>`. Le bouton du menu mobile est branché par délégation sur `document`, et fonctionne donc sur la bande injectée. Le même code, `nav-toggle.js`, est écrit dans la page au rendu et porté par `ife-band.js`. Chaque branchement retire le précédent, et `ife-band.js` branche le sien après le chargement de la page : le comportement du menu suit donc lui aussi la dernière version publiée, et la page garde celui de son rendu si `ife-band.js` ne répond pas.
 
+Un script de page ne garde donc pas de référence au header ou au pied de page écrits au rendu : `ife-band.js` les remplace au chargement, et l'élément gardé, sorti de la page, ne répond plus et mesure 0 px. Le script les relit à chaque usage, comme `components/sticky-bar.js` pour la hauteur du header, ou passe par la délégation d'événements, comme le bouton du menu.
+
 Une page figée, qui n'est plus rendue, reçoit l'accroche une seule fois, par `scripts/poser-accroche.R <dossier>` : la feuille et le script avant `</head>`, `<div data-ife-band="header"></div>` après `<body>` et `<div data-ife-band="footer"></div>` avant `</body>`. Un second passage ne change rien.
 
 ### Repli
@@ -65,7 +67,3 @@ Les logos anthracite IFE|OFCE et IFE|CEPII sont tirés des logos noirs de `ife_w
 2. Lancer `scripts/build-assets.sh` depuis la racine du dépôt.
 3. Publier une version (README, « Publier une version »).
 4. Déployer `ife_webhome`, qui met les nouveaux fichiers communs en ligne.
-
-## Décisions
-
-- **2026-11-26** : les images de la bande écrite au rendu sont livrées par l'extension, dans `site_libs/quarto-contrib/ife-img/`, comme toutes les images du format, pour qu'une page affiche ses images hors d'ife.eco et qu'un dépôt fonctionne sans `www/`. La bande injectée garde `/assets/img/`, puisqu'elle n'est servie que par ife.eco (#4118).

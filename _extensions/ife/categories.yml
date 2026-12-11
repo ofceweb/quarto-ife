@@ -1,0 +1,39 @@
+# Catégories de contenu : la seule liste de l'extension. Chaque catégorie
+# donne sa couleur au badge, au filet des bandeaux et aux filtres.
+#   key      : clé de la catégorie (classes `ife-badge--<key>`, `--ife-category-<key>`)
+#   color    : couleur décorative
+#   patterns : textes cherchés, dans l'ordre, dans le libellé de la publication écrit
+#              en minuscules et sans accents (« Working paper » → `working paper`)
+#   lang     : langue du libellé, s'il n'est pas en français (RGAA 8.7)
+# Un libellé qui ne correspond à aucun motif garde la couleur par défaut (anthracite).
+# Après une modification : scripts/build-assets.sh, qui écrit sass/base/_categories.scss.
+categories:
+  - key: blog
+    color: "#96DCF8"
+    patterns: [blog]
+  - key: ecograph
+    color: "#44C0C7"
+    patterns: [ecograph]
+  - key: prevision
+    color: "#21606E"
+    patterns: [nowcast, prevision]
+  - key: lettre
+    color: "#AAC044"
+    patterns: [lettre]
+  - key: policy
+    color: "#7EA415"
+    patterns: [policy brief]
+    lang: EN
+  - key: working
+    color: "#EF4622"
+    patterns: [working paper]
+    lang: EN
+  - key: revue
+    color: "#7D0000"
+    patterns: [revue]
+  - key: rapport
+    color: "#E39A14"
+    patterns: [rapport, etude]
+  - key: outils
+    color: "#8D4B9C"
+    patterns: [outil]

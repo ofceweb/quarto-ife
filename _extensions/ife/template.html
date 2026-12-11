@@ -89,7 +89,10 @@ $header.html()$
 $nav-toggle.js()$
 </script>
 
-$if(title)$
+$if(ife-article-page)$
+<!-- Article : son bandeau porte le titre et le h1 (ife-website, article/page.lua). -->
+<header id="title-block-header" class="quarto-title-block"></header>
+$elseif(title)$
 $title-block.html()$
 $elseif(subtitle)$
 $title-block.html()$

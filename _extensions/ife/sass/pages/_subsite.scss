@@ -1,0 +1,86 @@
+// Page de contenu d'un sous-site (Nowcast) : sur fond gris, une colonne à la largeur du
+// contenu du site, sans sommaire ni colonne d'actions. Indicateurs, puis bloc blanc dont
+// le texte garde la largeur de lecture d'un article et dont les graphiques prennent
+// toute la largeur. Rubriques précédente et suivante dessous.
+// Ciblée par `page-class: page-subsite` dans le front matter du .qmd.
+html.page-subsite {
+    body {
+        background-color: var(--ife-grey-light);
+    }
+    #quarto-content {
+        display: block;
+    }
+}
+
+.ife-subsite {
+    grid-column: screen-start / screen-end;
+    margin: 0;
+    &__inner {
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        gap: var(--ife-spacer-4);
+        max-width: var(--ife-page-max);
+        margin-inline: auto;
+        padding: var(--ife-spacer-5) var(--ife-page-pad);
+    }
+    // Indicateurs dans un bloc blanc, comme dans la maquette.
+    .ife-indicators {
+        padding: var(--ife-spacer-2);
+        background-color: var(--ife-blanc);
+    }
+    &__main {
+        display: flex;
+        flex-direction: column;
+        gap: var(--ife-spacer-4);
+        padding: var(--ife-spacer-5);
+        background-color: var(--ife-blanc);
+        // Quarto regroupe chaque partie dans une `section` : elle s'empile comme le bloc.
+        // Sauf les fenêtres : leurs marges automatiques les centrent dans l'écran.
+        > :not(dialog),
+        section > :not(dialog) {
+            margin-block: 0;
+        }
+        section {
+            display: flex;
+            flex-direction: column;
+            gap: var(--ife-spacer-4);
+        }
+        // Texte à la largeur de lecture d'un article (maquette : 650px) ; graphiques et
+        // figures sur toute la largeur du bloc. `:where()` ne compte pas dans la priorité
+        // CSS : la règle des images, juste dessous, l'emporte.
+        :where(p, ul, ol, h2, h3, h4, blockquote, dl) {
+            max-width: 40.625rem;
+        }
+        p:has(img) {
+            max-width: none;
+        }
+        :is(p, figure) img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+        h2 {
+            padding: 0;
+            border: 0;
+            @include ife-h2-sm;
+        }
+        // Tableau sur toute la largeur du bloc ; trop large (mobile), il défile
+        // horizontalement dans sa zone, atteignable au clavier (`tabindex="0"`).
+        .ife-table-scroll {
+            max-width: none;
+            overflow-x: auto;
+            table {
+                min-width: 50rem;
+                margin: 0;
+            }
+        }
+
+    }
+}
+
+@include ife-below($ife-bp-nav) {
+    .ife-subsite__main {
+        padding: var(--ife-spacer-4) var(--ife-spacer-3);
+    }
+}

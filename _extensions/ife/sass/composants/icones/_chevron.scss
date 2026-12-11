@@ -1,0 +1,17 @@
+// Chevron d'un bouton qui déplie un contenu (menu principal, sous-menus, listes à cocher
+// des filtres) : vers le bas replié, vers le haut déplié. Il suit `aria-expanded`, qui
+// annonce le même état aux lecteurs d'écran (RGAA 7.1).
+[aria-expanded] > .bi-chevron-down {
+    display: inline-block;
+    transition: transform 0.2s;
+}
+
+[aria-expanded="true"] > .bi-chevron-down {
+    transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [aria-expanded] > .bi-chevron-down {
+        transition: none;
+    }
+}

@@ -1,0 +1,72 @@
+---
+title: "Article aux boîtes"
+format:
+  ife-html:
+    toc: true
+# Résumé, encadrés et notes dans la boîte commune. Le résumé vient de la clé
+# `abstract` ; les encadrés et les notes sont des blocs de Quarto, numérotés et cités
+# comme dans les documents de l'OFCE (scripts/check-structure.py).
+abstract: |
+  Premier paragraphe du résumé, avec un [lien vers l'OFCE](https://www.ofce.sciences-po.fr)
+  et un mot en *italique*.
+
+  Second paragraphe du résumé, assez long pour dépasser la hauteur repliée de la boîte
+  sur un écran d'ordinateur comme sur un téléphone.
+---
+
+{{< ife-article-band >}}
+
+:::: {.ife-article}
+::: {.ife-article__start}
+:::
+
+::: {.ife-article__main}
+{{< ife-article-abstract title="Résumé" >}}
+
+::: {#tip-avant .callout-tip title="Avant les parties" collapse="false"}
+Encadré placé avant le premier intertitre, laissé ouvert.
+:::
+
+Le détail de la prévision est dans l'encadré, voir @tip-deux.
+
+## Partie A
+
+Texte de la partie A.
+
+::: {#encadre-libre .callout-tip title="Ancre libre"}
+Encadré dont l'identifiant ne commence pas par `tip-` : Quarto ne le numérote pas.
+:::
+
+::: {#tip-deux .callout-tip title="Prévision en temps réel du PIB au 3e trimestre"}
+Premier paragraphe de l'encadré, avec un [lien](https://example.org).
+
+Deuxième paragraphe de l'encadré.
+
+Troisième paragraphe de l'encadré.
+:::
+
+::: {.callout-tip title="Encadré sans identifiant" collapse="true"}
+Encadré sans identifiant : il n'est pas numéroté.
+:::
+
+::: {#nte-chainage .callout-note title="Les effets de chaînage"}
+Texte de la note.
+:::
+
+::: {.callout-tip}
+Encadré sans titre ni identifiant.
+:::
+
+::: {.callout-warning}
+Avertissement de Quarto, qui garde son apparence.
+:::
+
+## Partie B
+
+Texte de la partie B.
+
+## Partie C
+
+Texte de la partie C.
+:::
+::::

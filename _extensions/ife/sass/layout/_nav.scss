@@ -1,0 +1,149 @@
+// Menu principal du header et ses sous-menus.
+// Gabarit : html/ife-nav.html. Contenu : `ife-menu` dans menu.yml.
+.ife-nav {
+    padding-block: var(--ife-spacer-2);
+    border-top: 1px solid var(--ife-primary);
+    &__list {
+        display: flex;
+        gap: var(--ife-spacer-2);
+        margin: 0;
+        padding: var(--ife-spacer-1);
+        list-style: none;
+    }
+}
+
+// Bandeau sous le header, sur toute la largeur de l'écran. Le contenu (`__inner`)
+// reprend la largeur et les marges de la page, aligné à droite comme le menu.
+.ife-subnav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    border-block: 1px solid var(--ife-primary);
+    background-color: var(--ife-blanc);
+    &__inner {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        align-items: flex-start;
+        gap: var(--ife-spacer-4);
+        box-sizing: border-box;
+        max-width: var(--ife-page-max);
+        margin-inline: auto;
+        padding: var(--ife-spacer-4) var(--ife-page-pad);
+    }
+    // :where() : ne pas écraser le padding de `__col`.
+    :where(ul) {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+    &__intro {
+        max-width: 12.5rem;
+        margin: 0;
+        @include ife-text-base-bold;
+    }
+    &__cols {
+        display: flex;
+        gap: var(--ife-spacer-4);
+    }
+    &__col {
+        display: flex;
+        flex-direction: column;
+        gap: var(--ife-spacer-4);
+        padding-left: var(--ife-spacer-3);
+        border-left: 1px solid var(--ife-primary);
+    }
+    // Entrée de catégorie : badge puis description. Au survol, le libellé du badge s'inverse.
+    &__cat {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--ife-spacer-1);
+        color: var(--ife-primary);
+        text-decoration: none;
+        .ife-badge {
+            @include ife-sous-menu;
+            line-height: var(--ife-label-line-height);
+        }
+        &:hover,
+        &:focus {
+            text-decoration: none;
+        }
+        &:hover .ife-badge__label {
+            background-color: var(--ife-primary);
+            color: var(--ife-blanc);
+        }
+        &:focus-visible {
+            outline: 2px solid var(--ife-primary);
+            outline-offset: 4px;
+            box-shadow: none;
+        }
+    }
+    &__desc {
+        max-width: 12.5rem;
+        @include ife-text-small;
+    }
+    &__link {
+        @include ife-text-small;
+        color: var(--ife-primary);
+        text-decoration: underline;
+    }
+    &__more {
+        align-self: flex-end;
+    }
+    &__links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: var(--ife-spacer-4);
+    }
+    &--publications &__inner {
+        gap: var(--ife-spacer-6);
+    }
+    &--previsions .ife-subnav__col {
+        gap: var(--ife-spacer-3);
+    }
+}
+
+// Mobile : les sous-menus s'ouvrent dans le panneau du header, en accordéon.
+@include ife-below($ife-bp-menu) {
+    .ife-nav {
+        border-bottom: 1px solid var(--ife-primary);
+    }
+    .ife-nav__list {
+        flex-direction: column;
+    }
+    .ife-subnav {
+        position: static;
+        border: 0;
+        // Colonnes et textes sur toute la largeur ; les badges gardent leur taille.
+        &__inner {
+            flex-direction: column;
+            align-items: stretch;
+            gap: var(--ife-spacer-3);
+            max-width: none;
+            padding: var(--ife-spacer-2) 0 0;
+        }
+        &__intro,
+        &__desc {
+            max-width: none;
+        }
+        &__cols {
+            flex-direction: column;
+            gap: var(--ife-spacer-3);
+        }
+        &__links {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: var(--ife-spacer-2);
+        }
+        &__more {
+            align-self: flex-start;
+        }
+        &--publications &__inner {
+            gap: var(--ife-spacer-3);
+        }
+    }
+}

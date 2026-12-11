@@ -1,0 +1,32 @@
+---
+pagetitle: "Article de test"
+format:
+  ife-html:
+    toc: false
+# Un article écrit avec l'ancien bloc `article`. Il doit donner le même
+# contenu que nouvel-article.qmd, écrit avec les clés standard de Quarto, et un
+# avertissement (scripts/check-structure.py).
+article:
+  title: "Article de test"
+  type: "Working paper"
+  date: "2026-11-19"
+  updated: "2026-11-20"
+  authors: "Prénom Nom, Autre Nom"
+  jel: "F13, F14"
+  keywords: ["dette publique", "commerce"]
+  collection: "Lettre n°27"
+  reading_time: 8
+  citation: "Test A. (2026). « Article de test », site de test."
+---
+
+{{< ife-article-band >}}
+
+{{< ife-article-info >}}
+
+{{< ife-article-actions >}}
+
+Texte de l'article.
+
+{{< ife-article-authors >}}
+
+{{< ife-article-share >}}

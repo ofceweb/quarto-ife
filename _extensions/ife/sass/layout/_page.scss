@@ -4,6 +4,11 @@ body {
     #quarto-sidebar-glass {
         display: none;
     }
+    // Bandeau jaune « Brouillon » de Quarto (page `draft: true`) : remplacé par le
+    // message de la colonne d'actions de l'article.
+    #quarto-draft-alert {
+        display: none;
+    }
     main {
         margin: 0;
     }

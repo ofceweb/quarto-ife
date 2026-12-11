@@ -4,8 +4,10 @@
 # et par leurs feuilles de style (url()) a un chemin relatif et existe dans
 # _site/, à la racine comme dans le sous-dossier. Le site de test n'a pas de
 # dossier www/ : une image appelée hors de l'extension y manque.
-# Il vérifie aussi que l'accueil appelle les images attendues dont l'absence
-# ne casserait aucun lien, comme un drapeau trouvé par son code de pays.
+# Il vérifie aussi que des pages appellent les images attendues : un drapeau
+# introuvable ou un bloc rendu vide disparaît sans casser aucun lien.
+# Enfin, scripts/check-structure.py vérifie la structure des pages : un seul h1,
+# des identifiants uniques, et les cas de tests/site-sans-www/defauts/.
 #
 # Le rendu se fait dans un dossier temporaire, où l'extension est installée
 # sous _extensions/ofceweb/, comme le fait quarto add : le dépôt reste propre.
@@ -38,7 +40,7 @@ cp -r tests/site-sans-www "$tmp/site"
 mkdir -p "$tmp/site/_extensions/ofceweb"
 cp -r _extensions/ife _extensions/ife-website "$tmp/site/_extensions/ofceweb/"
 
-(cd "$tmp/site" && quarto render 2>&1 | tail -n 30; exit "${PIPESTATUS[0]}")
+(cd "$tmp/site" && quarto render > "$tmp/render.log" 2>&1; status=$?; tail -n 30 "$tmp/render.log"; exit "$status")
 
 python3 - "$tmp/site/_site" <<'EOF'
 import pathlib, re, sys
@@ -49,10 +51,15 @@ pages = sorted(site.rglob("*.html"))
 sheets = sorted(site.rglob("*.css"))
 missing = []
 checked = 0
-# Images que la page doit appeler. Un drapeau introuvable est simplement omis
-# par components.lua : sans cette liste, sa disparition passerait inaperçue.
+# Images que chaque page doit appeler. Un drapeau introuvable est omis par
+# badges.lua, et un bloc sans ses données est rendu vide : sans cette
+# liste, leur disparition passerait inaperçue.
+IMG = "site_libs/quarto-contrib/ife-img/"
 expected = {
-    "index.html": ["site_libs/quarto-contrib/ife-img/flags/it.svg"],
+    "index.html": [IMG + "flags/it.svg"],
+    "ofce.html": [IMG + "IFE-OFCE_logo_blanc.svg"],
+    "sous/article.html": [IMG + f + "_icon.svg" for f in (
+        "share", "mastodon", "linkedin", "facebook", "reddit", "twitter", "bluesky")],
 }
 called = {}
 
@@ -98,6 +105,18 @@ for sheet in sheets:
 
 if not pages:
     sys.exit("Aucune page rendue.")
+
+# Images des cartes (publication, personne) en chargement différé : une carte
+# masquée par la pagination ou un filtre ne télécharge pas son image.
+cards = 0
+for page in pages:
+    html = page.read_text(encoding="utf-8")
+    for wrapper, attrs in re.findall(r'<div class="(ife-card__media|ife-result__photo)"><img([^>]*)>', html):
+        cards += 1
+        if 'loading="lazy"' not in attrs:
+            missing.append(f"{page.relative_to(site)} : image de carte ({wrapper}) sans loading=\"lazy\"")
+if cards == 0:
+    missing.append("aucune image de carte rendue : la vérification du chargement différé ne prouve rien")
 for name, images in expected.items():
     page = site / name
     refs = {(page.parent / ref).resolve() for ref in called.get(page, ())}
@@ -105,9 +124,12 @@ for name, images in expected.items():
         if (site / image).resolve() not in refs:
             missing.append(f"{name} : {image} (attendue, non appelée)")
 if missing:
-    print(f"{len(missing)} image(s) introuvable(s) dans _site/ :", file=sys.stderr)
+    print(f"{len(missing)} problème(s) d'image dans _site/ :", file=sys.stderr)
     for line in missing:
         print("  " + line, file=sys.stderr)
     sys.exit(1)
 print(f"{len(pages)} pages, {len(sheets)} feuilles de style : {checked} images locales, toutes présentes.")
 EOF
+
+# Structure des pages : h1, identifiants, sections et textes.
+python3 scripts/check-structure.py "$tmp/site/_site" "$tmp/render.log"

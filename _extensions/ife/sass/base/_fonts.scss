@@ -20,24 +20,21 @@ h1, h2, h3, h4, h5, h6 {
 h1, .h1 {
     margin-top: var(--ife-spacer-3);
     margin-bottom: var(--ife-spacer-3);
-    font-size: var(--ife-fs-h1);
-    font-weight: 600;
+    @include ife-h1-lg;
 }
 
+// h2, h3, h4 : titres de partie, de sous-partie et de sous-sous-partie (mixins communs
+// avec les pages de sous-site, `composants/soussite/_headings.scss`).
 h2, .h2 {
-    margin-top: var(--ife-spacer-3);
-    margin-bottom: var(--ife-spacer-2);
-    @include ife-h2-sm;
+    @include ife-heading-part;
 }
 
 h3, .h3 {
-    margin-top: var(--ife-spacer-2);
-    @include ife-h3-sm;
+    @include ife-heading-subpart;
 }
 
 h4, .h4 {
-    margin-top: var(--ife-spacer-2);
-    font-size: var(--ife-fs-h4);
+    @include ife-heading-subsubpart;
 }
 
 h5, .h5 {

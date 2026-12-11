@@ -1,0 +1,85 @@
+// Notes d'un article : appel de note dans le texte, note dans une fenêtre modale.
+// Contrat de classes pour `article/note.lua` et son script `note.js`.
+
+// Appel de note : petit bouton anthracite dans la ligne de texte.
+// Il ne change pas la hauteur des lignes : le padding vertical d'un élément en ligne
+// n'agrandit pas la ligne. La zone cliquable (::after) est plus grande que le bouton visible.
+.ife-note-ref {
+    position: relative;
+    display: inline;
+    margin-inline: 0.125em;
+    padding: 0 var(--ife-spacer-1);
+    border: 1px solid var(--ife-primary);
+    background-color: var(--ife-primary);
+    color: var(--ife-blanc);
+    font-family: var(--ife-font-body);
+    font-size: var(--ife-fs-sm);
+    font-weight: 400;
+    line-height: 1.3;
+    vertical-align: baseline;
+    cursor: pointer;
+    // Zone cliquable de 44px de large et 32px de haut, centrée sur l'appel.
+    // 32px : elle ne déborde que de 4px sur les lignes voisines.
+    &::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: max(100%, 2.75rem);
+        height: 2rem;
+        transform: translate(-50%, -50%);
+    }
+    &:hover {
+        background-color: transparent;
+        color: var(--ife-primary);
+    }
+    &:focus-visible {
+        outline: 2px solid var(--ife-primary);
+        outline-offset: 2px;
+        box-shadow: none;
+    }
+}
+
+// Fenêtre de la note (Figma `modale-lexique`) : numéro, texte, croix, coin coupé.
+.ife-note {
+    width: calc(100% - 2 * var(--ife-page-pad));
+    max-width: 37.5rem;
+    padding: var(--ife-spacer-3) var(--ife-spacer-5) var(--ife-spacer-3) var(--ife-spacer-3);
+    @include ife-panel;
+    &[open] {
+        display: flex;
+        gap: var(--ife-spacer-3);
+        align-items: flex-start;
+    }
+    &::backdrop {
+        background-color: var(--ife-voile);
+    }
+    &__number {
+        flex: none;
+        margin: 0;
+        @include ife-h2-sm;
+    }
+    // Texte courant (16px, 14px en mobile) : dans une fenêtre, la note se lit comme l'article.
+    &__text {
+        flex: 1;
+        min-width: 0;
+        @include ife-text-base;
+        > :last-child {
+            margin-bottom: 0;
+        }
+    }
+    // Croix : zone cliquable de 32px, icône de 16px.
+    &__close {
+        @include ife-close-button;
+    }
+}
+
+// Avec le script, les notes s'ouvrent en fenêtre : la liste de fin de document
+// est masquée à l'écran. Elle reste à l'impression.
+@media screen {
+    html.ife-notes-modal .footnotes,
+    // Annexe de Quarto qui ne contient que les notes : masquée avec elles.
+    html.ife-notes-modal #quarto-appendix:not(:has(> :not(.footnotes))) {
+        display: none;
+    }
+}

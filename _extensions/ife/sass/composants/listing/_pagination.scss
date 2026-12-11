@@ -1,0 +1,58 @@
+// Pagination des résultats : nombre de résultats, page précédente, numéro de la page,
+// page suivante, nombre de pages. Aux couleurs du site (le modèle Figma garde le bleu
+// de son kit). Contrat de classes pour `components.listing_pagination()`
+// (`components/listing.lua`) et son script `listing/results.js`.
+.ife-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--ife-spacer-2);
+    color: var(--ife-primary);
+    @include ife-text-base;
+    &[hidden] {
+        display: none;
+    }
+    &__count,
+    &__pages {
+        margin: 0;
+    }
+    &__pager {
+        display: flex;
+        overflow: hidden;
+        border: 1px solid var(--ife-grey-light);
+        border-radius: var(--ife-radius-field);
+        background-color: var(--ife-blanc);
+    }
+    &__btn,
+    &__current {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 2rem;
+        height: 2rem;
+        padding: 0 var(--ife-spacer-2);
+        @include ife-text-small;
+    }
+    &__btn {
+        border: 0;
+        background: transparent;
+        color: var(--ife-primary);
+        cursor: pointer;
+        &:hover:not(:disabled) {
+            background-color: var(--ife-primary);
+            color: var(--ife-blanc);
+        }
+        &:focus-visible {
+            outline-offset: -4px;
+        }
+        &:disabled {
+            color: var(--ife-grey-dark);
+            cursor: default;
+            opacity: 0.5;
+        }
+    }
+    &__current {
+        border-inline: 1px solid var(--ife-grey-light);
+    }
+}

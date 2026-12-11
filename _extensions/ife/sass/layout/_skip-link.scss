@@ -1,0 +1,56 @@
+// Liens d'évitement : masqués hors focus, visibles au focus clavier, blanc sur fond sombre.
+// Ils sautent un bloc répétitif (WCAG 2.4.1, RGAA 12.7).
+@mixin ife-skip {
+    padding: var(--ife-spacer-2) var(--ife-spacer-3);
+    background-color: var(--ife-primary);
+    @include ife-text-base-bold;
+    text-decoration: none;
+    &:link,
+    &:visited,
+    &:hover,
+    &:focus {
+        color: var(--ife-blanc);
+        text-decoration: none;
+    }
+    // Hors focus : retiré du flux, il ne décale rien.
+    &:not(:focus) {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+}
+
+// « Aller au contenu », en haut à gauche de la page.
+.ife-skip-link {
+    position: absolute;
+    top: var(--ife-spacer-2);
+    left: var(--ife-spacer-2);
+    z-index: 1100;
+    @include ife-skip;
+}
+
+// Lien d'évitement dans la page (bandeau Explorer, filtres d'un listing) : il s'affiche
+// à sa place, sur sa propre ligne.
+.ife-skip-inline {
+    display: inline-block;
+    align-self: flex-start;
+    @include ife-skip;
+    &[hidden] {
+        display: none;
+    }
+}
+
+// Cibles qui sont des blocs entiers (« Aller au contenu », colonnes de la page article) :
+// le focus s'y pose (html/liens-evitement.html) sans les entourer.
+#quarto-document-content:focus,
+#ife-article-start:focus,
+#ife-article-content:focus,
+#ife-article-end:focus {
+    outline: 0;
+    box-shadow: none;
+}

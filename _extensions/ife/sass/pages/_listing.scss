@@ -1,0 +1,123 @@
+// Page de listing (Explorer) : filtres à gauche, résultats à droite, sur fond gris.
+// Ciblée par `page-class: page-listing` dans le front matter du .qmd.
+// Colonnes de la maquette (1280px) : filtres 274px, résultats 886px.
+html.page-listing {
+    body {
+        background-color: var(--ife-grey-light);
+    }
+    #quarto-content {
+        display: block;
+    }
+}
+
+.ife-listing {
+    grid-column: screen-start / screen-end;
+    margin: 0;
+    &__inner {
+        box-sizing: border-box;
+        display: grid;
+        grid-template-columns: minmax(0, 274fr) minmax(0, 886fr);
+        align-items: start;
+        gap: var(--ife-gutter);
+        max-width: var(--ife-page-max);
+        margin-inline: auto;
+        padding: var(--ife-spacer-5) var(--ife-page-pad);
+    }
+    // Colonne de gauche d'un listing en sections (Gouvernance) : sommaire, puis choix de
+    // la vue. Toute la colonne suit le défilement, à 16px du haut de l'écran, comme le
+    // sommaire d'un article ; le sommaire seul, collant, passerait sur le choix de la vue.
+    &__aside {
+        position: sticky;
+        top: var(--ife-spacer-3);
+        display: flex;
+        flex-direction: column;
+        gap: var(--ife-spacer-4);
+        min-width: 0;
+        .ife-toc {
+            position: static;
+        }
+    }
+    // Titre, nombre de résultats et recherche sur une ligne ; à l'étroit, ils passent à
+    // la ligne. La pagination est en bas, à droite.
+    &__results {
+        display: flex;
+        flex-direction: column;
+        gap: var(--ife-spacer-3);
+        min-width: 0;
+    }
+    &__head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--ife-spacer-3);
+    }
+    &__title {
+        flex: 1 1 auto;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        @include ife-h2-lg;
+    }
+    // Nombre de résultats collé à la recherche, sur la même ligne, à droite : même quand
+    // le titre n'est lu que par les lecteurs d'écran (Ecograph, blog).
+    &__tools {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: var(--ife-spacer-3);
+        min-width: 0;
+    }
+    &__count {
+        flex: none;
+        margin: 0;
+        color: var(--ife-primary);
+        @include ife-text-base;
+        &:empty {
+            display: none;
+        }
+    }
+    // « Toutes nos publications », sous la pagination.
+    &__all {
+        display: flex;
+        justify-content: flex-end;
+    }
+    // Même champ que la recherche du header, à la largeur de la colonne des filtres.
+    &__search.ife-search {
+        width: 17.125rem;
+        max-width: 100%;
+    }
+}
+
+// Mobile : les filtres passent au-dessus des résultats, derrière le bouton « Filtres ».
+// Comme la bande du sommaire d'un article : bande pleine largeur, collée au bandeau.
+@include ife-below($ife-bp-nav) {
+    .ife-listing__inner {
+        grid-template-columns: minmax(0, 1fr);
+        padding-top: 0;
+    }
+    .ife-listing__filters {
+        margin-inline: calc(-1 * var(--ife-page-pad));
+    }
+    // Sommaire et choix de la vue deviennent des lignes de la grille : la bande
+    // « ☰ Sommaire » se colle sous le header, sur toute la largeur, comme dans un article.
+    .ife-listing__aside {
+        display: contents;
+        .ife-toc {
+            margin-inline: calc(-1 * var(--ife-page-pad));
+        }
+    }
+    // Choix de la vue seul (sans filtre) : il garde la marge de la page.
+    .ife-filters--views {
+        padding: var(--ife-spacer-3) var(--ife-page-pad) 0;
+    }
+    // Si la place manque pour lire « Rechercher », la recherche passe sous le nombre.
+    .ife-listing__tools {
+        flex-wrap: wrap;
+        width: 100%;
+    }
+    .ife-listing__search.ife-search {
+        flex: 1;
+        width: auto;
+        min-width: 8.5rem;
+    }
+}

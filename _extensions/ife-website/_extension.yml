@@ -1,6 +1,6 @@
 title: IFE Website
 author: IFE
-version: 0.3.1
+version: 0.4.0
 quarto-required: ">=1.9.38"
 
 contributes:
@@ -21,14 +21,62 @@ contributes:
       # GA n'est pas déclaré via google-analytics : Quarto chargerait gtag.js
       # avant le consentement. Voir ife/html/analytics.html.
       navbar: false
+    # Active les filtres déclarés plus bas (`contributes.filters`).
+    filters:
+      - ife-website
+
+  filters:
+    # Avant les autres : renomme les classes écrites avec leur ancien nom.
+    - old-classes.lua
+    # Avant les raccourcis : dit si la page est un article (titre de Quarto masqué).
+    - article/page.lua
+    - article/exergue.lua
+    - article/note.lua
+    - article/figure.lua
+    - article/links.lua
+    - article/toc.lua
+    - subsite/structure.lua
+    # Après les raccourcis : il lit le bandeau et les sections qu'ils produisent.
+    - path: article/skip-links.lua
+      at: post-quarto
+    # Après les raccourcis : il range en colonnes le HTML qu'ils produisent.
+    - path: listing/layout.lua
+      at: post-quarto
+    # Recherche du header (header/search.lua) : retirée avec son champ, tant que le
+    # moteur de recherche du site n'existe pas (ife/html/header.html).
 
   shortcodes:
-    - home/bandeauinformatif.lua
-    - home/bandeauspecial.lua
-    - home/alaune.lua
-    - home/ecograph.lua
-    - home/bandeaupublication.lua
-    - home/actualite.lua
+    - band/info.lua
+    - band/special.lua
+    - band/publication.lua
+    - band/presentation.lua
+    - band/ecograph.lua
+    - band/explorer.lua
+    - band/listing.lua
+    - band/section.lua
+    - band/subsite.lua
+    - band/person.lua
+    - subsite/menu.lua
+    - subsite/indicators.lua
+    - subsite/data-actions.lua
+    - listing/filters.lua
+    - listing/header.lua
+    - listing/pagination.lua
+    - listing/results.lua
+    - listing/others.lua
+    - listing/sections.lua
+    - listing/toc.lua
+    - home/featured.lua
+    - home/news.lua
     - home/publications.lua
-    - home/outils.lua
-    - home/bandeaupresentation.lua
+    - home/tools.lua
+    - article/band.lua
+    - article/info.lua
+    - article/abstract.lua
+    - article/authors.lua
+    - article/share.lua
+    - article/actions.lua
+    - subsite/pager.lua
+    - article/same-author.lua
+    - article/related.lua
+    - person/publications.lua

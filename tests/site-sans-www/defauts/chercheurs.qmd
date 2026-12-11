@@ -1,0 +1,19 @@
+---
+title: "Chercheurs de test"
+format:
+  ife-html:
+    toc: false
+extensions:
+  ife-website:
+    ife-listing-sections:
+      items: "donnees/defauts-chercheurs.json"
+---
+
+<!-- En-tête et sections sur la même page (identifiant unique), initiales
+     accentuées rangées avec leur lettre de base, fiche sans nom dans « Autres ». -->
+
+{{< ife-listing-toc group-by="letter" >}}
+
+{{< ife-listing-header title="Chercheurs" >}}
+
+{{< ife-listing-sections group-by="letter" paginate="true" >}}

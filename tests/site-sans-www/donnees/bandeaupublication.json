@@ -1,0 +1,15 @@
+{
+  "items": [
+    {
+      "title": "Publication mise en avant",
+      "date": "2026-11-20",
+      "subtitle": "Bandeau complet sous le logo blanc IFE|OFCE",
+      "excerpt": "Le logo blanc de la marque remplace le thème du bandeau.",
+      "author": "Autrice Test",
+      "cta_label": "Lire cet article",
+      "cta_url": "https://ife.eco/",
+      "more_label": "Nos publications",
+      "more_url": "https://ife.eco/explorer.html"
+    }
+  ]
+}

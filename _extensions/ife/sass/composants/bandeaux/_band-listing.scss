@@ -1,0 +1,13 @@
+// Bandeau d'une page de listing de collection (Ecograph, blog) : comme l'Ecograph de
+// l'accueil, avec le nom de la collection en titre de page (h1) et le filet de couleur
+// de la catégorie (`_band-category.scss`).
+// Contrat de classes pour `components.listing_band()` (`components/bands.lua`).
+.ife-band-listing {
+    @include ife-band-publication;
+    .ife-band__media::after {
+        background: var(--ife-band-gradient);
+    }
+    &__title {
+        @include ife-h1-lg;
+    }
+}

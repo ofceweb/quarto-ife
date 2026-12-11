@@ -1,0 +1,68 @@
+// Bandeau de page article : barre de couleur du type (`_band-category.scss`), titre,
+// collection, temps de lecture, auteurs, codes JEL, mots-clés. Image en fond à droite,
+// fondue dans le bandeau.
+// Contrat de classes pour `components.article_band()` (`components/bands.lua`).
+// Structure : `.ife-band.ife-band--cover.ife-band-article.ife-band-category`.
+// Pas de hauteur fixe : le bandeau suit son contenu.
+.ife-band-article {
+    .ife-band__media::after {
+        background: var(--ife-band-gradient);
+    }
+    .ife-band__inner {
+        min-height: 0;
+    }
+    .ife-band__content {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--ife-spacer-4);
+        text-shadow: var(--ife-text-shadow-dark);
+    }
+    &__title {
+        margin: 0;
+        @include ife-h1-sm;
+        color: var(--ife-blanc);
+    }
+    &__collection {
+        margin: 0;
+        font-family: var(--ife-font-body);
+        font-size: var(--ife-fs-lg);
+        font-weight: 600;
+        line-height: 1.5;
+    }
+    .ife-reading-time {
+        text-shadow: none;
+    }
+    &__authors {
+        display: flex;
+        gap: var(--ife-spacer-2);
+        margin: 0;
+        @include ife-author;
+    }
+    &__by {
+        flex: none;
+        @include ife-text-small-bold;
+        line-height: inherit;
+    }
+    &__tags {
+        display: flex;
+        flex-direction: column;
+        gap: var(--ife-spacer-2);
+    }
+    &__jel {
+        margin: 0;
+        @include ife-tag;
+        text-transform: uppercase;
+        abbr[title] {
+            text-decoration: none;
+            cursor: inherit;
+        }
+    }
+}
+
+// Mobile : « Par » au-dessus des auteurs.
+@include ife-below($ife-bp-nav) {
+    .ife-band-article__authors {
+        flex-direction: column;
+    }
+}

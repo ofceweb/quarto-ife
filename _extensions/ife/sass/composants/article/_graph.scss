@@ -1,0 +1,63 @@
+// Graphique ou tableau d'article : bloc Quarto entre deux filets, titre au-dessus, puis
+// image ou tableau, source et bouton « Données » avec le format et le poids du fichier.
+// Contrat de classes pour le filtre `article/figure.lua`.
+// Le titre (`figcaption`) suit la règle des légendes (base/_content.scss).
+.ife-graph {
+    margin-block: var(--ife-spacer-5);
+    color: var(--ife-primary);
+    figure {
+        margin: 0;
+        padding-block: var(--ife-spacer-1);
+        border-block: 1px solid var(--ife-primary);
+    }
+    figcaption {
+        margin: 0 0 var(--ife-spacer-1);
+    }
+    // Graphique, avec ou sans onglets : le titre est écarté de l'image ou des onglets.
+    .quarto-float-fig > figcaption {
+        margin-bottom: var(--ife-spacer-3);
+    }
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+    // Graphique à onglets (`ofce::tabsetize()`, bloc `.panel-tabset`) : l'onglet non
+    // actif est entouré d'un contour gris foncé et passe en primary au survol.
+    .panel-tabset .nav-link:not(.active) {
+        border: 1px solid var(--ife-grey-dark);
+        &:hover {
+            border-color: var(--ife-primary);
+            background-color: var(--ife-primary);
+            color: var(--ife-blanc);
+        }
+    }
+    &__foot {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: var(--ife-spacer-3);
+        margin-top: var(--ife-spacer-1);
+        // Quarto centre le contenu des figures.
+        text-align: start;
+    }
+    &__source {
+        flex: 1 1 12rem;
+        margin: 0;
+        font-size: var(--ife-fs-sm);
+        font-weight: 600;
+        line-height: 1.2;
+        text-transform: uppercase;
+    }
+    // Bouton « Données », puis format et poids du fichier, centrés dessous.
+    &__data {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--ife-spacer-1);
+    }
+    &__file {
+        margin: 0;
+        @include ife-tag;
+    }
+}

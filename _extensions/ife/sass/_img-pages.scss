@@ -12,6 +12,10 @@
     }
 }
 
+.ife-pdf {
+    mask: url("#{$ife-img-path}/pdf_icon.svg") no-repeat center / contain;
+}
+
 .ife-pubdate__icon {
     mask: url("#{$ife-img-path}/pen_icon.svg") no-repeat center / contain;
 }

@@ -1,0 +1,64 @@
+// Bloc Partager : réseaux, citation, référence BibTeX, licence, dans un panneau gris.
+// Contrat de classes pour `components.article_share()` (`components/article.lua`)
+// et son script `share.js`. La licence est une liste de liens (`.ife-links`).
+.ife-share {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ife-spacer-3);
+    padding: var(--ife-spacer-3);
+    @include ife-panel;
+    &__title {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        @include ife-h2-lg;
+    }
+    // Icônes de 16px, zone cliquable de 24px : 16px d'écart visible entre deux icônes.
+    &__networks {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--ife-spacer-2);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+    &__network {
+        display: inline-flex;
+        padding: var(--ife-spacer-1);
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+        img {
+            display: block;
+            width: var(--ife-icon-size);
+            height: var(--ife-icon-size);
+        }
+    }
+    &__part {
+        display: flex;
+        flex-direction: column;
+        gap: var(--ife-spacer-1);
+    }
+    &__subtitle {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        @include ife-h3-sm;
+    }
+    &__citation {
+        margin: 0;
+        @include ife-text-base;
+    }
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--ife-spacer-2);
+    }
+    &__status {
+        margin: 0;
+        @include ife-text-small;
+        &:empty {
+            display: none;
+        }
+    }
+}

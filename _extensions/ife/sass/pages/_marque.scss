@@ -1,0 +1,35 @@
+// Accueils IFE-OFCE et IFE-CEPII (`ife-ofce.qmd`, `ife-cepii.qmd`) : copies de l'accueil
+// aux couleurs de leur marque. Ciblées par `page-class: page-ofce` ou `page-cepii`.
+
+// Dégradé des bandeaux à image (bandeau publication, EcoGraph), propre à ces pages : la
+// partie colorée (première moitié) passe de primary à la couleur de la marque, puis la
+// couleur s'efface comme dans `$ife-band-gradient`. Sur mobile et dans les cartes du
+// bandeau publication, elle reste à 40 % à droite.
+@function ife-brand-band-gradient($color, $end-alpha: 0) {
+    @return linear-gradient(90deg, $ife-bg-primary 30%, $color 50%, rgba($color, $end-alpha) 100%);
+}
+
+@each $brand, $color in (ofce: $ife-ofce, cepii: $ife-cepii) {
+    html.page-#{$brand} {
+        :is(.bandeaupublication, .ecograph) .ife-band__media::after {
+            background: ife-brand-band-gradient($color);
+            @include ife-below($ife-bp-nav) {
+                background: ife-brand-band-gradient($color, 0.4);
+            }
+        }
+        .bandeaupublication__card .ife-band__media::after {
+            background: ife-brand-band-gradient($color, 0.4);
+        }
+        // Nos outils, Nos bases de données : fond uni de la marque à la place de primary.
+        .ife-band.ife-tools {
+            background-color: $color;
+        }
+    }
+}
+
+// Boutons contour de Nos outils et Nos bases de données : sans le fond anthracite
+// translucide au repos (mixin `ife-btn-outline-light`), sur la couleur de la marque.
+// Le survol reste celui du bouton.
+html:is(.page-ofce, .page-cepii) .ife-tools .ife-btn--outline-light:not(:hover) {
+    background-color: transparent;
+}

@@ -12,6 +12,10 @@
   mask-image: url("./cepii_logo_masque.svg");
 }
 
+.ife-pdf {
+  mask: url("./pdf_icon.svg") no-repeat center/contain;
+}
+
 .ife-pubdate__icon {
   mask: url("./pen_icon.svg") no-repeat center/contain;
 }

@@ -1,0 +1,16 @@
+---
+title: "Article sans résumé"
+format:
+  ife-html:
+    toc: false
+# Sans `abstract`, le shortcode du résumé n'affiche rien, sans avertissement.
+# `.ife-pull-quote`, retiré, ne donne plus de boîte.
+---
+
+{{< ife-article-band >}}
+
+{{< ife-article-abstract title="Résumé" >}}
+
+::: {.ife-pull-quote title="Ancien nom anglais"}
+Texte d'un bloc au nom retiré.
+:::

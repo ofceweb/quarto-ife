@@ -1,0 +1,160 @@
+---
+pagetitle: "Noms des composants"
+format:
+  ife-html:
+    toc: false
+# Chaque ancien nom de la table de _extensions/ife-website/components/renames.lua.
+# Cette page doit donner le même contenu que nouveaux-noms.qmd, écrite avec les
+# nouveaux noms, et un avertissement par ancien nom (scripts/check-structure.py).
+soussite:
+  titre: "Prévisions"
+  auteur: "Département Analyse et Prévision"
+  auteur_url: "https://example.org/dap"
+  categorie: "prevision"
+  titre_carte: "Prévision de test"
+  resume: "Résumé de test"
+rubrique:
+  titre: "Synthèse"
+  chapeau: "Chapeau de la rubrique"
+  reading_time: "5 min"
+# Écrite des deux façons : la nouvelle l'emporte.
+personne:
+  title: "Ancienne personne"
+ife-person:
+  title: "Prénom Nom"
+  role: "Économiste"
+indicateurs:
+  - titre: "Croissance"
+    valeur: "1,2 %"
+    icone: "graph-up"
+    couleur: "prevision"
+    texte: true
+menusoussite:
+  - label: "International"
+    links:
+      - label: "Synthèse internationale"
+        href: "/autre/synthese.html"
+rubriques:
+  precedente: { titre: "Rubrique avant", url: "avant.html" }
+  suivante: { titre: "Rubrique après", url: "apres.html" }
+extensions:
+  ife-website:
+    bandeauinformatif:
+      items: "donnees/bandeauinformatif.json"
+    bandeaupresentation:
+      items: "donnees/bandeaupresentation.json"
+    bandeaupublication:
+      items: "donnees/bandeaupublication.json"
+    bandeauspecial:
+      items: "donnees/defauts-bandeauspecial.json"
+    publications:
+      items: "donnees/publications.json"
+      more_url: "toutes.html"
+      more_label: "Toutes les publications"
+      intro_title: "Nos publications"
+      intro_text: "Texte d'introduction"
+    actualite:
+      items: "donnees/actualite.json"
+    sectionslisting:
+      items: "donnees/defauts-chercheurs.json"
+    resultatslisting:
+      items: "donnees/publications.json"
+---
+
+{{< bandeauinformatif >}}
+
+{{< bandeauspecial >}}
+
+{{< bandeaupublication logo="ofce" >}}
+
+{{< bandeaupresentation >}}
+
+{{< ecograph >}}
+
+{{< bandeauexplorer titre="Explorer" fixe="true" >}}
+
+{{< bandeaulisting titre="Blog" categorie="blog" bouton="Tout le blog" >}}
+
+{{< bandeausoussite >}}
+
+{{< bandeaurubrique >}}
+
+{{< bandeaupersonne >}}
+
+{{< menusoussite >}}
+
+{{< indicateurs >}}
+
+{{< actionsdonnees donnees="donnees/actualite.json" sujet="la prévision" >}}
+
+{{< rubriques >}}
+
+{{< filtreslisting passer="Aller aux résultats" >}}
+
+{{< entetelisting titre="Chercheurs" masquer="true" >}}
+
+{{< resultatslisting >}}
+
+{{< pagination toutes="toutes.html" >}}
+
+{{< autresresultats titre="Autres résultats" >}}
+
+{{< sommairelisting par="lettre" >}}
+
+{{< sectionslisting par="lettre" paginer="true" >}}
+
+{{< alaune >}}
+
+{{< actualite >}}
+
+{{< publications >}}
+
+{{< outils >}}
+
+{{< basesdedonnees >}}
+
+{{< bandeauarticle >}}
+
+{{< infosarticle >}}
+
+{{< auteursarticle >}}
+
+{{< partagerarticle >}}
+
+{{< actionsarticle >}}
+
+{{< dumemeauteur >}}
+
+{{< articlessimilaires >}}
+
+{{< publicationspersonne >}}
+
+::: {.champ-libre}
+Texte libre de fin d'article.
+:::
+
+::: {.liens}
+## Liens
+
+- [Un lien](https://example.org)
+:::
+
+::: {.personne-body}
+Corps de la page personne.
+:::
+
+::: {.qui-sommes-nous-body}
+Corps de la page « Qui sommes-nous ».
+:::
+
+::: {#tbl-noms source="Source : test." donnees="donnees/actualite.json"}
+| A | B |
+|---|---|
+| 1 | 2 |
+
+Tableau de test.
+:::
+
+::: {.exergue titre="Encadré 1" repliable="true"}
+Texte de l'encadré.
+:::

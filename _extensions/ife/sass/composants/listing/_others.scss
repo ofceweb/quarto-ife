@@ -1,0 +1,212 @@
+// Autres résultats d'un listing : personnes, pages du site, événements.
+// Contrat de classes pour `components.listing_others()` (`components/listing.lua`) et les
+// cartes `card_person`, `card_page`, `card_event` (`components/cards.lua`).
+// Un seul HTML par carte : `.ife-others--cards` (grille de cartes, Figma
+// `carte-carte__item`) ou `.ife-others--list` (lignes sur fond blanc, Figma
+// `carte-liste__item`), selon la vue choisie dans les filtres (`listing/list.js`).
+.ife-listing__others {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ife-spacer-3);
+    margin-top: var(--ife-spacer-5);
+}
+
+.ife-others {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    > li[hidden] {
+        display: none;
+    }
+    // Aucun résultat après filtrage : le nombre le dit, pas de cadre vide.
+    &:not(:has(> li:not([hidden]))) {
+        display: none;
+    }
+}
+
+// Parties communes aux deux vues.
+.ife-result {
+    color: var(--ife-primary);
+    &__title {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        @include ife-h3-lg;
+        color: var(--ife-primary);
+        a {
+            @include ife-underline-on-hover;
+        }
+    }
+    &__body {
+        display: flex;
+        flex-direction: column;
+        gap: var(--ife-spacer-2);
+        min-width: 0;
+    }
+    // Photo cliquable (card.js) : même retour visuel que le nom.
+    &:has(.ife-result__title a) .ife-result__photo {
+        cursor: pointer;
+    }
+    &:has(.ife-result__photo:hover) .ife-result__title a {
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
+    }
+    &__photo {
+        flex: none;
+        border: 4px solid var(--ife-blanc);
+        img {
+            display: block;
+            width: 100%;
+            object-fit: cover;
+        }
+    }
+    &__role {
+        margin: 0;
+        @include ife-text-base-bold;
+    }
+    &__description,
+    &__summary {
+        margin: 0;
+        @include ife-text-base;
+    }
+    &__description {
+        font-style: italic;
+    }
+    .ife-btn {
+        flex: none;
+    }
+    // Carte page : le titre ouvre le lien du bouton (card.js). Survoler l'un met l'autre
+    // en évidence, comme l'image et le titre d'une carte de publication.
+    &--page:has(a.ife-btn) .ife-result__title {
+        cursor: pointer;
+    }
+    &--page:has(a.ife-btn:hover) .ife-result__title,
+    &--page:has(a.ife-btn) .ife-result__title:hover {
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
+    }
+}
+
+// Vue carte : grille de trois cartes (maquette « Explorer - plusieurs filtres »), qui
+// passe à deux puis à une quand la colonne se resserre.
+.ife-others--cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+    gap: var(--ife-spacer-3);
+    .ife-result {
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        gap: var(--ife-spacer-3);
+        height: 100%;
+        padding: var(--ife-spacer-3);
+        background-color: var(--ife-blanc);
+        @include ife-cut-corner(sm);
+    }
+    // Personne : centrée, grande photo.
+    .ife-result--person {
+        align-items: center;
+        gap: var(--ife-spacer-4);
+        text-align: center;
+        .ife-result__photo {
+            width: 12.5rem;
+            img {
+                aspect-ratio: 200 / 181;
+            }
+        }
+        .ife-result__body,
+        .ife-result__aside {
+            align-self: stretch;
+        }
+        // Mots-clés toujours en bas de la carte : les cartes d'une ligne ont la hauteur de
+        // la plus haute, quel que soit leur texte.
+        .ife-result__aside {
+            margin-top: auto;
+        }
+        .ife-result__title {
+            text-align: center;
+        }
+    }
+    // Page du site : fond gris, filet sombre, coin coupé bordé.
+    .ife-result--page {
+        align-items: flex-start;
+        gap: var(--ife-spacer-4);
+        border: 1px solid var(--ife-primary);
+        background-color: var(--ife-grey-light);
+        @include ife-cut-corner(sm, var(--ife-primary));
+        .ife-result__summary {
+            margin-top: calc(-1 * var(--ife-spacer-2));
+        }
+        // Bouton toujours en bas de la carte.
+        .ife-btn {
+            margin-top: auto;
+        }
+    }
+    // Événement : type, date et lieu les uns sous les autres.
+    .ife-result--event .ife-meta {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+// Vue liste : lignes sur fond blanc, filet gris dessous, colonnes côte à côte.
+.ife-others--list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ife-spacer-4);
+    padding: var(--ife-spacer-4);
+    background-color: var(--ife-blanc);
+    .ife-result {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--ife-spacer-4);
+        padding: var(--ife-spacer-3) 0;
+        border-bottom: 1px solid var(--ife-grey-light);
+        &__title {
+            @include ife-h3-sm;
+        }
+        &__body {
+            flex: 1 1 0;
+        }
+        &__photo {
+            width: 5rem;
+            img {
+                aspect-ratio: 80 / 72;
+            }
+        }
+        &__aside {
+            flex: 1 1 0;
+            min-width: 10rem;
+            max-width: 16rem;
+        }
+        &__summary {
+            display: none;
+        }
+    }
+    .ife-result--page {
+        align-items: center;
+        justify-content: space-between;
+        padding: var(--ife-spacer-3);
+        border-bottom-color: var(--ife-primary);
+        background-color: var(--ife-grey-light);
+        .ife-result__title {
+            @include ife-h3-lg;
+        }
+    }
+    .ife-result--event {
+        flex-direction: column;
+        gap: var(--ife-spacer-3);
+    }
+}
+
+// Mobile : en vue liste, les parties s'empilent.
+@include ife-below($ife-bp-nav) {
+    .ife-others--list .ife-result {
+        flex-wrap: wrap;
+        gap: var(--ife-spacer-3);
+    }
+    .ife-others--list .ife-result__aside {
+        flex-basis: 100%;
+        max-width: none;
+    }
+}

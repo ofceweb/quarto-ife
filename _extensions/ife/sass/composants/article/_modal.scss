@@ -1,0 +1,34 @@
+// Fenêtres d'un article (« Partage & Citation », « Annexes et évènements ») :
+// panneau gris au coin coupé, croix en haut à droite, voile sur la page.
+// Contrat de classes pour `components.article_actions()` et son script `actions.js`.
+.ife-modal {
+    width: calc(100% - 2 * var(--ife-page-pad));
+    max-width: 37.5rem;
+    max-height: calc(100% - 2 * var(--ife-spacer-5));
+    padding: var(--ife-spacer-3) var(--ife-spacer-5) var(--ife-spacer-3) var(--ife-spacer-3);
+    overflow-y: auto;
+    @include ife-panel;
+    // Fermée, la fenêtre reste masquée même si son contenu impose un `display`.
+    &:not([open]) {
+        display: none;
+    }
+    &[open] {
+        display: flex;
+        flex-direction: column;
+        gap: var(--ife-spacer-3);
+    }
+    &::backdrop {
+        background-color: var(--ife-voile);
+    }
+    &__close {
+        @include ife-close-button;
+    }
+}
+
+// Fenêtre « Annexes et évènements » : titre, puis une liste de liens par partie.
+.ife-annexes__title {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    @include ife-h2-lg;
+}

@@ -1,0 +1,41 @@
+// Liste de liens : titre, puis entrées précédées d'une icône, le long d'un filet.
+// Contrat de classes pour le filtre `article/links.lua` (`.ife-links`). La liste est
+// une `ul`, ou la bibliographie que Quarto génère dans `#refs` (entrées `.csl-entry`).
+.ife-links {
+    color: var(--ife-primary);
+    :is(h2, h3, h4) {
+        @include ife-h3-sm;
+        margin: 0 0 var(--ife-spacer-1);
+        padding: 0;
+        border: 0;
+    }
+    ul,
+    #refs {
+        display: flex;
+        flex-direction: column;
+        gap: var(--ife-spacer-2);
+        margin: 0;
+        padding: 0 0 0 var(--ife-spacer-2);
+        border-left: 1px solid var(--ife-primary);
+        list-style: none;
+    }
+    li,
+    // `#refs` : plus fort que le retrait des entrées de Quarto (`hanging-indent`).
+    #refs .csl-entry {
+        position: relative;
+        margin: 0;
+        text-indent: 0;
+        padding-left: calc(var(--ife-icon-size) + var(--ife-spacer-2));
+        @include ife-text-small;
+        // Icône décorative : texte de remplacement vide, non lue.
+        &::before {
+            content: "\f1c5";
+            content: "\f1c5" / "";
+            position: absolute;
+            left: 0;
+            font-family: bootstrap-icons;
+            font-size: var(--ife-icon-size);
+            line-height: 1.3;
+        }
+    }
+}

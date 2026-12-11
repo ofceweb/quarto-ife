@@ -1,0 +1,18 @@
+// Champ libre de fin d'article (note de republication…) : petit texte, en dernier.
+// L'auteur l'écrit en Markdown dans un bloc `.ife-free-text` :
+//
+//   ::: {.ife-free-text}
+//   Cet article est republié à partir de [The Conversation](https://…), sous licence…
+//   :::
+//
+// Les liens sont soulignés comme dans tout le texte (base/_content.scss).
+.ife-free-text {
+    color: var(--ife-primary);
+    @include ife-text-small;
+    > * {
+        margin: 0;
+    }
+    > * + * {
+        margin-top: var(--ife-spacer-2);
+    }
+}

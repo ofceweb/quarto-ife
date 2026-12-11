@@ -1,0 +1,20 @@
+---
+title: "Article de test"
+format:
+  ife-html:
+    toc: false
+ife-article:
+  type: "Working paper"
+extensions:
+  ife-website:
+    ife-band-special:
+      items: "donnees/defauts-bandeauspecial.json"
+---
+
+<!-- Une page d'article avec deux bandeaux n'a qu'un `<h1>`, celui du
+     bandeau d'article, et les textes
+     du bandeau spécial gardent leur début (« - 0,3 % », « 2025. »). -->
+
+{{< ife-article-band >}}
+
+{{< ife-band-special >}}

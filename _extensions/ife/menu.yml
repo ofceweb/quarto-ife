@@ -1,0 +1,55 @@
+# Menu principal de la bande commune, commun à toutes les pages.
+# Lu par le format ife-html (metadata-files de _extension.yml) et par
+# scripts/build-assets.sh pour la bande servie sous /assets/. Un site peut
+# redéfinir ces clés dans son _quarto.yml, mais la bande injectée garde celles-ci.
+
+# Menu principal du header, lu par html/ife-nav.html (extension ife).
+# Chaque entrée ouvre un sous-menu :
+#   columns : colonnes de catégories (badge `category` + `description`),
+#             avec un `link` facultatif en bas de colonne ;
+#   intro   : texte avant les colonnes ;
+#   more    : bouton en fin de sous-menu ;
+#   links   : simple rangée de liens.
+# `category` reprend les clés de couleur des badges ($ife-categories).
+# `external: true` ouvre le lien dans un nouvel onglet, pour un lien vers un
+# autre site : le balisage porte lui-même le `target`, parce que la bande
+# injectée arrive après le script général des nouveaux onglets.
+# Seules les pages qui existent ont une entrée. Outils, Bases de données et
+# Agenda mènent aux blocs de l'accueil.
+ife-menu:
+  - label: Publications
+    id: publications
+    columns:
+      - items:
+          - { label: Blog, category: blog, description: "Analyse accessible d'une question", href: "/ofce/blog2024/" }
+          - { label: Ecograph, category: ecograph, description: "Un graphique qui vaut mille mots", href: "/ofce/blog2024/#category=%C3%89cographe" }
+      - items:
+          - { label: Policy brief, category: policy, description: "Analyse et évaluation de politiques publiques", href: "/ofce/publications/policy.html" }
+          - { label: Lettre de l'IFE, category: lettre, description: "Analyse et évaluation de politiques publiques", href: "https://www.cepii.fr/CEPII/fr/publications/lettreIFE.asp", external: true }
+      - items:
+          - { label: Working paper, category: working, description: "Travail scientifique approfondi", href: "/ofce/publications/working_papers.html" }
+          - { label: Revue de l'IFE, category: revue, description: "Collection d'articles, revus par les pairs", href: "/ofce/publications/revue.html" }
+          - { label: Études et rapports, category: rapport, description: "Étude approfondie sur un sujet ciblé", href: "/ofce/publications/rapports.html" }
+  - label: Prévisions
+    id: previsions
+    intro: "Analyse et évaluation de politiques publiques :"
+    columns:
+      - items:
+          - { label: Prévision internationale, category: prevision, href: "/ofce/prev/derniere/" }
+        link: { label: Anciennes prévisions, href: "/ofce/indic_prev/prevision.html" }
+      - items:
+          - { label: Nowcast, category: prevision, description: "Prévisions de la croissance trimestrielle du PIB français", href: "/ofce/nowcast/" }
+  - label: Ressources
+    id: ressources
+    links:
+      - { label: Outils, href: "/#nos-outils" }
+      - { label: Bases de données, href: "/#nos-bases-de-donnees" }
+  - label: L'IFE
+    id: ife
+    links:
+      - { label: Qui sommes-nous ?, href: /ife/qui_sommes_nous.html }
+      - { label: Contact et adresse, href: /ife/qui_sommes_nous.html }
+  - label: Évènements
+    id: evenements
+    links:
+      - { label: Agenda, href: "/#notre-actualite" }

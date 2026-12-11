@@ -1,0 +1,5 @@
+{ "items": [
+  { "kind": "personne", "title": "Fiche sans groupe", "role": "Membre" },
+  { "kind": "personne", "title": "Claire Durand", "group": "Conseil", "role": "Présidente" },
+  { "kind": "personne", "title": "Marc Petit", "group": "Direction", "role": "Directeur" }
+] }

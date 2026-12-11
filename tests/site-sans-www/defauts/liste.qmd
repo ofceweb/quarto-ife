@@ -1,0 +1,26 @@
+---
+title: "Liste de test"
+format:
+  ife-html:
+    toc: false
+    page-class: page-listing
+extensions:
+  ife-website:
+    ife-listing-filters:
+      items: "donnees/filtres.json"
+    ife-listing-results:
+      items: "donnees/publications.json"
+---
+
+<!-- Une page de listing écrite en un bloc, sans sommaire : les filtres à
+     gauche, l'en-tête, les résultats et la pagination à droite. -->
+
+::: {.ife-listing}
+{{< ife-listing-filters >}}
+
+{{< ife-listing-header title="Publications de test" >}}
+
+{{< ife-listing-results >}}
+
+{{< ife-listing-pagination >}}
+:::

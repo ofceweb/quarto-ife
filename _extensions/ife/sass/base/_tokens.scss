@@ -1,22 +1,19 @@
-// Semantic tokens consumed by layout/ and components/.
+// Semantic tokens consumed by layout/, composants/, home/ and bandeaux/.
 :root {
     --ife-primary: #{$ife-primary};
     // Couleur d'accent de la marque (institution), changée par .ife-brand--*.
     --ife-accent: #{$ife-primary};
     --ife-blanc: #{$ife-blanc};
     --ife-grey-light: #{$ife-grey-light};
+    --ife-grey-dark: #{$ife-grey-dark};
     --ife-ofce: #{$ife-ofce};
     --ife-cepii: #{$ife-cepii};
     --ife-primary-opacity-85: #{$ife-primary-opacity-85};
     --ife-category-default: #{$ife-category-default};
-    --ife-category-blog: #{$ife-category-blog};
-    --ife-category-ecograph: #{$ife-category-ecograph};
-    --ife-category-prevision: #{$ife-category-prevision};
-    --ife-category-lettre: #{$ife-category-lettre};
-    --ife-category-policy: #{$ife-category-policy};
-    --ife-category-working: #{$ife-category-working};
-    --ife-category-revue: #{$ife-category-revue};
-    --ife-category-rapport: #{$ife-category-rapport};
+    // Une couleur par catégorie de ife/categories.yml.
+    @each $key, $color in $ife-category-colors {
+        --ife-category-#{$key}: #{$color};
+    }
     --ife-voile: #{$ife-voile};
     --ife-band-gradient: #{$ife-band-gradient};
     --ife-special-gradient: #{$ife-special-gradient};
@@ -27,7 +24,8 @@
     --ife-fs-sm: 0.875rem;
     --ife-fs-lg: 1.25rem;
     --ife-fs-base: 1rem;
-    --ife-fs-h1: 3.8125rem;
+    --ife-fs-h1-lg: 3.8125rem;
+    --ife-fs-h1-sm: 2.25rem;
     --ife-fs-h2-lg: 3rem;
     --ife-fs-h2-sm: 1.25rem;
     --ife-fs-h3-lg: 1.25rem;
@@ -48,9 +46,12 @@
     --ife-spacer-3: 1rem;
     --ife-spacer-4: 1.5rem;
     --ife-spacer-5: 3rem;
+    --ife-spacer-6: 3.875rem;
     // Étiquettes (badge de catégorie, source OFCE/CEPII) : même hauteur.
     --ife-label-line-height: 1.5rem;
     --ife-label-padding: var(--ife-spacer-0) var(--ife-spacer-2);
+    // Champs de formulaire : seuls éléments arrondis du site.
+    --ife-radius-field: 0.375rem;
     --ife-page-max: #{$ife-page-max};
     --ife-page-pad: var(--ife-spacer-5);
     --ife-gutter: var(--ife-spacer-4);
@@ -69,7 +70,8 @@
     --ife-fs-sm: 0.75rem;
     --ife-fs-lg: 1.125rem;
     --ife-fs-base: 0.875rem;
-    --ife-fs-h1: 3rem;
+    --ife-fs-h1-lg: 3rem;
+    --ife-fs-h1-sm: 1.5rem;
     --ife-fs-h2-lg: 2.4375rem;
     --ife-fs-h2-sm: 1.125rem;
     --ife-fs-h3-lg: 1.125rem;

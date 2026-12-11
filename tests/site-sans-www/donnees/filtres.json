@@ -1,0 +1,126 @@
+{
+  "filters": [
+    {
+      "id": "dates",
+      "label": "Dates",
+      "type": "period"
+    },
+    {
+      "id": "theme",
+      "label": "Thèmes",
+      "options": [
+        {
+          "label": "Conjoncture"
+        },
+        {
+          "label": "Commerce international"
+        },
+        {
+          "label": "Dette publique"
+        },
+        {
+          "label": "Fiscalité"
+        },
+        {
+          "label": "Droits de douane"
+        },
+        {
+          "label": "Emploi"
+        },
+        {
+          "label": "Salaires"
+        },
+        {
+          "label": "Inflation"
+        },
+        {
+          "label": "Politique monétaire"
+        },
+        {
+          "label": "Finances publiques"
+        },
+        {
+          "label": "Croissance"
+        },
+        {
+          "label": "Énergie"
+        },
+        {
+          "label": "Climat"
+        },
+        {
+          "label": "Inégalités"
+        },
+        {
+          "label": "Logement"
+        },
+        {
+          "label": "Retraites"
+        },
+        {
+          "label": "Santé"
+        },
+        {
+          "label": "Éducation"
+        },
+        {
+          "label": "Industrie"
+        },
+        {
+          "label": "Agriculture"
+        },
+        {
+          "label": "Banques et finance"
+        },
+        {
+          "label": "Change"
+        },
+        {
+          "label": "Investissement"
+        },
+        {
+          "label": "Productivité"
+        },
+        {
+          "label": "Démographie"
+        }
+      ]
+    },
+    {
+      "id": "auteur",
+      "label": "Auteur / Autrice",
+      "options": [
+        {
+          "label": "Anissa Saumtally"
+        },
+        {
+          "label": "Xavier Timbeau"
+        },
+        {
+          "label": "Thomas Grjebine"
+        },
+        {
+          "label": "Houssein Guimbard"
+        }
+      ]
+    },
+    {
+      "id": "zone",
+      "label": "Zone géographique",
+      "options": [
+        {
+          "label": "France"
+        },
+        {
+          "label": "Union européenne"
+        },
+        {
+          "label": "USA"
+        },
+        {
+          "label": "Monde"
+        }
+      ]
+    }
+  ]
+}

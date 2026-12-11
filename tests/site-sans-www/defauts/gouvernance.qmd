@@ -1,0 +1,19 @@
+---
+title: "Gouvernance de test"
+format:
+  ife-html:
+    toc: false
+extensions:
+  ife-website:
+    ife-listing-sections:
+      items: "donnees/defauts-gouvernance.json"
+---
+
+<!-- Une fiche sans groupe va dans la dernière section, « Autres ».
+     Le bloc `.ife-listing` range le sommaire à gauche, les sections à droite. -->
+
+::: {.ife-listing}
+{{< ife-listing-toc >}}
+
+{{< ife-listing-sections >}}
+:::

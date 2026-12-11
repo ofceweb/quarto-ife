@@ -1,0 +1,54 @@
+// Page personne : bandeau de la personne, carte blanche de présentation, puis ses
+// publications (`ife-article-same-author`, fond blanc).
+// Ciblée par `page-class: page-personne` dans le front matter du .qmd.
+// Figma : gabarit « Page personne » de la maquette graphique.
+html.page-personne {
+    body {
+        background-color: var(--ife-grey-light);
+    }
+    #quarto-content {
+        display: block;
+    }
+    .quarto-title-block:not(:empty) {
+        padding: 0 !important;
+        border-left: none !important;
+    }
+    // Bandeau et carte de présentation : même colonne que les sections (1184px + pad).
+    .ife-band-person,
+    .ife-person-body {
+        grid-column: screen-start / screen-end;
+        box-sizing: border-box;
+        width: calc(100% - 2 * var(--ife-page-pad));
+        max-width: calc(var(--ife-page-max) - 2 * var(--ife-page-pad));
+        margin-inline: auto;
+    }
+    .ife-band-person {
+        margin-top: var(--ife-spacer-5);
+    }
+    // Carte blanche au coin coupé, comme « Qui sommes-nous » ; texte sur 650px.
+    .ife-person-body {
+        margin-block: var(--ife-spacer-4) var(--ife-spacer-5);
+        padding: var(--ife-spacer-5) var(--ife-page-pad);
+        background-color: var(--ife-blanc);
+        @include ife-cut-corner(lg);
+        > * {
+            max-width: 40.625rem;
+            margin-inline: auto;
+        }
+        // Parties espacées de 48px, titre à 24px du texte.
+        > h2 {
+            margin-top: var(--ife-spacer-5);
+            margin-bottom: var(--ife-spacer-4);
+            &:first-child {
+                margin-top: 0;
+            }
+        }
+        > :last-child {
+            margin-bottom: 0;
+        }
+    }
+    // Pied de la page : bande grise de 48px avant le footer.
+    .ife-related {
+        margin-bottom: var(--ife-spacer-5);
+    }
+}

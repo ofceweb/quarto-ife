@@ -1,0 +1,38 @@
+// Barre de couleur de catégorie, collée à gauche d'un bandeau (en haut sur mobile).
+// `.ife-band-category--<clé>` donne la couleur de la catégorie (`$ife-categories`) ;
+// sans clé, la couleur par défaut. Décorative : la catégorie est aussi écrite ailleurs
+// (barre d'informations de l'article, titre du bandeau Explorer).
+// Utilisée par le bandeau d'article (`components.article_band()`) et par le bandeau
+// Explorer, qui la pose avec son script quand un seul filtre de catégorie est choisi.
+.ife-band-category {
+    --ife-category-color: var(--ife-category-default);
+    @include ife-category-modifiers;
+    &::before {
+        content: "";
+        position: absolute;
+        z-index: 2;
+        inset: 0 auto 0 0;
+        width: var(--ife-spacer-3);
+        background-color: var(--ife-category-color);
+        border-right: 1px solid var(--ife-blanc);
+    }
+    .ife-band__inner {
+        padding-left: calc(var(--ife-page-pad) + var(--ife-spacer-3));
+    }
+}
+
+@include ife-below($ife-bp-nav) {
+    .ife-band-category {
+        &::before {
+            inset: 0 0 auto 0;
+            width: auto;
+            height: var(--ife-spacer-3);
+            border-right: none;
+            border-bottom: 1px solid var(--ife-blanc);
+        }
+        .ife-band__inner {
+            padding-top: calc(var(--ife-spacer-5) + var(--ife-spacer-3));
+            padding-left: var(--ife-page-pad);
+        }
+    }
+}

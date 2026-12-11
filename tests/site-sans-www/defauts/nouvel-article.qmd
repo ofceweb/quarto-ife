@@ -1,0 +1,36 @@
+---
+title: "Article de test"
+format:
+  ife-html:
+    toc: false
+# L'article de ancien-article.qmd, écrit avec les clés standard de Quarto et
+# le bloc `ife-article`. Un seul h1, celui du bandeau (scripts/check-structure.py).
+date: "2026-11-19"
+date-modified: "2026-11-20"
+author:
+  - name: "Prénom Nom"
+    affiliations: "OFCE"
+  - name:
+      given: "Autre"
+      family: "Nom"
+    affiliations: "CEPII"
+jel: "F13, F14"
+keywords: ["dette publique", "commerce"]
+ife-article:
+  type: "Working paper"
+  collection: "Lettre n°27"
+  reading-time: 8
+  citation: "Test A. (2026). « Article de test », site de test."
+---
+
+{{< ife-article-band >}}
+
+{{< ife-article-info >}}
+
+{{< ife-article-actions >}}
+
+Texte de l'article.
+
+{{< ife-article-authors >}}
+
+{{< ife-article-share >}}

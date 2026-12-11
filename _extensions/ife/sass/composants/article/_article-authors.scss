@@ -1,0 +1,13 @@
+// Auteurs en fin d'article : bandeau anthracite au coin coupé, noms en blanc.
+// Contrat de classes pour `components.article_authors()` (`components/article.lua`).
+// Les noms (`.ife-author`) gardent leur style commun (_author.scss).
+.ife-article-authors {
+    padding: var(--ife-spacer-3);
+    background-color: var(--ife-primary);
+    color: var(--ife-blanc);
+    @include ife-cut-corner(sm);
+    &__list {
+        margin: 0;
+        @include ife-author;
+    }
+}

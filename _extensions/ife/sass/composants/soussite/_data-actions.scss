@@ -1,0 +1,21 @@
+// Boutons sous un tableau ou un graphique de données (Nowcast) : à la suite, comme le
+// bouton « Données » d'un graphique d'article (`_graph.scss`). Format du fichier sous
+// « Données ».
+// La citation s'ouvre dans la fenêtre des articles (`_modal.scss`, `_share.scss`).
+// Contrat de classes pour `components.data_actions()` (`components/subsite.lua`).
+.ife-data-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--ife-spacer-3);
+    &__item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--ife-spacer-1);
+    }
+    &__file {
+        margin: 0;
+        @include ife-tag;
+    }
+}

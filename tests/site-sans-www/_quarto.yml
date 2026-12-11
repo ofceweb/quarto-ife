@@ -1,4 +1,4 @@
-# Site de test de quarto-ife, sans dossier www/ (D16 du ticket OP #4118).
+# Site de test de quarto-ife, sans dossier www/.
 # scripts/test-site.sh le copie hors du dépôt, y installe l'extension sous
 # _extensions/ofceweb/, comme quarto add, le rend, puis vérifie que chaque
 # image appelée par les pages et les feuilles de style existe dans _site/.
@@ -13,11 +13,13 @@ website:
 
 extensions:
   ife-website:
-    bandeauinformatif:
+    ife-band-info:
       items: "donnees/bandeauinformatif.json"
-    publications:
+    ife-home-publications:
       items: "donnees/publications.json"
-    actualite:
+    ife-home-news:
       items: "donnees/actualite.json"
-    bandeaupresentation:
+    ife-band-publication:
+      items: "donnees/bandeaupublication.json"
+    ife-band-presentation:
       items: "donnees/bandeaupresentation.json"

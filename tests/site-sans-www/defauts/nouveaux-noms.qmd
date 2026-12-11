@@ -1,0 +1,156 @@
+---
+pagetitle: "Noms des composants"
+format:
+  ife-html:
+    toc: false
+# La page anciens-noms.qmd, écrite avec les nouveaux noms. Les deux pages
+# doivent donner le même contenu (scripts/check-structure.py).
+ife-subsite:
+  title: "Prévisions"
+  author: "Département Analyse et Prévision"
+  author-url: "https://example.org/dap"
+  category: "prevision"
+  card-title: "Prévision de test"
+  summary: "Résumé de test"
+ife-section:
+  title: "Synthèse"
+  lead: "Chapeau de la rubrique"
+  reading-time: "5 min"
+ife-person:
+  title: "Prénom Nom"
+  role: "Économiste"
+ife-subsite-indicators:
+  - title: "Croissance"
+    value: "1,2 %"
+    icon: "graph-up"
+    color: "prevision"
+    text: true
+ife-subsite-menu:
+  - label: "International"
+    links:
+      - label: "Synthèse internationale"
+        href: "/autre/synthese.html"
+ife-subsite-pager:
+  previous: { title: "Rubrique avant", url: "avant.html" }
+  next: { title: "Rubrique après", url: "apres.html" }
+extensions:
+  ife-website:
+    ife-band-info:
+      items: "donnees/bandeauinformatif.json"
+    ife-band-presentation:
+      items: "donnees/bandeaupresentation.json"
+    ife-band-publication:
+      items: "donnees/bandeaupublication.json"
+    ife-band-special:
+      items: "donnees/defauts-bandeauspecial.json"
+    ife-home-publications:
+      items: "donnees/publications.json"
+      more-url: "toutes.html"
+      more-label: "Toutes les publications"
+      intro-title: "Nos publications"
+      intro-text: "Texte d'introduction"
+    ife-home-news:
+      items: "donnees/actualite.json"
+    ife-listing-sections:
+      items: "donnees/defauts-chercheurs.json"
+    ife-listing-results:
+      items: "donnees/publications.json"
+---
+
+{{< ife-band-info >}}
+
+{{< ife-band-special >}}
+
+{{< ife-band-publication logo="ofce" >}}
+
+{{< ife-band-presentation >}}
+
+{{< ife-band-ecograph >}}
+
+{{< ife-band-explorer title="Explorer" fixed="true" >}}
+
+{{< ife-band-listing title="Blog" category="blog" button="Tout le blog" >}}
+
+{{< ife-band-subsite >}}
+
+{{< ife-band-section >}}
+
+{{< ife-band-person >}}
+
+{{< ife-subsite-menu >}}
+
+{{< ife-subsite-indicators >}}
+
+{{< ife-subsite-data-actions data="donnees/actualite.json" subject="la prévision" >}}
+
+{{< ife-subsite-pager >}}
+
+{{< ife-listing-filters skip-label="Aller aux résultats" >}}
+
+{{< ife-listing-header title="Chercheurs" hide-title="true" >}}
+
+{{< ife-listing-results >}}
+
+{{< ife-listing-pagination all-url="toutes.html" >}}
+
+{{< ife-listing-others title="Autres résultats" >}}
+
+{{< ife-listing-toc group-by="letter" >}}
+
+{{< ife-listing-sections group-by="letter" paginate="true" >}}
+
+{{< ife-home-featured >}}
+
+{{< ife-home-news >}}
+
+{{< ife-home-publications >}}
+
+{{< ife-home-tools >}}
+
+{{< ife-home-databases >}}
+
+{{< ife-article-band >}}
+
+{{< ife-article-info >}}
+
+{{< ife-article-authors >}}
+
+{{< ife-article-share >}}
+
+{{< ife-article-actions >}}
+
+{{< ife-article-same-author >}}
+
+{{< ife-article-related >}}
+
+{{< ife-person-publications >}}
+
+::: {.ife-free-text}
+Texte libre de fin d'article.
+:::
+
+::: {.ife-links}
+## Liens
+
+- [Un lien](https://example.org)
+:::
+
+::: {.ife-person-body}
+Corps de la page personne.
+:::
+
+::: {.ife-about-body}
+Corps de la page « Qui sommes-nous ».
+:::
+
+::: {#tbl-noms source="Source : test." data="donnees/actualite.json"}
+| A | B |
+|---|---|
+| 1 | 2 |
+
+Tableau de test.
+:::
+
+::: {#tip-noms .callout-tip title="Titre de l'encadré"}
+Texte de l'encadré.
+:::

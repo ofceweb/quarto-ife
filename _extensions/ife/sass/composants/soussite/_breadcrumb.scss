@@ -1,0 +1,50 @@
+// Fil d'Ariane d'une page de sous-site, au-dessus du titre du contenu : partie, puis
+// rubrique en cours (« INTERNATIONAL › SYNTHÈSE INTERNATIONALE »). Style des entrées du
+// menu secondaire, en majuscules. Le séparateur n'est pas lu (texte de remplacement vide).
+// Contrat de classes pour `components.breadcrumb()` (`components/subsite.lua`).
+.ife-breadcrumb {
+    ol {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--ife-spacer-1) var(--ife-spacer-2);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+    li {
+        @include ife-sous-menu;
+        text-transform: uppercase;
+    }
+    li + li::before {
+        content: "›" / "";
+        margin-right: var(--ife-spacer-2);
+    }
+    a {
+        color: inherit;
+        text-decoration: none;
+        &:hover {
+            text-decoration: underline;
+            text-underline-offset: 0.2em;
+        }
+    }
+}
+
+// Rubrique du même nom que le titre du contenu : à la place du fil d'Ariane, la seule
+// partie (« DONNÉES »), même style, sur mobile seulement, où le menu est replié. Sur
+// ordinateur, le menu montre déjà la partie en cours (`components.breadcrumb`).
+.ife-part-label {
+    margin: 0;
+    @include ife-sous-menu;
+    text-transform: uppercase;
+}
+
+@media (min-width: $ife-bp-nav) {
+    .ife-part-label {
+        display: none;
+    }
+}
+
+// Dans le bandeau de rubrique : collé au titre, comme une étiquette.
+.ife-band-rubrique .ife-breadcrumb + .ife-band-rubrique__title {
+    margin-top: calc(var(--ife-spacer-2) - var(--ife-spacer-4));
+}

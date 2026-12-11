@@ -1,0 +1,99 @@
+// Bandeau Explorer d'une page de listing : grand titre, puis badges des filtres actifs
+// et bouton « Réinitialiser » quand il y en a plusieurs. Barre de couleur (`_band-category.scss`) quand un seul
+// filtre de catégorie est choisi.
+// Contrat de classes pour `components.explorer_band()` (`components/bands.lua`)
+// et son script `band/explorer.js`.
+.ife-band-explorer {
+    .ife-band__media::after {
+        background: var(--ife-band-gradient);
+    }
+    .ife-band__inner {
+        min-height: 0;
+    }
+    // Contrairement aux autres bandeaux, le titre et les filtres prennent toute la
+    // largeur de la page, comme le menu du header.
+    .ife-band__content {
+        width: 100%;
+        max-width: none;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--ife-spacer-4);
+        text-shadow: var(--ife-text-shadow-dark);
+    }
+    &__title {
+        margin: 0;
+        @include ife-h1-lg;
+        color: var(--ife-blanc);
+    }
+    &__filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--ife-spacer-3);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        text-shadow: none;
+        &[hidden] {
+            display: none;
+        }
+    }
+    // Rangée des badges et du bouton « Réinitialiser », qui passe à la ligne avec eux.
+    &__row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--ife-spacer-3);
+        &[hidden] {
+            display: none;
+        }
+    }
+    // « Réinitialiser » : même allure que le bouton du panneau des filtres
+    // (`.ife-filters__reset`), en blanc sur le bandeau. Affiché par explorer.js avec
+    // les badges, à partir de deux filtres.
+    &__reset {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--ife-spacer-1);
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--ife-blanc);
+        cursor: pointer;
+        @include ife-text-small;
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+        &:hover {
+            text-decoration: none;
+        }
+        &:focus-visible {
+            outline: 2px solid var(--ife-blanc);
+            outline-offset: 4px;
+            box-shadow: none;
+        }
+        &[hidden] {
+            display: none;
+        }
+    }
+    // Sur le fond sombre, les badges ont un fond blanc.
+    .ife-badge__label {
+        background-color: var(--ife-blanc);
+    }
+    // Les badges sont des liens. Le texte garde sa couleur (les liens d'un bandeau
+    // prennent le blanc du bandeau) ; survol et focus ajoutent le même contour blanc,
+    // détaché du badge. Le focus du site ajoute un anneau blanc collé à l'élément
+    // (`base/_content.scss`) : sur un badge blanc, il comblerait cet écart.
+    a.ife-badge,
+    a.ife-filter-chip {
+        text-decoration: none;
+        span {
+            color: var(--ife-primary);
+        }
+        &:hover,
+        &:focus-visible {
+            outline: 2px solid var(--ife-blanc);
+            outline-offset: 2px;
+            box-shadow: none;
+        }
+    }
+}

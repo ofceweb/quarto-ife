@@ -1,11 +1,15 @@
--- Dernières publications : liste de lignes à trois colonnes, puis panneau
+-- Dernières publications : liste de cartes en vue liste (`components.card_row`), puis panneau
 -- sombre vers les sites OFCE et CEPII.
 -- 0 item => section omise. `sites` vide => panneau omis.
+-- Option `panel="false"` : panneau omis (accueils IFE-OFCE et IFE-CEPII).
+-- Option `source="ofce"` ou `source="cepii"` : seules les publications de cette source.
+-- Option `max` : nombre de publications affichées au plus.
+-- Option `items="fichier.json"` : publications lues dans ce fichier plutôt que dans le YAML.
 --
 -- YAML (index.qmd):
 --   extensions:
 --     ife-website:
---       publications:
+--       ife-home-publications:
 --         items: "_index_jsons/publications.json"
 --
 -- JSON: { "intro_title", "intro_text",
@@ -13,91 +17,20 @@
 --                      "theme", "image" } ],
 --         "items": [ { "url", "kicker", "title", "authors", "date",
 --                      "type", "lang", "keywords", "source", "region",
---                      "updated" } ] }
--- `updated` (facultatif) : date de mise à jour, affichée sous la date si renseignée.
+--                      "updated", "reading_time" } ] }
+-- `reading_time` (facultatif) : durée de lecture en minutes, affichée « X min de lecture ».
+-- `updated` (facultatif) : date de mise à jour, affichée après la date (« - Màj : … ») si renseignée.
 -- `region` : un code (`"fr"`) ou une liste (`["fr", "de", "eu"]`).
 -- `image` est décorative (`alt=""`) : pas de champ `image_alt`.
 
-local utils = require(
-    quarto.utils.resolve_path("_modules/utils.lua"):gsub("%.lua$", "")
-)
-local components = require(
-    quarto.utils.resolve_path("_modules/components.lua"):gsub("%.lua$", "")
-)
+-- Modules partagés chargés sous un nom unique (`components.<module>`) : un seul
+-- exemplaire par page, quel que soit le dossier du shortcode qui les appelle.
+local ife_modules = quarto.utils.resolve_path("..") .. "/?.lua"
+if not package.path:find(ife_modules, 1, true) then package.path = ife_modules .. ";" .. package.path end
 
-local function title_html(title, url, lang)
-    local text = utils.html_escape(title)
-    if text == "" then return "" end
-    local href = utils.to_str(url)
-    local lang_attr = utils.lang_attr(lang)
-    if href == "" then
-        return string.format('<h3 class="publications__title"%s>%s</h3>', lang_attr, text)
-    end
-    return string.format(
-        '<h3 class="publications__title"%s><a href="%s"%s>%s%s</a></h3>',
-        lang_attr,
-        utils.html_escape(href),
-        utils.link_attrs(href),
-        text,
-        utils.new_window_hint(href)
-    )
-end
-
-local function head_html(item)
-    local parts = {
-        components.badge_type(utils.pick(item, "type", "kicker")),
-        components.lang_chip(utils.pick(item, "lang")),
-        components.pdf_icon(utils.pick(item, "url", 1)),
-    }
-    local nonempty = {}
-    for _, part in ipairs(parts) do
-        if part ~= "" then table.insert(nonempty, part) end
-    end
-    if #nonempty == 0 then return "" end
-    return string.format(
-        '<div class="publications__head">%s</div>',
-        table.concat(nonempty)
-    )
-end
-
-local function create_item(item)
-    local url = utils.pick(item, "url", 1)
-    local title = utils.pick(item, "title", 3)
-
-    return string.format([[
-        <article class="publications__item">
-            <div class="publications__meta">
-                %s
-                %s
-            </div>
-            <div class="publications__body">
-                %s
-                %s
-            </div>
-            <div class="publications__aside">
-                %s
-                %s
-            </div>
-        </article>
-    ]],
-        head_html(item),
-        components.pub_date(
-            "publications__date",
-            utils.raw_pick(item, "date", "published"),
-            utils.raw_pick(item, "updated")
-        ),
-        title_html(title, url, utils.pick(item, "lang")),
-        components.authors_html(
-            utils.pick(item, "authors", "author"),
-            "publications__authors"
-        ),
-        components.source_badge(
-            utils.pick(item, "source"),
-            item.region
-        ),
-        components.keywords_row(item.keywords)
-    )
-end
+local utils = require("components.utils")
+local components = require("components.components")
+local renames = require("components.renames")
 
 local function theme_key(item)
     local t = utils.pick(item, "theme", "kicker", "source"):lower()
@@ -137,7 +70,7 @@ local function create_card(item)
         utils.el(
             "p",
             "publications__site-description",
-            utils.rich_inline(utils.pick(item, "description", "excerpt"))
+            utils.rich_inline(utils.raw_pick(item, "description", "excerpt"))
         ),
         components.cta_button(
             cta,
@@ -173,19 +106,23 @@ local function create_panel(sites, intro_title, intro_text)
     )
 end
 
-return {
-    ["publications"] = function(args, kwargs, meta)
-        local cfg = utils.block_config(meta, "publications")
+return renames.shortcodes({
+    ["ife-home-publications"] = function(args, kwargs, meta)
+        local cfg = utils.block_config(meta, "ife-home-publications")
         if not cfg then
             return pandoc.Str("")
         end
-        if #cfg.items == 0 then
+        local items = utils.to_str(kwargs.items) ~= "" and utils.load_items(utils.to_str(kwargs.items)) or cfg.items
+        items = components.filter_source(items, kwargs.source)
+        if #items == 0 then
             return pandoc.Str("")
         end
 
+        local max = tonumber(utils.to_str(kwargs.max)) or #items
         local items_html = {}
-        for _, item in ipairs(cfg.items) do
-            table.insert(items_html, create_item(item))
+        for i, item in ipairs(items) do
+            if i > max then break end
+            table.insert(items_html, components.card_row(item))
         end
 
         local title = cfg.title
@@ -201,7 +138,7 @@ return {
         if cfg.json and type(cfg.json.sites) == "table" then
             sites = cfg.json.sites
         end
-        if #sites > 0 then
+        if #sites > 0 and utils.to_str(kwargs.panel) ~= "false" then
             local intro_title = cfg.intro_title
             if intro_title == "" then
                 intro_title = "Explorez nos publications !"
@@ -217,4 +154,4 @@ return {
         )
         return pandoc.RawBlock("html", html)
     end
-}
+})

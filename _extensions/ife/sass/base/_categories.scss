@@ -1,0 +1,15 @@
+// Généré par scripts/build-assets.sh à partir de ife/categories.yml : ne pas modifier
+// à la main. Couleur de chaque catégorie de contenu (`--ife-category-<clé>`,
+// base/_tokens.scss) et liste des clés (`ife-category-modifiers`, default.scss).
+$ife-category-colors: (
+    blog: #96DCF8,
+    ecograph: #44C0C7,
+    prevision: #21606E,
+    lettre: #AAC044,
+    policy: #7EA415,
+    working: #EF4622,
+    revue: #7D0000,
+    rapport: #E39A14,
+    outils: #8D4B9C,
+);
+$ife-categories: blog, ecograph, prevision, lettre, policy, working, revue, rapport, outils;

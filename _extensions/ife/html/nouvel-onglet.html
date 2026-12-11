@@ -1,0 +1,30 @@
+<script>
+// Liens vers un autre site et liens vers un fichier : ils s'ouvrent dans un nouvel
+// onglet, pour ne jamais remplacer la page en cours. Le texte masqué
+// « (nouvelle fenêtre) » le dit aux lecteurs d'écran (RGAA 13.2).
+// Les liens internes au site (menu, cartes, ancres de la page) restent dans l'onglet.
+// Un lien qui a déjà un `target` (composants, header, footer) n'est pas modifié,
+// ni un lien `download`, qui télécharge le fichier sans quitter la page.
+// `window.ifeNewTab(adresse)` applique la même règle aux scripts qui ouvrent une adresse
+// (suggestions de recherche).
+window.ifeNewTab = function (href) {
+  var FILE = /\.(pdf|csv|xlsx?|ods|docx?|odt|pptx?|zip|bib|ris|txt)$/i;
+  var url = new URL(href, window.location.href);
+  if (url.protocol !== "http:" && url.protocol !== "https:") return false;
+  return url.origin !== window.location.origin || FILE.test(url.pathname);
+};
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll("a[href]").forEach(function (a) {
+    if (a.hasAttribute("target") || a.hasAttribute("download") || a.classList.contains("lightbox")) return;
+    if (!window.ifeNewTab(a.href)) return;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    if (a.textContent.indexOf("nouvelle fenêtre") === -1) {
+      var hint = document.createElement("span");
+      hint.className = "visually-hidden";
+      hint.textContent = " (nouvelle fenêtre)";
+      a.appendChild(hint);
+    }
+  });
+});
+</script>

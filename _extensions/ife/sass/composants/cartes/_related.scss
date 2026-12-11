@@ -1,0 +1,40 @@
+// Section de publications sous un article (« Du même auteur », « Articles similaires ») :
+// titre, publications en vue liste (`_card-row.scss`) ou en grille de cartes (`_card.scss`),
+// puis bouton en bas à droite. Contrat de classes pour `components.card_section()`
+// (`components/cards.lua`). Fond gris de la page, ou blanc avec `--light`.
+.ife-related {
+    color: var(--ife-primary);
+    &--light {
+        background-color: var(--ife-blanc);
+    }
+    .section-header {
+        margin-bottom: var(--ife-spacer-3);
+    }
+    &__list {
+        display: flex;
+        flex-direction: column;
+    }
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: var(--ife-gutter);
+        align-items: stretch;
+    }
+    &__more {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: var(--ife-spacer-3);
+    }
+}
+
+@include ife-below($ife-bp-nav) {
+    .ife-related__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@include ife-below($ife-bp-sm) {
+    .ife-related__grid {
+        grid-template-columns: 1fr;
+    }
+}

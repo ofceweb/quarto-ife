@@ -1,0 +1,14 @@
+---
+title: "Résumé sans titre"
+format:
+  ife-html:
+    toc: false
+# Le shortcode du résumé sans `title` affiche la boîte sans titre.
+abstract: "Résumé court, sans titre."
+---
+
+{{< ife-article-band >}}
+
+{{< ife-article-abstract >}}
+
+Texte de l'article.

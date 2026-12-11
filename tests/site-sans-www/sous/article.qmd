@@ -1,0 +1,17 @@
+---
+title: Article avec ses actions
+format:
+  ife-html:
+    toc: false
+author: "Prénom Nom, Autre Nom"
+ife-article:
+  citation: "Test A. (2026). « Article avec ses actions », site de test."
+---
+
+{{< ife-article-band >}}
+
+Une page d'article, rangée dans un dossier : la colonne d'actions porte l'icône du bouton « Partage & Citation », et le bloc Partager celles des réseaux (Mastodon, LinkedIn, Facebook, Reddit, X, Bluesky).
+
+{{< ife-article-actions >}}
+
+{{< ife-article-share >}}

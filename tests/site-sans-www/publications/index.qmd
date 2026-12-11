@@ -1,0 +1,12 @@
+---
+title: "Dossier publications"
+format:
+  ife-html:
+    toc: false
+---
+
+<!-- Un dossier qui porte le nom d'un sous-menu du header (`publications`).
+     Sur les pages des autres dossiers, l'identifiant de ce sous-menu ne doit pas
+     devenir un chemin (`ife-subnav-../publications`) : scripts/check-structure.py. -->
+
+Page d'un dossier qui porte le nom d'un sous-menu du header.

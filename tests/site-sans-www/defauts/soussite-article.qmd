@@ -1,0 +1,26 @@
+---
+title: "Article d'un sous-site"
+format:
+  ife-html:
+    toc: false
+# La première page d'un sous-site, écrite avec `title` et les blocs
+# `ife-subsite`, `ife-section` et `ife-article`. Le format n'affiche pas le titre de
+# Quarto : le bandeau de sous-site porte le seul h1 (scripts/check-structure.py).
+ife-subsite:
+  title: "Prévisions"
+  author: "Département Analyse et Prévision"
+  date: "2026-07-27"
+ife-section:
+  title: "Synthèse internationale"
+  lead: "Chapeau de la rubrique"
+ife-article:
+  type: "La Lettre de l'IFE"
+---
+
+{{< ife-band-subsite >}}
+
+{{< ife-band-section >}}
+
+Texte de la rubrique.
+
+{{< ife-article-share >}}

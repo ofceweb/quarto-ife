@@ -1,0 +1,17 @@
+<script>
+// Liens d'évitement (« Aller au contenu », liens des listings) : le focus va à la cible
+// sans recharger la page. Quarto réécrit chaque lien en adresse complète au chargement
+// (quarto-nav.js) : un lien « #cible » pointerait alors vers l'adresse du chargement, et
+// perdrait les filtres qu'un listing écrit ensuite dans l'adresse.
+document.addEventListener("click", function (event) {
+  var link = event.target.closest(".ife-skip-link, .ife-skip-inline");
+  if (!link) return;
+  var target = document.getElementById(decodeURIComponent(new URL(link.href).hash.slice(1)));
+  if (!target) return;
+  event.preventDefault();
+  if (!target.matches("a[href], button, input, select, textarea, [tabindex]")) {
+    target.setAttribute("tabindex", "-1");
+  }
+  target.focus();
+});
+</script>

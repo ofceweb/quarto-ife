@@ -1,0 +1,50 @@
+// Bandeau de rubrique d'un sous-site (Prévision), en tête de la colonne de l'article :
+// titre, chapeau, temps de lecture, image décorative fondue sous le dégradé des bandeaux.
+// Contrat de classes pour `components.rubrique_band()` (`components/bands.lua`).
+// Il occupe toute la largeur de la colonne blanche et colle à son haut : il annule la
+// marge intérieure de la colonne (et la remise à zéro des marges de ses enfants,
+// d'où le sélecteur `.ife-article__main >`).
+.ife-article__main > .ife-band-rubrique {
+    margin: calc(-1 * var(--ife-spacer-4)) calc(-1 * var(--ife-spacer-4)) 0;
+}
+
+.ife-band-rubrique {
+    width: auto;
+    border: 0;
+    // Maquette : dégradé des bandeaux (anthracite plein à gauche, effacé vers la droite)
+    // sur un voile anthracite à 72 % qui assombrit toute l'image.
+    .ife-band__media::after {
+        background: var(--ife-band-gradient), var(--ife-voile);
+    }
+    .ife-band__inner {
+        min-height: 0;
+        padding: var(--ife-spacer-5) var(--ife-page-pad);
+    }
+    .ife-band__content {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--ife-spacer-4);
+        max-width: none;
+    }
+    &__title {
+        margin: 0;
+        @include ife-h2-lg;
+        color: var(--ife-blanc);
+        text-shadow: var(--ife-text-shadow-dark);
+    }
+    &__lead {
+        margin: calc(var(--ife-spacer-3) - var(--ife-spacer-4)) 0 0;
+        @include ife-text-base;
+        color: var(--ife-blanc);
+        text-shadow: var(--ife-text-shadow-dark);
+    }
+}
+
+// Mobile : le titre de la rubrique prend la taille du titre de la page (h1 du bandeau
+// d'article), plutôt que celle d'un grand titre de section.
+@include ife-below($ife-bp-nav) {
+    .ife-band-rubrique__title {
+        @include ife-h1-sm;
+    }
+}

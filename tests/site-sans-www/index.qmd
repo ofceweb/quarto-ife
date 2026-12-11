@@ -8,17 +8,17 @@ format:
 Blocs de l'accueil qui appellent des images de l'extension : logos du bandeau informatif, drapeaux et icône PDF des publications, plume de la date, calendrier et lieu des actualités, enveloppe du bandeau de présentation.
 
 ::: column-screen
-{{< bandeauinformatif >}}
+{{< ife-band-info >}}
 :::
 
 ::: column-screen
-{{< publications >}}
+{{< ife-home-publications >}}
 :::
 
 ::: column-screen-inset
-{{< actualite >}}
+{{< ife-home-news >}}
 :::
 
 ::: column-screen
-{{< bandeaupresentation >}}
+{{< ife-band-presentation >}}
 :::

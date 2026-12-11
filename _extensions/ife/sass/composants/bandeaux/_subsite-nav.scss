@@ -1,0 +1,141 @@
+// Menu secondaire d'un sous-site, sous son bandeau (Figma « Menu secondaire ») : barre
+// blanche, entrées centrées en boutons sous-menu (`.ife-btn--sous-menu`), filet gris
+// dessous. Chaque entrée déplie la liste de ses rubriques (Figma « Sous-menu »,
+// variante verticale). Mobile : bouton « Menu <sous-site> » qui ouvre le menu en
+// fenêtre plein écran, comme le sommaire d'un article.
+// Contrat de classes pour `components.subsite_menu()` et `subsite/menu.js`.
+// Chevron qui se retourne : `icones/_chevron.scss`.
+.ife-subsite-nav {
+    // Hors du bloc pleine largeur du bandeau : la bande peut rester collée au
+    // défilement tout le long de la page (mobile, `layout/_sticky-bar.scss`).
+    grid-column: screen-start / screen-end;
+    position: relative;
+    z-index: 999;
+    padding: var(--ife-spacer-2) var(--ife-spacer-5);
+    border-bottom: 1px solid var(--ife-grey-light);
+    background-color: var(--ife-blanc);
+    color: var(--ife-primary);
+    &__open {
+        @include ife-open-button;
+    }
+    // Fenêtre du menu sur mobile : vide et fermée tant que « Menu » ne l'ouvre pas.
+    &__dialog {
+        position: static;
+        box-sizing: border-box;
+        width: auto;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        &:not([open]) {
+            display: none;
+        }
+    }
+    &__content[hidden] {
+        display: none;
+    }
+    // Titre et croix : seulement dans la fenêtre, sur mobile.
+    &__head {
+        display: none;
+    }
+    &__dialog &__head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--ife-spacer-3);
+    }
+    &__title {
+        margin: 0;
+        @include ife-h2-sm;
+    }
+    &__close[hidden] {
+        display: none;
+    }
+    &__list {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: var(--ife-spacer-2);
+        margin: 0;
+        padding: var(--ife-spacer-1);
+        list-style: none;
+    }
+    &__item {
+        position: relative;
+    }
+    // Liste des rubriques : panneau blanc bordé, sous l'entrée.
+    &__panel {
+        position: absolute;
+        top: calc(100% + var(--ife-spacer-2));
+        left: 0;
+        z-index: 1000;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--ife-spacer-2);
+        min-width: 15.5rem;
+        margin: 0;
+        padding: var(--ife-spacer-3);
+        border: 1px solid var(--ife-primary);
+        background-color: var(--ife-blanc);
+        list-style: none;
+        &[hidden] {
+            display: none;
+        }
+        .ife-btn {
+            width: 100%;
+        }
+    }
+}
+
+// Lien d'évitement du menu (`article/skip-links.lua`), juste avant lui, en pleine largeur.
+.ife-subsite-nav__skip {
+    grid-column: screen-start / screen-end;
+    justify-self: start;
+}
+
+// Mobile : bande « Menu <sous-site> » ; le menu s'ouvre en fenêtre plein écran, titre à
+// gauche et croix à droite, entrées les unes sous les autres, rubriques dessous.
+@include ife-below($ife-bp-nav) {
+    // Le menu tient en un bouton : rien à sauter.
+    .ife-skip-inline.ife-subsite-nav__skip {
+        display: none;
+    }
+    .ife-subsite-nav {
+        padding: var(--ife-spacer-3) var(--ife-page-pad);
+        &__dialog:modal {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            max-height: none;
+            padding: var(--ife-spacer-3) var(--ife-page-pad);
+            background-color: var(--ife-grey-light);
+            overflow-y: auto;
+            overscroll-behavior: contain;
+        }
+        &__dialog &__content {
+            display: flex;
+            flex-direction: column;
+            gap: var(--ife-spacer-4);
+        }
+        &__list {
+            flex-direction: column;
+            align-items: stretch;
+            padding: 0;
+        }
+        &__item > .ife-btn {
+            width: 100%;
+        }
+        &__panel {
+            position: static;
+            min-width: 0;
+            margin-top: var(--ife-spacer-2);
+        }
+    }
+    html:has(.ife-subsite-nav__dialog:modal) {
+        overflow: hidden;
+    }
+}

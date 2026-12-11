@@ -22,9 +22,13 @@ $ife-img-path: "/assets/img";
     border: 0 !important;
 }
 
-@import "components/skip-link";
-@import "components/brand-button";
-@import "components/social";
+@import "layout/skip-link";
+@import "composants/boutons/brand-button";
+@import "composants/icones/social";
+@import "composants/boutons/button";
+@import "composants/formulaires/search";
+@import "composants/formulaires/suggestions";
 @import "layout/header";
+@import "layout/nav";
 @import "layout/footer";
 @import "img-band";
