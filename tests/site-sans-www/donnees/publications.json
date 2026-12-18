@@ -46,6 +46,16 @@
       "lang": "FR",
       "keywords": ["commerce international"],
       "source": "externe"
+    },
+    {
+      "url": "https://ife.eco/ofce/pb/ife/4/",
+      "title": "Publication de l'IFE à adresse complète",
+      "authors": "Auteur Interne",
+      "date": "2026-11-05",
+      "type": "Policy brief",
+      "lang": "FR",
+      "keywords": ["dette publique"],
+      "source": "ofce"
     }
   ]
 }

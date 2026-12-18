@@ -65,6 +65,8 @@ La carte reprend aussi l'auteur, les dates et l'image du bandeau. Sans image, el
 
 Le champ `source` d'une publication donne son badge de source : `ife`, `ofce` (IFE|OFCE), `cepii` (IFE|CEPII), ou `externe` (« Publication externe ») pour une publication que l'IFE n'a pas produite. C'est ce champ qui compte, et non l'adresse du lien : une publication de l'IFE déposée sur HAL garde son badge IFE.
 
+Le lien d'une carte, d'un bouton, d'un bandeau ou d'une actualité vers une page d'ife.eco s'ouvre dans le même onglet, que son adresse soit courte (`/ofce/prev/`) ou complète (`https://ife.eco/ofce/prev/`). Un lien vers un autre site ou vers un fichier, comme un PDF, s'ouvre dans un nouvel onglet.
+
 ## Catégories de contenu
 
 Les catégories (Blog, Écographe, Prévision…) sont écrites à un seul endroit, `_extensions/ife/categories.yml` : leur clé, leur couleur, les textes qui les reconnaissent dans le libellé d'une publication, et la langue de ce libellé s'il n'est pas en français. L'étiquette, le filet des bandeaux et les filtres en prennent la couleur. Après une modification, `scripts/build-assets.sh` réécrit `sass/base/_categories.scss`, et `scripts/build-assets.sh --check` échoue tant que ce n'est pas fait.

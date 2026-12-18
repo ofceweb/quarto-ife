@@ -11,6 +11,7 @@ Noms des composants : anciens noms acceptés avec un avertissement, même
 rendu qu'avec les nouveaux, et même table dans renames.lua et le README.
 Boîtes : résumé lu dans `abstract`, encadrés et notes de Quarto numérotés,
 titres de section hors du sommaire, repli, ancien `.exergue` avec un avertissement.
+Liens des composants : même onglet vers ife.eco, nouvel onglet annoncé vers un autre site.
 """
 import collections
 import pathlib
@@ -350,10 +351,37 @@ if len(found) != 1 or "ife-box--tip" not in found[0][0]:
     errors.append("defauts/nouveaux-noms.html : encadré absent")
 
 
+# --- Liens des composants : même onglet ou nouvel onglet ----------------------
+# Une adresse d'ife.eco, même écrite en entier, reste dans l'onglet ; un autre site
+# s'ouvre dans un nouvel onglet et le dit (« (nouvelle fenêtre) »). Les fichiers sont
+# traités par le script de la page, que ce contrôle ne voit pas.
+def links(name, href):
+    """Liens de la page vers `href` : [(attributs de la balise, contenu)]."""
+    return re.findall(rf'<a\s([^>]*href="{re.escape(href)}"[^>]*)>(.*?)</a>', html(name), re.S)
+
+
+def expect_links(name, href, new_tab):
+    found = links(name, href)
+    if not found:
+        errors.append(f"{name} : aucun lien vers {href}")
+    for attrs, content in found:
+        if ('target="_blank"' in attrs) != new_tab or ("(nouvelle fenêtre)" in content) != new_tab:
+            where = "un nouvel onglet" if new_tab else "le même onglet"
+            errors.append(f"{name} : le lien vers {href} ne s'ouvre pas dans {where}")
+
+
+for href in ("https://ife.eco/ofce/pb/ife/4/", "http://ife.eco/ofce/agenda/",
+             "https://www.IFE.eco/ofce/nowcast/"):
+    expect_links("index.html", href, False)
+for href in ("https://www.ofce.fr/", "https://www.cepii.fr/", "https://ife.economie.fr/"):
+    expect_links("index.html", href, True)
+expect_links("ofce.html", "https://ife.eco/", False)
+
+
 if errors:
     print(f"{len(errors)} défaut(s) de structure :", file=sys.stderr)
     for line in errors:
         print("  " + line, file=sys.stderr)
     sys.exit(1)
 print("Structure : un h1 par page, identifiants uniques, sections et textes attendus, "
-      "anciens et nouveaux noms des composants, boîtes.")
+      "anciens et nouveaux noms des composants, boîtes, liens des composants.")

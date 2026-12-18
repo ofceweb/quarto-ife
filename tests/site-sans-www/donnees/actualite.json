@@ -7,6 +7,34 @@
       "location": "10 Place de Catalogne, Paris 14eme",
       "url": "https://www.ofce.fr/",
       "lang": "FR"
+    },
+    {
+      "type": "Conférence",
+      "title": "Conférence sur ife.eco en http",
+      "date": "2026-11-04T10:00",
+      "url": "http://ife.eco/ofce/agenda/",
+      "lang": "FR"
+    },
+    {
+      "type": "Conférence",
+      "title": "Conférence sur www.ife.eco",
+      "date": "2026-11-05T10:00",
+      "url": "https://www.IFE.eco/ofce/nowcast/",
+      "lang": "FR"
+    },
+    {
+      "type": "Appel",
+      "title": "Appel à contributions en PDF sur ife.eco",
+      "date": "2026-11-06T10:00",
+      "url": "https://ife.eco/communications/appel.pdf",
+      "lang": "FR"
+    },
+    {
+      "type": "Séminaire",
+      "title": "Séminaire sur un site voisin",
+      "date": "2026-11-07T10:00",
+      "url": "https://ife.economie.fr/",
+      "lang": "FR"
     }
   ]
 }

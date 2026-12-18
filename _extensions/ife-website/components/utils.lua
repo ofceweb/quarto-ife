@@ -356,21 +356,37 @@ function utils.lang_attr(lang)
     return ""
 end
 
---- Attributs `target`/`rel` pour une URL http(s)
+--- Hôtes du site lui-même : une adresse complète vers l'un d'eux reste dans l'onglet,
+--- y compris sur une recette servie à une autre adresse.
+local SITE_HOSTS = { ["ife.eco"] = true, ["www.ife.eco"] = true }
+
+--- Vrai si l'adresse mène à un autre site : `http(s)://` vers un hôte autre qu'ife.eco.
+--- Une adresse courte (`/ofce/…`) ou complète vers ife.eco reste dans l'onglet. Les
+--- fichiers d'ife.eco sont ouverts dans un nouvel onglet par le script de la page
+--- (`_extensions/ife/html/nouvel-onglet.html`).
+--- @param url string
+--- @return boolean
+local function opens_new_tab(url)
+    local host = utils.to_str(url):lower():match("^https?://([^/?#:]*)")
+    return host ~= nil and not SITE_HOSTS[host]
+end
+
+--- Attributs `target`/`rel` d'un lien vers un autre site (`opens_new_tab`)
 --- @param url string
 --- @return string
 function utils.link_attrs(url)
-    if utils.to_str(url):match("^https?://") then
+    if opens_new_tab(url) then
         return ' target="_blank" rel="noopener noreferrer"'
     end
     return ""
 end
 
---- Mention masquée « nouvelle fenêtre » pour une URL http(s)
+--- Mention masquée « nouvelle fenêtre » d'un lien vers un autre site, avec la même
+--- règle que `utils.link_attrs`, pour annoncer exactement les nouveaux onglets
 --- @param url string
 --- @return string
 function utils.new_window_hint(url)
-    if utils.to_str(url):match("^https?://") then
+    if opens_new_tab(url) then
         return '<span class="visually-hidden"> (nouvelle fenêtre)</span>'
     end
     return ""

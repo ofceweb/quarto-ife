@@ -3,15 +3,19 @@
 // onglet, pour ne jamais remplacer la page en cours. Le texte masqué
 // « (nouvelle fenêtre) » le dit aux lecteurs d'écran (RGAA 13.2).
 // Les liens internes au site (menu, cartes, ancres de la page) restent dans l'onglet.
+// Un lien vers ife.eco ou www.ife.eco est interne, quelle que soit l'adresse qui sert
+// la page : sur la recette aussi, il reste dans l'onglet comme en production.
 // Un lien qui a déjà un `target` (composants, header, footer) n'est pas modifié,
 // ni un lien `download`, qui télécharge le fichier sans quitter la page.
 // `window.ifeNewTab(adresse)` applique la même règle aux scripts qui ouvrent une adresse
 // (suggestions de recherche).
 window.ifeNewTab = function (href) {
   var FILE = /\.(pdf|csv|xlsx?|ods|docx?|odt|pptx?|zip|bib|ris|txt)$/i;
+  var SITE = ["ife.eco", "www.ife.eco"];
   var url = new URL(href, window.location.href);
   if (url.protocol !== "http:" && url.protocol !== "https:") return false;
-  return url.origin !== window.location.origin || FILE.test(url.pathname);
+  var internal = url.origin === window.location.origin || SITE.indexOf(url.hostname) !== -1;
+  return !internal || FILE.test(url.pathname);
 };
 document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("a[href]").forEach(function (a) {
