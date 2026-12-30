@@ -4,6 +4,7 @@
 -- Chargé par un shortcode ou un filtre, qui a déjà ajouté `ife-website/` aux chemins
 -- de `require` : les modules partagés y portent le nom `components.<module>`.
 local utils = require("components.utils")
+local labels = require("components.labels")
 local boutons = require("components.buttons")
 local etiquettes = require("components.badges")
 
@@ -25,7 +26,7 @@ function bandeaux.publication_actions(block, item)
     local url = utils.pick(item, "cta_url", "url")
     if url ~= "" then
         local label = utils.pick(item, "cta_label")
-        if label == "" then label = "Lire cet article" end
+        if label == "" then label = labels.get("Lire cet article") end
         local subtitle = pandoc.utils.stringify(
             pandoc.read(utils.pick(item, "subtitle"), "markdown").blocks
         )
@@ -35,7 +36,7 @@ function bandeaux.publication_actions(block, item)
             "solid-light",
             "arrow",
             nil,
-            subtitle ~= "" and (" : " .. subtitle) or nil,
+            subtitle ~= "" and (labels.get(" : ") .. subtitle) or nil,
             "ife-band__cta"
         ))
     end
@@ -128,12 +129,13 @@ end
 --- @param item table Dernière publication : `title`, `url`, `date`, `updated`, `excerpt`,
 ---   `authors`, `number`
 --- @param opts table `title` (« L'Ecograph »), `category` (clé de couleur), `button`
----   (libellé du bouton, `{numero}` remplacé par `number`), `image` (fond décoratif),
+---   (libellé du bouton, `{numero}` remplacé par `number`), `image` (fond décoratif, ou
+---   `publication` pour l'image de la publication),
 ---   `level` (niveau du titre, voir `utils.band_heading_level` ; 1 par défaut)
 --- @return string
 function bandeaux.listing_band(item, opts)
     local label = utils.to_str(opts.button)
-    if label == "" then label = "Lire cet article" end
+    if label == "" then label = labels.get("Lire cet article") end
     label = label:gsub("{numero}", utils.to_str(utils.pick(item, "number")))
     local band_item = {
         subtitle = utils.pick(item, "title"),
@@ -143,7 +145,7 @@ function bandeaux.listing_band(item, opts)
         author = utils.pick(item, "authors", "author"),
         cta_url = utils.pick(item, "url"),
         cta_label = label,
-        image = opts.image,
+        image = opts.image == "publication" and utils.pick(item, "image") or opts.image,
     }
     local key = utils.to_str(opts.category)
     local stripe = "ife-band-category" .. (key ~= "" and (" ife-band-category--" .. key) or "")
@@ -308,7 +310,8 @@ function bandeaux.article_band(item, level)
     local authors = etiquettes.authors_html(utils.pick(item, "authors", "author"), "")
     if authors ~= "" then
         authors = string.format(
-            '<p class="ife-band-article__authors"><span class="ife-band-article__by">Par</span><span>%s</span></p>',
+            '<p class="ife-band-article__authors"><span class="ife-band-article__by">%s</span><span>%s</span></p>',
+            labels.get("Par"),
             (authors:gsub("^<p>", ""):gsub("</p>$", ""))
         )
     end
@@ -316,8 +319,8 @@ function bandeaux.article_band(item, level)
     local jel = utils.html_escape(utils.pick(item, "jel"))
     if jel ~= "" then
         jel = string.format(
-            '<p class="ife-band-article__jel"><abbr title="Journal of Economic Literature" lang="en">JEL</abbr> : %s</p>',
-            jel
+            '<p class="ife-band-article__jel"><abbr title="Journal of Economic Literature" lang="en">JEL</abbr>%s%s</p>',
+            labels.get(" : "), jel
         )
     end
 
@@ -326,7 +329,7 @@ function bandeaux.article_band(item, level)
     -- le sommaire quand la page en a un (filtre `article/skip-links.lua`).
     local skip = ""
     if authors ~= "" or tags ~= "" then
-        skip = '<a class="ife-skip-inline" href="#ife-article-content">Aller au contenu de l\'article</a>'
+        skip = '<a class="ife-skip-inline" href="#ife-article-content">' .. labels.get("Aller au contenu de l'article") .. "</a>"
     end
 
     return table.concat({
@@ -336,7 +339,7 @@ function bandeaux.article_band(item, level)
         utils.el(
             "h" .. level,
             "ife-band-article__title",
-            utils.html_escape(utils.pick(item, "title")),
+            utils.title_html(utils.pick(item, "title")),
             utils.lang_attr(utils.pick(item, "lang"))
         ),
         utils.el("p", "ife-band-article__collection", utils.html_escape(utils.pick(item, "collection"))),

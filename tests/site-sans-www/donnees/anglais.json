@@ -1,0 +1,38 @@
+{
+  "items": [
+    {
+      "url": "https://www.ofce.fr/pdf/test.pdf",
+      "title": "A PDF publication",
+      "authors": "First Author",
+      "date": "2026-11-19",
+      "updated": "2026-11-20",
+      "type": "Blog",
+      "lang": "EN",
+      "keywords": [
+        "debt"
+      ],
+      "source": "ofce",
+      "image": "https://www.ofce.fr/images/test.png",
+      "reading_time": 4,
+      "filters": {
+        "type": [
+          "Blog"
+        ]
+      }
+    },
+    {
+      "url": "https://www.cepii.fr/",
+      "title": "Une publication en français",
+      "authors": "Second Author",
+      "date": "2026-08-18",
+      "type": "Ecograph",
+      "lang": "FR",
+      "source": "externe",
+      "filters": {
+        "type": [
+          "Ecograph"
+        ]
+      }
+    }
+  ]
+}

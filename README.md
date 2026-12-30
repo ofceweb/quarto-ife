@@ -87,6 +87,38 @@ Le résumé, l'encadré et la note d'un article prennent la même boîte grise b
 
 L'encadré et la note prennent la boîte dans tout document au format `ife-html`, même rendu seul. Les autres blocs de Quarto (`callout-warning`, `callout-important`, `callout-caution`) gardent leur apparence.
 
+## Article avec un PDF
+
+Un article peut produire sa page et un PDF à partir du même fichier, avec un format Typst à côté d'`ife-html`. La structure de la page, c'est-à-dire les blocs `.ife-article*`, n'existe que dans la page : le PDF contient le texte seul, avec la mise en page de son format. Une bande pleine largeur s'écrit alors en HTML brut (`<div class="column-screen">`), parce que la classe `column-screen` d'un bloc Markdown change aussi la mise en page du PDF.
+
+Dans la page, le texte de l'auteur s'adapte à la structure (`_extensions/ife-website/article/page-layout.lua`) :
+
+- un contenu écrit pour la marge (`.column-margin`, `.aside`) s'affiche dans le texte, là où il est écrit, car la colonne de droite porte les boutons de l'article ;
+- quand le texte a des intertitres de niveau 1, tous descendent d'un niveau, et le titre du bandeau reste le seul `<h1>` ;
+- un bloc `.ife-links` qui ne contient que la bibliographie (`::: {#refs}`) disparaît quand le texte ne cite aucune référence.
+
+## Page en anglais
+
+Une page dont la langue est l'anglais (`lang: en`) affiche en anglais les libellés de l'article et de la liste, textes pour lecteurs d'écran compris, ainsi que les noms des graphiques, des tableaux et des encadrés. Le menu et le pied de page restent en français.
+
+Un composant écrit son libellé en français dans `labels.get("…")`, et `components/labels.lua` en donne la traduction. Un libellé sans traduction reste en français, avec un avertissement au rendu. Les composants de l'accueil, des sous-sites et des personnes n'ont pas de version anglaise.
+
+Une page qui existe dans les deux langues déclare ses deux adresses, relatives à la page. L'en-tête y mène par « FR / EN ». Sans cette clé, il affiche « EN (Coming soon) ».
+
+``` yaml
+ife-lang-links:
+  fr: "../../../fr/2026/mon-billet/"
+  en: "../../../en/2026/mon-billet/"
+```
+
+## Site servi dans un sous-dossier
+
+Un dépôt servi dans un sous-dossier d'ife.eco, comme le blog, déclare `ife-root: https://ife.eco` dans `_quarto.yml`. Les liens de l'en-tête et du pied de page écrits au rendu partent alors de la racine d'ife.eco. Sans cette clé, Quarto les rattache à la racine du dépôt, et ils sont faux quand `ife-band.js` ne remplace pas la bande.
+
+## Statistiques de visite
+
+Les visites sont comptées dans la propriété Google Analytics d'ife.eco. Un dépôt qui a la sienne la déclare dans `_quarto.yml` par la clé `ife-analytics`, et `ife-analytics: false` retire le script. Aucun appel ne part avant l'accord du lecteur dans le bandeau de cookies.
+
 ## Noms des composants
 
 Les pages appellent les composants par des noms anglais préfixés par `ife-` : shortcodes (`{{< ife-band-info >}}`), clés de l'en-tête (`ife-subsite:`), réglages des blocs sous `extensions: ife-website:`, classes (`::: {.ife-links}`) et attributs. Un nom de plusieurs mots s'écrit avec des tirets (`more-url`). Les fichiers JSON de données gardent leurs noms (`intro_title`, `last_name`).
@@ -226,3 +258,5 @@ Une modification de l'extension n'atteint aucun dépôt tant qu'elle n'est pas p
 6. Déployer `ife_webhome`, dont le rendu met en ligne les fichiers communs sous `/assets/` : une modification de la bande atteint alors toutes les pages, sans nouveau rendu des autres dépôts ([docs/injection-bande.md](docs/injection-bande.md)).
 
 Les sites prennent la nouvelle version à leur rendu suivant.
+
+Le blog garde les pages finies de ses billets et installe la dernière version à chaque rendu. Une version qui change la structure d'une page d'article demande donc un nouveau rendu complet du blog : ses pages enregistrées recevraient sinon des styles qui ne leur correspondent plus.

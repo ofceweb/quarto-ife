@@ -4,6 +4,7 @@
 -- Chargé par un shortcode ou un filtre, qui a déjà ajouté `ife-website/` aux chemins
 -- de `require` : les modules partagés y portent le nom `components.<module>`.
 local utils = require("components.utils")
+local labels = require("components.labels")
 local etiquettes = require("components.badges")
 local boutons = require("components.buttons")
 
@@ -40,12 +41,12 @@ end
 --- @return string
 local function publication_title(item, class_name, level)
     local url = utils.pick(item, "url", 1)
-    local title = utils.html_escape(utils.pick(item, "title", 3))
+    local title = utils.title_html(utils.pick(item, "title", 3))
     if title ~= "" and url ~= "" then
         local attrs, hint = utils.link_attrs(url), utils.new_window_hint(url)
         if etiquettes.is_pdf(url) then
             attrs = ' target="_blank" rel="noopener noreferrer"'
-            hint = '<span class="visually-hidden"> (PDF, nouvelle fenêtre)</span>'
+            hint = '<span class="visually-hidden">' .. labels.get(" (PDF, nouvelle fenêtre)") .. "</span>"
             local start, last = title:match("^(.-)(%S+)%s*$")
             -- Ponctuation précédée d'une espace (« décennies ? ») : le mot reste avec elle.
             if last:match("^%p+$") or last == "»" then

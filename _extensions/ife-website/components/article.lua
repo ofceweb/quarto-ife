@@ -4,10 +4,12 @@
 -- Chargé par un shortcode ou un filtre, qui a déjà ajouté `ife-website/` aux chemins
 -- de `require` : les modules partagés y portent le nom `components.<module>`.
 local utils = require("components.utils")
+local labels = require("components.labels")
 local etiquettes = require("components.badges")
 local boutons = require("components.buttons")
 local icones = require("components.icons")
 local renames = require("components.renames")
+local project = require("components.project")
 
 local article = {}
 
@@ -32,17 +34,13 @@ local SHARE_NETWORKS = {
 -- Icône du bouton « Partage & Citation ».
 local SHARE_ICON = IMG .. "/share_icon.svg"
 
-local LICENCE = {
-    label = "CC BY 4.0",
-    full = "Licence Creative Commons ",
-    url = "https://creativecommons.org/licenses/by/4.0/deed.fr",
-}
-
-local ANNEXES_LABEL = "Annexes et évènements"
+local LICENCE_URL = "https://creativecommons.org/licenses/by/4.0/deed."
 
 -- Croix des fenêtres : ferme la fenêtre (actions.js), le focus revient au bouton.
-local CLOSE_BUTTON = '<button type="button" class="ife-modal__close" aria-label="Fermer la fenêtre">'
-    .. '<i class="bi bi-x-lg" aria-hidden="true"></i></button>'
+local function close_button()
+    return '<button type="button" class="ife-modal__close" aria-label="' .. labels.get("Fermer la fenêtre") .. '">'
+        .. '<i class="bi bi-x-lg" aria-hidden="true"></i></button>'
+end
 
 local function share_networks(url, title)
     local u, t = utils.url_encode(url), utils.url_encode(title)
@@ -50,8 +48,8 @@ local function share_networks(url, title)
     for _, n in ipairs(SHARE_NETWORKS) do
         local inner = string.format(
             '<img src="%s" alt="" width="16" height="16" />'
-                .. '<span class="visually-hidden">Partager sur %s (nouvelle fenêtre)</span>',
-            n.icon, n.name
+                .. '<span class="visually-hidden">%s</span>',
+            n.icon, labels.get("Partager sur %s (nouvelle fenêtre)"):format(n.name)
         )
         local item
         if n.href then
@@ -104,10 +102,10 @@ end
 function article.article_authors(item)
     local names = etiquettes.authors_html(utils.pick(item, "authors", "author"), "")
     if names == "" then return "" end
-    local label = names:find("</span>, <span", 1, true) and "Auteurs" or "Auteur"
+    local label = names:find("</span>, <span", 1, true) and labels.get("Auteurs :") or labels.get("Auteur :")
     return string.format(
         '<div class="ife-article-authors"><p class="ife-article-authors__list">'
-            .. '<span class="visually-hidden">%s : </span>%s</p></div>',
+            .. '<span class="visually-hidden">%s </span>%s</p></div>',
         label,
         (names:gsub("^<p>", ""):gsub("</p>$", ""))
     )
@@ -127,8 +125,8 @@ function article.citation_modal(citation, id)
         scripts = { "../article/actions.js" },
     })
     return '<dialog class="ife-modal ife-share" id="' .. id .. '" aria-labelledby="' .. id .. '-title">'
-        .. CLOSE_BUTTON
-        .. '<h2 class="ife-share__title" id="' .. id .. '-title">Pour citer</h2>'
+        .. close_button()
+        .. '<h2 class="ife-share__title" id="' .. id .. '-title">' .. labels.get("Pour citer") .. '</h2>'
         .. '<p class="ife-share__citation">' .. citation .. "</p>"
         .. "</dialog>"
 end
@@ -158,40 +156,40 @@ function article.article_share(item, url, bib, modal)
             "html",
             { wrap_text = "none" }
         ):gsub("%s+$", "")
-        table.insert(parts, share_part("Citation", '<p class="ife-share__citation">' .. citation .. "</p>"))
+        table.insert(parts, share_part(labels.get("Citation"), '<p class="ife-share__citation">' .. citation .. "</p>"))
     end
 
     if bib then
-        local hidden = ' la référence BibTeX'
+        local hidden = labels.get(" la référence BibTeX")
         table.insert(parts, share_part("BibTeX", string.format(
             '<div class="ife-share__actions">'
                 .. '<button type="button" class="ife-btn ife-btn--outline-dark" data-copy="%s">'
-                .. 'Copier<span class="visually-hidden">%s</span></button>'
+                .. '%s<span class="visually-hidden">%s</span></button>'
                 .. '<a class="ife-btn ife-btn--outline-dark" href="%s" download>'
-                .. '%s<span>Télécharger<span class="visually-hidden">%s (BIB)</span></span></a>'
+                .. '%s<span>%s<span class="visually-hidden">%s (BIB)</span></span></a>'
                 .. "</div>"
                 .. '<p class="ife-share__status" role="status"></p>',
-            utils.html_escape(bib.text), hidden,
+            utils.html_escape(bib.text), labels.get("Copier"), hidden,
             utils.html_escape(bib.href),
-            icones.bi_icon("bi-download"), hidden
+            icones.bi_icon("bi-download"), labels.get("Télécharger"), hidden
         )))
     end
 
     table.insert(parts, string.format(
-        '<div class="ife-links"><h3>Réutilisation</h3><ul><li><a href="%s">'
-            .. '<span class="visually-hidden">%s</span>%s</a></li></ul></div>',
-        LICENCE.url, LICENCE.full, LICENCE.label
+        '<div class="ife-links"><h3>%s</h3><ul><li><a href="%s">'
+            .. '<span class="visually-hidden">%s</span>CC BY 4.0</a></li></ul></div>',
+        labels.get("Réutilisation"), LICENCE_URL .. labels.lang(), labels.get("Licence Creative Commons ")
     ))
 
     if modal then
         return '<dialog class="ife-modal ife-share" id="ife-share-modal" aria-labelledby="ife-share-modal-title">'
-            .. CLOSE_BUTTON
-            .. '<h2 class="ife-share__title" id="ife-share-modal-title">Partager</h2>'
+            .. close_button()
+            .. '<h2 class="ife-share__title" id="ife-share-modal-title">' .. labels.get("Partager") .. '</h2>'
             .. table.concat(parts)
             .. "</dialog>"
     end
     return '<section class="ife-share" aria-labelledby="ife-share-title">'
-        .. '<h2 class="ife-share__title" id="ife-share-title">Partager</h2>'
+        .. '<h2 class="ife-share__title" id="ife-share-title">' .. labels.get("Partager") .. '</h2>'
         .. table.concat(parts)
         .. "</section>"
 end
@@ -256,16 +254,17 @@ function article.article_item(meta)
     }
 end
 
---- Adresse complète de la page : `site-url` (`_quarto.yml`) suivi du chemin de la page.
---- @param meta table Métadonnées du document
+--- Adresse complète de la page : `site-url` et `site-path` du site, puis le chemin de la
+--- page, sans `index.html`.
 --- @return string
-function article.page_url(meta)
-    local site = "https://ife.eco"
-    if meta.website and meta.website["site-url"] then
-        site = pandoc.utils.stringify(meta.website["site-url"])
-    end
+function article.page_url()
+    local site = project.website()
+    local base = utils.to_str(site["site-url"] or "https://ife.eco"):gsub("/+$", "")
+    local path = utils.to_str(site["site-path"]):gsub("^/+", ""):gsub("/+$", "")
+    if path ~= "" and base:sub(-#path - 1) ~= "/" .. path then base = base .. "/" .. path end
     local rel = quarto.doc.input_file:sub(#quarto.project.directory + 2):gsub("%.qmd$", ".html")
-    return (site:gsub("/$", "")) .. "/" .. rel
+    if rel == "index.html" then rel = "" else rel = rel:gsub("/index%.html$", "/") end
+    return base .. "/" .. rel
 end
 
 --- Fichier BibTeX de l'article (champ `bibtex`), lu à côté de la page.
@@ -315,20 +314,21 @@ local function download_html(downloads, draft)
     end
     if #links == 0 then return "" end
     local icon = icones.bi_icon("bi-download")
+    local label = '<span class="ife-actions__label">' .. labels.get("Télécharger") .. "</span>"
+    local object = labels.get(" l'article")
     -- Brouillon : bouton inactif, sans lien ni liste de formats.
     if draft then
         return '<li class="ife-actions__item ife-actions__item--download">'
             .. '<button type="button" class="ife-btn ife-btn--outline-dark ife-actions__btn" disabled>'
-            .. icon .. '<span class="ife-actions__label">Télécharger</span>'
-            .. '<span class="visually-hidden"> l\'article</span></button></li>'
+            .. icon .. label
+            .. '<span class="visually-hidden">' .. object .. '</span></button></li>'
     end
     if #links == 1 then
         return string.format(
             '<li class="ife-actions__item ife-actions__item--download">'
                 .. '<a class="ife-btn ife-btn--outline-dark ife-actions__btn" href="%s" download>'
-                .. '%s<span class="ife-actions__label">Télécharger</span>'
-                .. '<span class="visually-hidden"> l\'article (%s)</span></a></li>',
-            links[1].href, icon, links[1].label
+                .. '%s%s<span class="visually-hidden">%s (%s)</span></a></li>',
+            links[1].href, icon, label, object, links[1].label
         )
     end
     local items = {}
@@ -339,11 +339,10 @@ local function download_html(downloads, draft)
         '<li class="ife-actions__item ife-actions__item--download">'
             .. '<button type="button" class="ife-btn ife-btn--outline-dark ife-actions__btn" '
             .. 'aria-expanded="false" aria-controls="ife-downloads">'
-            .. '%s<span class="ife-actions__label">Télécharger</span>'
-            .. '<span class="visually-hidden"> l\'article</span>'
+            .. '%s%s<span class="visually-hidden">%s</span>'
             .. '<i class="bi bi-chevron-down ife-actions__chevron" aria-hidden="true"></i></button>'
             .. '<ul class="ife-actions__formats" id="ife-downloads" hidden>%s</ul></li>',
-        icon, table.concat(items)
+        icon, label, object, table.concat(items)
     )
 end
 
@@ -369,8 +368,8 @@ local function annexes_modal(annexes)
     end
     if #parts == 0 then return "" end
     return '<dialog class="ife-modal ife-annexes" id="ife-annexes-modal" aria-labelledby="ife-annexes-modal-title">'
-        .. CLOSE_BUTTON
-        .. '<h2 class="ife-annexes__title" id="ife-annexes-modal-title">' .. ANNEXES_LABEL .. "</h2>"
+        .. close_button()
+        .. '<h2 class="ife-annexes__title" id="ife-annexes-modal-title">' .. labels.get("Annexes et évènements") .. "</h2>"
         .. table.concat(parts)
         .. "</dialog>"
 end
@@ -398,9 +397,9 @@ function article.article_actions(item, url, bib, draft)
     local share_attrs = 'aria-haspopup="dialog" data-modal="ife-share-modal"'
     if draft then
         local version = utils.html_escape(draft)
-        notice = '<p class="ife-actions__draft">Brouillon'
+        notice = '<p class="ife-actions__draft">' .. labels.get("Brouillon")
             .. (version ~= "" and (" (" .. version .. ")") or "")
-            .. "&middot;ne pas citer&middot;ne pas diffuser</p>"
+            .. "&middot;" .. labels.get("ne pas citer") .. "&middot;" .. labels.get("ne pas diffuser") .. "</p>"
         share_attrs = "disabled"
     end
     local buttons = {
@@ -408,16 +407,16 @@ function article.article_actions(item, url, bib, draft)
             .. '<button type="button" class="ife-btn ife-btn--solid-dark ife-actions__btn" '
             .. share_attrs .. '>'
             .. '<img class="ife-actions__icon" src="' .. SHARE_ICON .. '" alt="" width="16" height="16" />'
-            .. '<span class="ife-actions__label">Partage &amp; Citation</span></button></li>',
+            .. '<span class="ife-actions__label">' .. labels.get("Partage &amp; Citation") .. '</span></button></li>',
         download_html(item.downloads or {}, draft ~= nil),
     }
     if annexes ~= "" then
         table.insert(buttons, '<li class="ife-actions__item ife-actions__item--annexes">'
             .. '<button type="button" class="ife-btn ife-btn--outline-dark ife-actions__btn" '
             .. 'aria-haspopup="dialog" data-modal="ife-annexes-modal">'
-            .. ANNEXES_LABEL .. "</button></li>")
+            .. labels.get("Annexes et évènements") .. "</button></li>")
     end
-    return '<nav class="ife-actions" aria-label="Actions de l\'article">' .. notice
+    return '<nav class="ife-actions" aria-label="' .. labels.get("Actions de l'article") .. '">' .. notice
         .. '<ul class="ife-actions__list">'
         .. table.concat(buttons)
         .. "</ul></nav>"
@@ -470,17 +469,18 @@ function article.toc_html(entries)
             utils.html_escape(e.id), e.html
         ))
     end
+    local title = labels.get("Sommaire")
     local list = '<ul class="ife-toc__list">' .. table.concat(items) .. "</ul>"
-    return '<nav class="ife-toc" id="ife-toc" aria-label="Sommaire">'
-        .. '<p class="ife-toc__title" aria-hidden="true">Sommaire</p>'
+    return '<nav class="ife-toc" id="ife-toc" aria-label="' .. title .. '">'
+        .. '<p class="ife-toc__title" aria-hidden="true">' .. title .. '</p>'
         .. '<button type="button" class="ife-toc__toggle" aria-haspopup="dialog" aria-controls="ife-toc-dialog">'
-        .. '<i class="bi bi-list" aria-hidden="true"></i><span>Sommaire</span></button>'
+        .. '<i class="bi bi-list" aria-hidden="true"></i><span>' .. title .. '</span></button>'
         .. list
         -- Mobile : fenêtre plein écran, comme le menu du header, croix à droite.
         .. '<dialog class="ife-toc__dialog" id="ife-toc-dialog" aria-labelledby="ife-toc-dialog-title">'
         .. '<div class="ife-toc__dialog-head">'
-        .. '<p class="ife-toc__dialog-title" id="ife-toc-dialog-title">Sommaire</p>'
-        .. '<button type="button" class="ife-nav-toggle ife-toc__close" aria-label="Fermer le sommaire">'
+        .. '<p class="ife-toc__dialog-title" id="ife-toc-dialog-title">' .. title .. '</p>'
+        .. '<button type="button" class="ife-nav-toggle ife-toc__close" aria-label="' .. labels.get("Fermer le sommaire") .. '">'
         .. '<i class="bi bi-x-lg" aria-hidden="true"></i></button>'
         .. "</div>"
         .. list

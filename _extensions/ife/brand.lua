@@ -13,6 +13,8 @@
 -- cepii pour IFE|CEPII. Pour ofce et cepii, le filtre pose `ife-brand` et
 -- `ife-brand-logo`, que template.html lit pour la classe de <body> et le
 -- logo. Pour ife, il ne pose rien de plus : la page est celle de l'IFE.
+--
+-- Langue : sur une page anglaise, le filtre pose `ife-en`.
 
 local IMG = "/site_libs/quarto-contrib/ife-img"
 local IMG_DIR = quarto.utils.resolve_path("assets/img")
@@ -56,6 +58,11 @@ function Meta(meta)
         resources = IMAGES,
     })
     meta["ife-img"] = IMG
+
+    -- Page anglaise : template.html et header.html, qui ne comparent pas une valeur.
+    if meta.lang and pandoc.utils.stringify(meta.lang):lower():match("^en%f[%A]") then
+        meta["ife-en"] = true
+    end
 
     if meta.institution == nil then return meta end
     local declared = pandoc.utils.stringify(meta.institution)

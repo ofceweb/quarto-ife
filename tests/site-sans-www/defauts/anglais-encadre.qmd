@@ -1,0 +1,17 @@
+---
+title: "Box in an English article"
+# Une page anglaise qui règle elle-même une partie de la numérotation : ses encadrés
+# gardent un nom anglais (scripts/check-structure.py).
+lang: en
+crossref:
+  fig-title: "Figure"
+  fig-prefix: "figure"
+---
+
+## Part one
+
+::: {#tip-a .callout-tip title="A box"}
+Text of the box.
+:::
+
+See @tip-a.

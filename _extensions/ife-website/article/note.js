@@ -5,6 +5,9 @@
 // de la fenêtre. Le focus revient alors à l'appel de note.
 // Sans ce script, les appels restent des liens vers la liste en fin de document.
 (function () {
+  // Libellés dans la langue de la page : t(français, anglais).
+  var EN = document.documentElement.lang.slice(0, 2) === "en";
+  function t(fr, en) { return EN ? en : fr; }
   function init() {
     var refs = document.querySelectorAll("a.footnote-ref");
     if (!refs.length) return;
@@ -18,7 +21,7 @@
     dialog.innerHTML =
       '<p class="ife-note__number" id="ife-note-title"></p>' +
       '<div class="ife-note__text" id="ife-note-text"></div>' +
-      '<button type="button" class="ife-note__close" aria-label="Fermer la note" autofocus>' +
+      '<button type="button" class="ife-note__close" aria-label="' + t("Fermer la note", "Close the note") + '" autofocus>' +
       '<i class="bi bi-x-lg" aria-hidden="true"></i></button>';
     document.body.appendChild(dialog);
 

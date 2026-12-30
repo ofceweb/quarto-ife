@@ -7,6 +7,7 @@ local utils = {}
 
 -- Anciens noms des shortcodes, arguments et clés, acceptés pendant une version.
 local renames = require("components.renames")
+local labels = require("components.labels")
 
 -- Dossier où Quarto copie les images de l'extension (ife/assets/img/) : la
 -- dépendance ife-img déclarée par ife/brand.lua. Quarto rend relative à
@@ -23,6 +24,17 @@ function utils.html_escape(text)
     text = string.gsub(text, ">", "&gt;")
     text = string.gsub(text, '"', "&quot;")
     return text
+end
+
+--- Titre échappé, dont la ponctuation double reste sur la ligne de son mot : l'espace qui
+--- la sépare devient insécable (« perfusion ? »). `*mot*` s'affiche en italique.
+--- @param text string|nil
+--- @return string
+function utils.title_html(text)
+    local html = utils.html_escape(text):gsub(" ([?!:;])", "\u{a0}%1")
+    html = html:gsub(" »", "\u{a0}»"):gsub("« ", "«\u{a0}")
+    html = html:gsub("%*([^%s%*][^%*]*)%*", "<em>%1</em>")
+    return html
 end
 
 --- Rend un champ texte (Markdown + HTML inline) en HTML inline, sans
@@ -255,12 +267,22 @@ local MONTHS_FR_SHORT = {
     "juil.", "août", "sept.", "oct.", "nov.", "déc."
 }
 
---- Formate une date ISO (`YYYY-MM-DD` ou `YYYY-MM-DDTHH:MM`) en français.
+local MONTHS_EN = {
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December"
+}
+
+local MONTHS_EN_SHORT = {
+    "Jan.", "Feb.", "March", "April", "May", "June",
+    "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."
+}
+
+--- Formate une date ISO (`YYYY-MM-DD` ou `YYYY-MM-DDTHH:MM`) dans la langue de la page.
 --- Les autres chaînes sont renvoyées telles quelles.
 --- @param value any
 --- @param short boolean|nil Mois abrégé (`27 juil. 2024`)
 --- @return string
-function utils.format_date_fr(value, short)
+function utils.format_date(value, short)
     local iso = utils.to_str(value)
     if iso == "" then return "" end
     local y, m, d, hh, mm = iso:match("^(%d%d%d%d)%-(%d%d)%-(%d%d)[T ](%d%d):(%d%d)")
@@ -268,10 +290,14 @@ function utils.format_date_fr(value, short)
         y, m, d = iso:match("^(%d%d%d%d)%-(%d%d)%-(%d%d)")
     end
     if not y then return iso end
-    local month = (short and MONTHS_FR_SHORT or MONTHS_FR)[tonumber(m)]
+    local english = labels.lang() == "en"
+    local months = short and MONTHS_FR_SHORT or MONTHS_FR
+    if english then months = short and MONTHS_EN_SHORT or MONTHS_EN end
+    local month = months[tonumber(m)]
     if not month then return iso end
     local date_text = string.format("%d %s %s", tonumber(d), month, y)
     if not hh then return date_text end
+    if english then return date_text .. ", " .. hh .. ":" .. mm end
     local h = tonumber(hh)
     local min = tonumber(mm)
     if min == 0 then
@@ -346,12 +372,14 @@ function utils.url_encode(text)
     end))
 end
 
---- Attribut `lang="en"` si le champ langue vaut EN, sinon chaîne vide
+--- Attribut `lang` d'un texte en français ou en anglais, s'il n'est pas dans la langue de
+--- la page, sinon chaîne vide
 --- @param lang string|nil
 --- @return string
 function utils.lang_attr(lang)
-    if utils.to_str(lang):upper() == "EN" then
-        return ' lang="en"'
+    local code = utils.to_str(lang):lower()
+    if (code == "en" or code == "fr") and code ~= labels.lang() then
+        return ' lang="' .. code .. '"'
     end
     return ""
 end
@@ -387,7 +415,7 @@ end
 --- @return string
 function utils.new_window_hint(url)
     if opens_new_tab(url) then
-        return '<span class="visually-hidden"> (nouvelle fenêtre)</span>'
+        return '<span class="visually-hidden">' .. labels.get(" (nouvelle fenêtre)") .. "</span>"
     end
     return ""
 end
@@ -524,9 +552,11 @@ function utils.file_size(href)
     local bytes = file:seek("end")
     file:close()
     if bytes < 1024 * 1024 then
-        return math.max(1, math.floor(bytes / 1024 + 0.5)) .. " ko"
+        return labels.get("%d ko"):format(math.max(1, math.floor(bytes / 1024 + 0.5)))
     end
-    return (string.format("%.1f Mo", bytes / 1024 / 1024):gsub("%.", ","))
+    local size = string.format("%.1f", bytes / 1024 / 1024)
+    if labels.lang() == "en" then return size .. " MB" end
+    return (size:gsub("%.", ",")) .. " Mo"
 end
 
 return utils

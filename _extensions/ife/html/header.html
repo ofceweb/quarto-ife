@@ -1,6 +1,6 @@
-<header class="ife-chrome ife-header">
+<header class="ife-chrome ife-header" lang="fr">
   <div class="ife-chrome__inner">
-    <a class="ife-lockup" href="/" aria-label="IFE, Institut Français d’Économie — Accueil">
+    <a class="ife-lockup" href="$ife-root$/" aria-label="IFE, Institut Français d’Économie — Accueil">
       <img class="ife-lockup__logo" src="$if(ife-brand-logo)$$ife-brand-logo$$else$$ife-img$/IFE_Institut_logo_anthrancite.svg$endif$" alt=""/>
     </a>
     <button type="button" class="ife-nav-toggle" aria-controls="ife-header-menu" aria-expanded="false" aria-label="Ouvrir le menu">
@@ -52,11 +52,21 @@
           <img src="$ife-img$/envelope_icon.svg" alt="Écrire à contact@ife.eco" />
         </a></li>
       </ul>
+$if(ife-lang-links)$
+<!-- Page qui existe dans les deux langues (`ife-lang-links: { fr, en }`) : la bande injectée
+     garde ce bloc (html/ife-band.js). -->
+      <nav class="ife-lang" aria-label="Choix de la langue" data-page-links>
+        <a$if(ife-en)$$else$ class="ife-lang__current" aria-current="true"$endif$ href="$ife-lang-links.fr$" lang="fr" hreflang="fr">FR<span class="visually-hidden"> (français)</span></a>
+        <span class="ife-lang__sep" aria-hidden="true"> / </span>
+        <a$if(ife-en)$ class="ife-lang__current" aria-current="true"$endif$ href="$ife-lang-links.en$" lang="en" hreflang="en">EN<span class="visually-hidden"> (English)</span></a>
+      </nav>
+$else$
       <nav class="ife-lang" aria-label="Choix de la langue">
-        <a class="ife-lang__current" href="/" lang="fr" hreflang="fr">FR</a>
+        <a class="ife-lang__current" href="$ife-root$/" lang="fr" hreflang="fr">FR</a>
         <span class="ife-lang__sep" aria-hidden="true"> / </span>
         <span class="ife-lang__other" lang="en">EN <span class="visually-hidden">(Coming soon)</span></span>
       </nav>
+$endif$
       </div>
     </div>
 $ife-nav.html()$

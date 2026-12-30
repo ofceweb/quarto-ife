@@ -10,7 +10,7 @@
   "use strict";
 
   var FRAGMENT = String.raw`
-<header class="ife-chrome ife-header">
+<header class="ife-chrome ife-header" lang="fr">
   <div class="ife-chrome__inner">
     <a class="ife-lockup" href="/" aria-label="IFE, Institut Français d’Économie — Accueil">
       <img class="ife-lockup__logo" src="/assets/img/IFE_Institut_logo_anthrancite.svg" alt=""/>
@@ -79,9 +79,9 @@
             <div class="ife-subnav__inner">
               <div class="ife-subnav__cols">
                 <ul class="ife-subnav__col">
-                  <li><a class="ife-subnav__cat" href="/ofce/blog2024/"><span class="ife-badge ife-badge--blog"><span class="ife-badge__label">Blog</span></span><span class="ife-subnav__desc">Analyse
+                  <li><a class="ife-subnav__cat" href="/blog/fr/"><span class="ife-badge ife-badge--blog"><span class="ife-badge__label">Blog</span></span><span class="ife-subnav__desc">Analyse
 accessible d’une question</span></a></li>
-                  <li><a class="ife-subnav__cat" href="/ofce/blog2024/#category=%C3%89cographe"><span class="ife-badge ife-badge--ecograph"><span class="ife-badge__label">Ecograph</span></span><span class="ife-subnav__desc">Un
+                  <li><a class="ife-subnav__cat" href="/blog/fr/?type=Ecograph"><span class="ife-badge ife-badge--ecograph"><span class="ife-badge__label">Ecograph</span></span><span class="ife-subnav__desc">Un
 graphique qui vaut mille mots</span></a></li>
                 </ul>
                 <ul class="ife-subnav__col">
@@ -167,7 +167,7 @@ et adresse</a></li>
       </ul>
     </nav>    </div>
   </div>
-</header><footer class="ife-chrome ife-footer">
+</header><footer class="ife-chrome ife-footer" lang="fr">
   <div class="ife-chrome__inner">
     <a class="ife-lockup" href="/" aria-label="IFE, Institut Français d’Économie — Accueil">
       <img class="ife-lockup__logo" src="/assets/img/IFE_Institut_logo_anthrancite.svg" alt="" />
@@ -235,6 +235,10 @@ et adresse</a></li>
 
     var oldHeader = target("header");
     var oldFooter = target("footer");
+    // Liens de langue propres à la page (métadonnée ife-lang-links) : ils restent.
+    var pageLang = oldHeader && oldHeader.querySelector("nav.ife-lang[data-page-links]");
+    var bandLang = header.querySelector("nav.ife-lang");
+    if (pageLang && bandLang) bandLang.replaceWith(document.adoptNode(pageLang));
     if (oldHeader) oldHeader.replaceWith(document.adoptNode(header));
     if (oldFooter) oldFooter.replaceWith(document.adoptNode(footer));
   }

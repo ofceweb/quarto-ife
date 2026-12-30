@@ -5,6 +5,7 @@
 -- Chargé par un shortcode ou un filtre, qui a déjà ajouté `ife-website/` aux chemins
 -- de `require` : les modules partagés y portent le nom `components.<module>`.
 local utils = require("components.utils")
+local labels = require("components.labels")
 local icones = require("components.icons")
 
 local etiquettes = {}
@@ -23,12 +24,10 @@ local PICTOS = {
 }
 
 -- Libellé du badge de source, par clé normalisée (`source_key`). Une autre valeur
--- s'affiche telle quelle (« IFE »). `externe` marque une publication que l'IFE n'a pas
--- produite : même badge anthracite que celui de l'IFE.
+-- s'affiche telle quelle (« IFE »), sauf `externe` (`etiquettes.source_badge`).
 local SOURCE_LABELS = {
     ofce = "IFE|OFCE",
     cepii = "IFE|CEPII",
-    externe = "Publication externe",
 }
 
 -- Catégorie de contenu → couleur décorative du badge (`ife-badge--<clé>`), lue dans
@@ -50,10 +49,10 @@ do
     end
 end
 
-local LANG_TITLES = {
-    EN = "Publication en anglais",
-    FR = "Publication en français",
-}
+local function lang_title(code)
+    if code == "EN" then return labels.get("Publication en anglais") end
+    if code == "FR" then return labels.get("Publication en français") end
+end
 
 local REGION_ICONS = {
     fr = IMG .. "/flags/fr_icon.svg",
@@ -207,7 +206,7 @@ function etiquettes.lang_chip(lang)
     local raw = utils.to_str(lang)
     if raw == "" then return "" end
     local text = utils.html_escape(raw)
-    local title = LANG_TITLES[raw:upper()]
+    local title = lang_title(raw:upper())
     if not title then
         return string.format('<span class="ife-lang-chip">%s</span>', text)
     end
@@ -249,6 +248,8 @@ function etiquettes.source_badge(source, region)
     local key = source_key(source)
     if key == "" then return "" end
     local label = SOURCE_LABELS[key] or utils.html_escape(utils.to_str(source))
+    -- Publication que l'IFE n'a pas produite : même badge anthracite que celui de l'IFE.
+    if key == "externe" then label = labels.get("Publication externe") end
     local flags = {}
     for _, region_code in ipairs(region_keys(region)) do
         local src = flag_src(region_code)
@@ -277,7 +278,7 @@ end
 function etiquettes.reading_time(minutes)
     local text = utils.html_escape(utils.to_str(minutes))
     if text == "" then return "" end
-    return string.format('<span class="ife-reading-time">%s min de lecture</span>', text)
+    return string.format('<span class="ife-reading-time">%s</span>', labels.get("%s min de lecture"):format(text))
 end
 
 --- Ligne de source d'une carte : badge de source, puis puce de temps de lecture.
@@ -354,20 +355,21 @@ end
 --- @param updated any Date ISO de mise à jour, facultative
 --- @return string
 function etiquettes.pub_date(class_name, date, updated)
-    local published = utils.html_escape(utils.format_date_fr(date, true))
+    local published = utils.html_escape(utils.format_date(date, true))
     if published == "" then return "" end
     local updated_html = ""
-    local updated_text = utils.html_escape(utils.format_date_fr(updated, true))
+    local updated_text = utils.html_escape(utils.format_date(updated, true))
     if updated_text ~= "" then
         updated_html = string.format(
-            '<span class="ife-pubdate__updated"><span class="ife-pubdate__label">- <abbr title="Mise à jour">Màj</abbr> :</span> %s</span>',
+            '<span class="ife-pubdate__updated"><span class="ife-pubdate__label">- %s</span> %s</span>',
+            labels.get('<abbr title="Mise à jour">Màj</abbr> :'),
             updated_text
         )
     end
     return string.format(
-        '<p class="%s ife-pubdate"><span class="ife-pubdate__icon" aria-hidden="true"></span><span class="ife-pubdate__published">Publié le %s</span>%s</p>',
+        '<p class="%s ife-pubdate"><span class="ife-pubdate__icon" aria-hidden="true"></span><span class="ife-pubdate__published">%s</span>%s</p>',
         class_name,
-        published,
+        labels.get("Publié le %s"):format(published),
         updated_html
     )
 end
@@ -385,7 +387,7 @@ function etiquettes.meta_line(type_label, date, location)
     local badge = etiquettes.badge_type(type_label)
     if badge ~= "" then table.insert(parts, badge) end
 
-    local date_text = utils.html_escape(utils.format_date_fr(date))
+    local date_text = utils.html_escape(utils.format_date(date))
     if date_text ~= "" then
         table.insert(parts, string.format(
             '<span class="ife-meta__date"><img src="%s" alt="" aria-hidden="true" />%s</span>',

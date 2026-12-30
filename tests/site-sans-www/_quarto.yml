@@ -10,6 +10,8 @@ format: ife-html
 
 website:
   title: "Site de test quarto-ife"
+  site-url: https://exemple.org
+  site-path: /sous-site/
 
 extensions:
   ife-website:

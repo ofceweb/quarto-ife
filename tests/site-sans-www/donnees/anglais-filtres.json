@@ -1,0 +1,22 @@
+{
+  "filters": [
+    {
+      "id": "dates",
+      "label": "Dates",
+      "type": "period"
+    },
+    {
+      "id": "type",
+      "label": "Publication types",
+      "category": true,
+      "options": [
+        {
+          "label": "Blog"
+        },
+        {
+          "label": "Ecograph"
+        }
+      ]
+    }
+  ]
+}

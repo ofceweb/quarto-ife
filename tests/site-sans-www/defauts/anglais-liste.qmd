@@ -1,0 +1,28 @@
+---
+pagetitle: "Listing in English"
+lang: en
+ife-analytics: G-TEST000000
+ife-root: https://ife.eco
+format:
+  ife-html:
+    toc: false
+    page-class: page-listing
+extensions:
+  ife-website:
+    ife-listing-filters:
+      items: "donnees/anglais-filtres.json"
+    ife-listing-results:
+      items: "donnees/anglais.json"
+---
+
+{{< ife-band-listing title="The blog" category="blog" image="publication" >}}
+
+::: {.ife-listing}
+{{< ife-listing-filters >}}
+
+{{< ife-listing-header title="All posts" hide-title="true" >}}
+
+{{< ife-listing-results >}}
+
+{{< ife-listing-pagination all-url="https://ife.eco/" >}}
+:::

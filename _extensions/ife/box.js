@@ -4,6 +4,9 @@
 // (aria-expanded, RGAA 7.1). Sans ce script, la boîte reste ouverte.
 // Ajouté à la page par le filtre callouts.lua dès qu'elle a une boîte repliable.
 (function () {
+  // Libellés dans la langue de la page : t(français, anglais).
+  var EN = document.documentElement.lang.slice(0, 2) === "en";
+  function t(fr, en) { return EN ? en : fr; }
   function setup(box) {
     var body = box.querySelector(".ife-box__body");
     if (!body) return;
@@ -31,7 +34,7 @@
     if (title) {
       var hidden = document.createElement("span");
       hidden.className = "visually-hidden";
-      hidden.textContent = " : " + title.textContent;
+      hidden.textContent = t(" : ", ": ") + title.textContent;
       button.appendChild(hidden);
     }
 
@@ -52,7 +55,7 @@
       });
       button.setAttribute("aria-expanded", String(open));
       icon.className = open ? "bi bi-arrow-up" : "bi bi-arrow-down";
-      label.textContent = open ? "Replier" : "Lire la suite";
+      label.textContent = open ? t("Replier", "Collapse") : t("Lire la suite", "Read more");
     }
 
     button.addEventListener("click", function () {

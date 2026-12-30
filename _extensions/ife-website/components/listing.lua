@@ -5,6 +5,7 @@
 -- Chargé par un shortcode ou un filtre, qui a déjà ajouté `ife-website/` aux chemins
 -- de `require` : les modules partagés y portent le nom `components.<module>`.
 local utils = require("components.utils")
+local labels = require("components.labels")
 local cartes = require("components.cards")
 local boutons = require("components.buttons")
 local article = require("components.article")
@@ -47,7 +48,7 @@ local has_head = false
 function listing.listing_head(title, hidden)
     add_script()
     has_head = true
-    local text = utils.html_escape(utils.to_str(title) ~= "" and utils.to_str(title) or "Publications")
+    local text = utils.html_escape(utils.to_str(title) ~= "" and utils.to_str(title) or labels.get("Publications"))
     return table.concat({
         '<div class="ife-listing__head">',
         -- Cible de « Voir les publications » et du focus après un changement de page.
@@ -57,12 +58,12 @@ function listing.listing_head(title, hidden)
         '<div class="ife-listing__tools">',
         '<p class="ife-listing__count"></p>',
         '<form class="ife-search ife-listing__search" role="search">',
-        '<label class="visually-hidden" for="ife-listing-search">Rechercher dans les publications</label>',
-        '<input class="ife-search__input" id="ife-listing-search" type="search" name="q" placeholder="Rechercher" autocomplete="off"',
+        '<label class="visually-hidden" for="ife-listing-search">', labels.get("Rechercher dans les publications"), "</label>",
+        '<input class="ife-search__input" id="ife-listing-search" type="search" name="q" placeholder="', labels.get("Rechercher"), '" autocomplete="off"',
         ' role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ife-listing-suggestions">',
-        '<button class="ife-search__btn" type="submit" aria-label="Lancer la recherche">',
+        '<button class="ife-search__btn" type="submit" aria-label="', labels.get("Lancer la recherche"), '">',
         '<i class="bi bi-search" aria-hidden="true"></i></button>',
-        '<div class="ife-suggest" id="ife-listing-suggestions" role="listbox" aria-label="Suggestions" hidden></div>',
+        '<div class="ife-suggest" id="ife-listing-suggestions" role="listbox" aria-label="', labels.get("Suggestions"), '" hidden></div>',
         '<p class="ife-suggest__status visually-hidden" role="status"></p>',
         "</form>",
         "</div>",
@@ -129,10 +130,10 @@ local function pagination_nav(class_name, label)
         '<nav class="', class_name, '" aria-label="', label, '" hidden>',
         '<p class="ife-pagination__count"></p>',
         '<div class="ife-pagination__pager">',
-        '<button type="button" class="ife-pagination__btn" data-page="prev" aria-label="Page précédente">',
+        '<button type="button" class="ife-pagination__btn" data-page="prev" aria-label="', labels.get("Page précédente"), '">',
         '<i class="bi bi-chevron-left" aria-hidden="true"></i></button>',
         '<span class="ife-pagination__current" aria-current="page"></span>',
-        '<button type="button" class="ife-pagination__btn" data-page="next" aria-label="Page suivante">',
+        '<button type="button" class="ife-pagination__btn" data-page="next" aria-label="', labels.get("Page suivante"), '">',
         '<i class="bi bi-chevron-right" aria-hidden="true"></i></button>',
         "</div>",
         '<p class="ife-pagination__pages" aria-hidden="true"></p>',
@@ -244,7 +245,7 @@ function listing.listing_others(items, title)
         end
     end
     return listing.listing_section(kept, {
-        title = utils.to_str(title) ~= "" and utils.to_str(title) or "Autres résultats",
+        title = utils.to_str(title) ~= "" and utils.to_str(title) or labels.get("Autres résultats"),
         id = "ife-other-results",
         count = true,
         any = true,
@@ -351,9 +352,9 @@ end
 function listing.listing_pagination(all_url)
     add_script()
     return table.concat({
-        pagination_nav("ife-pagination", "Pagination des résultats"),
+        pagination_nav("ife-pagination", labels.get("Pagination des résultats")),
         utils.to_str(all_url) ~= "" and utils.el("div", "ife-listing__all",
-            boutons.cta_button("Toutes nos publications", all_url, "outline-dark", "arrow")) or "",
+            boutons.cta_button(labels.get("Toutes nos publications"), all_url, "outline-dark", "arrow")) or "",
     })
 end
 

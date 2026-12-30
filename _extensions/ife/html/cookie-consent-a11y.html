@@ -3,6 +3,8 @@
      préférences sont créés en JavaScript, d'où l'observation du DOM. -->
 <script>
 (function () {
+  var EN = document.documentElement.lang.slice(0, 2) === "en";
+
   function fix() {
     // Le bandeau ne bloque pas la page : ce n'est pas une modale (RGAA 7.1).
     var banner = document.querySelector(".termsfeed-com---nb");
@@ -26,7 +28,7 @@
 
     // Bouton « ✕ » sans intitulé (RGAA 7.1, 11.9).
     var close = pc.querySelector(".cc-pc-head-close");
-    if (close) close.setAttribute("aria-label", "Fermer");
+    if (close) close.setAttribute("aria-label", EN ? "Close" : "Fermer");
 
     // Les cases étaient nommées « Actif » / « Inactif » : on les nomme
     // par leur catégorie, l'état est déjà porté par la case (RGAA 11.1, 11.2).
@@ -38,10 +40,10 @@
 
     // Sélecteur de langue sans étiquette (RGAA 11.1), options en anglais
     // (RGAA 8.7). lang sur les options et non sur le select, pour que
-    // l'étiquette reste lue en français.
+    // l'étiquette reste lue dans la langue de la page.
     var langSelect = pc.querySelector(".cc-pc-head-lang-select");
     if (langSelect) {
-      langSelect.setAttribute("aria-label", "Langue du centre de préférences");
+      langSelect.setAttribute("aria-label", EN ? "Language of the preferences center" : "Langue du centre de préférences");
       langSelect.querySelectorAll("option").forEach(function (option) {
         option.setAttribute("lang", "en");
       });
@@ -56,8 +58,8 @@
       if (a.querySelector(".visually-hidden")) return;
       var hint = document.createElement("span");
       hint.className = "visually-hidden";
-      hint.setAttribute("lang", "fr");
-      hint.textContent = " (nouvelle fenêtre)";
+      hint.setAttribute("lang", EN ? "en" : "fr");
+      hint.textContent = EN ? " (new window)" : " (nouvelle fenêtre)";
       a.appendChild(hint);
     });
   }

@@ -6,8 +6,8 @@
 -- parties du texte. `toc: false` retire le sommaire même au-delà du seuil.
 -- Un titre de classe `unlisted` (titre du résumé, d'un encadré ou d'une note) n'y entre pas.
 -- Sans sommaire, la colonne de gauche disparaît et le texte s'élargit (pages/_article.scss).
--- Les entrées sont les intertitres du premier niveau utilisé dans l'article (`#` ou `##`),
--- avec leur ancre. Le sommaire ne s'écrit jamais à la main.
+-- Les entrées sont les intertitres du premier niveau utilisé dans le texte (`##`, ou `###`
+-- dans un article sans `##`), et les titres des listes de liens, avec leur ancre. Le sommaire ne s'écrit jamais à la main.
 -- Script `toc.js` : entrée active, fenêtre sur mobile, masquage au défilement.
 
 -- Modules partagés chargés sous un nom unique (`components.<module>`) : un seul
@@ -38,10 +38,12 @@ local function article_headers(blocks)
     end
     walk(blocks, false, false)
     local level = 6
-    for _, f in ipairs(found) do level = math.min(level, f.header.level) end
+    for _, f in ipairs(found) do
+        if not f.links then level = math.min(level, f.header.level) end
+    end
     local headers, text_count = {}, 0
     for _, f in ipairs(found) do
-        if f.header.level == level then
+        if f.header.level == level or (f.links and f.header.level < level) then
             table.insert(headers, f.header)
             if not f.links then text_count = text_count + 1 end
         end

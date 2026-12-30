@@ -169,7 +169,7 @@
         }),
         candidates: pool.map(function (item) {
           return {
-            title: item.title ? item.title.textContent.replace(/ \((PDF, )?nouvelle fenêtre\)$/, "").trim() : "",
+            title: item.title ? item.title.textContent.replace(/ \((PDF, )?(nouvelle fenêtre|new window)\)$/, "").trim() : "",
             link: item.title && item.title.querySelector("a"),
             authors: item.authors,
           };

@@ -1,9 +1,12 @@
+$if(ife-analytics)$
 <!-- Google Analytics : les deux scripts restent inertes (type="text/plain")
-     jusqu'à l'accord « tracking » donné dans le bandeau cookies. -->
-<script type="text/plain" cookie-consent="tracking" async src="https://www.googletagmanager.com/gtag/js?id=G-TRYS77TF8H"></script>
+     jusqu'à l'accord « tracking » donné dans le bandeau cookies. L'identifiant est celui
+     de la clé `ife-analytics` : ife.eco par défaut, ou la propriété du dépôt. -->
+<script type="text/plain" cookie-consent="tracking" async src="https://www.googletagmanager.com/gtag/js?id=$ife-analytics$"></script>
 <script type="text/plain" cookie-consent="tracking">
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', 'G-TRYS77TF8H', { 'anonymize_ip': true});
+gtag('config', '$ife-analytics$', { 'anonymize_ip': true});
 </script>
+$endif$

@@ -24,13 +24,14 @@ local ife_modules = quarto.utils.resolve_path("..") .. "/?.lua"
 if not package.path:find(ife_modules, 1, true) then package.path = ife_modules .. ";" .. package.path end
 
 local utils = require("components.utils")
+local labels = require("components.labels")
 local boutons = require("components.buttons")
 local renames = require("components.renames")
 
 -- Numérotation propre à chaque type, comme celle de Quarto.
 local KINDS = {
-    Figure = { name = "graphique", count = 0 },
-    Table = { name = "tableau", count = 0 },
+    Figure = { label = " du graphique %d", count = 0 },
+    Table = { label = " du tableau %d", count = 0 },
 }
 
 -- « CSV, 2 ko » : format (extension du chemin, sans domaine ni paramètres) et poids.
@@ -45,9 +46,9 @@ end
 
 local function data_html(href, kind)
     local info = file_info(href)
-    local hidden = " du " .. kind.name .. " " .. kind.count
+    local hidden = labels.get(kind.label):format(kind.count)
     if info ~= "" then hidden = hidden .. " (" .. info .. ")" end
-    local button = boutons.cta_button("Données", href, "outline-dark", "bi-download", nil, hidden)
+    local button = boutons.cta_button(labels.get("Données"), href, "outline-dark", "bi-download", nil, hidden)
     -- Fichier du site : téléchargé directement, sans ouvrir d'onglet (comme à l'OFCE).
     if not href:match("^%a+:") then
         button = button:gsub("^<a ", "<a download ", 1)

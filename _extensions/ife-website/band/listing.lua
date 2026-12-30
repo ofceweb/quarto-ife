@@ -8,7 +8,7 @@
 -- `categorie` : clé de couleur du filet ($ife-categories).
 -- `bouton` : libellé du bouton, « Lire cet article » par défaut ; `{numero}` est remplacé
 --   par le numéro de la publication (`number`).
--- `image` : fond décoratif.
+-- `image` : fond décoratif ; `publication` prend l'image de la publication.
 
 -- Modules partagés chargés sous un nom unique (`components.<module>`) : un seul
 -- exemplaire par page, quel que soit le dossier du shortcode qui les appelle.

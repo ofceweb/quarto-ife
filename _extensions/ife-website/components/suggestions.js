@@ -11,6 +11,9 @@
 //   source(texte) renvoie des groupes : [{ label, options: [{ text, hint?, choose() }] }].
 //   `hint` : texte lu seulement par les lecteurs d'écran, après le libellé.
 (function () {
+  // Libellés dans la langue de la page : t(français, anglais).
+  var EN = document.documentElement.lang.slice(0, 2) === "en";
+  function t(fr, en) { return EN ? en : fr; }
   var MIN_LENGTH = 2;
 
   // Recherche sans tenir compte des majuscules ni des accents.
@@ -87,7 +90,7 @@
       clearTimeout(timer);
       timer = setTimeout(function () {
         if (query.length < MIN_LENGTH) status.textContent = "";
-        else if (!options.length) status.textContent = "Aucune suggestion";
+        else if (!options.length) status.textContent = t("Aucune suggestion", "No suggestions");
         else status.textContent = options.length + (options.length > 1 ? " suggestions" : " suggestion");
       }, 600);
     }

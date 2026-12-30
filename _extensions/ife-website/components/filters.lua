@@ -4,6 +4,7 @@
 -- Chargé par un shortcode ou un filtre, qui a déjà ajouté `ife-website/` aux chemins
 -- de `require` : les modules partagés y portent le nom `components.<module>`.
 local utils = require("components.utils")
+local labels = require("components.labels")
 local etiquettes = require("components.badges")
 local boutons = require("components.buttons")
 local icones = require("components.icons")
@@ -18,13 +19,13 @@ local function period_field(f)
         '<fieldset class="ife-field ife-field--period">'
             .. '<legend class="ife-field__label">%s</legend>'
             .. '<div class="ife-field__pair">'
-            .. '<div class="ife-field__col"><label class="ife-field__sublabel" for="%s-du">Du</label>'
+            .. '<div class="ife-field__col"><label class="ife-field__sublabel" for="%s-du">%s</label>'
             .. '<input class="ife-field__input" type="date" id="%s-du" name="%s-du" /></div>'
-            .. '<div class="ife-field__col"><label class="ife-field__sublabel" for="%s-au">Au</label>'
+            .. '<div class="ife-field__col"><label class="ife-field__sublabel" for="%s-au">%s</label>'
             .. '<input class="ife-field__input" type="date" id="%s-au" name="%s-au" /></div>'
             .. "</div>"
             .. "</fieldset>",
-        utils.html_escape(f.label), id, id, f.id, id, id, f.id
+        utils.html_escape(f.label), id, labels.get("Du"), id, f.id, id, labels.get("Au"), id, f.id
     )
 end
 
@@ -54,7 +55,7 @@ local function choices_field(f)
             .. '<button type="button" class="ife-select" aria-expanded="true" aria-controls="%s-options" '
             .. 'aria-labelledby="%s-label %s-value">'
             -- Vide : « - » affiché, « tous » lu par les lecteurs d'écran.
-            .. '<span class="ife-select__value" id="%s-value"><span aria-hidden="true">-</span><span class="visually-hidden">tous</span></span>'
+            .. '<span class="ife-select__value" id="%s-value"><span aria-hidden="true">-</span><span class="visually-hidden">' .. labels.get("tous") .. '</span></span>'
             .. '<i class="bi bi-chevron-down" aria-hidden="true"></i></button>'
             .. '<fieldset class="ife-select__options" id="%s-options">'
             .. '<legend class="visually-hidden">%s</legend><ul>%s</ul></fieldset>'
@@ -90,9 +91,9 @@ function filtres.listing_filters(fields, opts)
         end
     end
     local views = table.concat({
-        '<div class="ife-filters__views" role="group" aria-label="Affichage des résultats">',
-        '<button type="button" aria-pressed="true" data-view="cards">Vision carte</button>',
-        '<button type="button" aria-pressed="false" data-view="list">Vision liste</button>',
+        '<div class="ife-filters__views" role="group" aria-label="', labels.get("Affichage des résultats"), '">',
+        '<button type="button" aria-pressed="true" data-view="cards">', labels.get("Vision carte"), "</button>",
+        '<button type="button" aria-pressed="false" data-view="list">', labels.get("Vision liste"), "</button>",
         "</div>",
     })
     if #html == 0 then
@@ -103,29 +104,29 @@ function filtres.listing_filters(fields, opts)
         '<div class="ife-filters" id="ife-filters" tabindex="-1">',
         -- Sur ordinateur, passe la colonne de filtres (sur mobile, elle tient dans un bouton).
         '<a class="ife-skip-inline ife-filters__skip" href="#ife-listing-title">',
-        utils.html_escape(utils.to_str(opts.skip_label) ~= "" and utils.to_str(opts.skip_label) or "Voir les publications"),
+        utils.html_escape(utils.to_str(opts.skip_label) ~= "" and utils.to_str(opts.skip_label) or labels.get("Voir les publications")),
         "</a>",
         -- Affiché par filters.js quand la page a des autres résultats.
-        '<a class="ife-skip-inline ife-filters__skip ife-filters__skip--others" href="#ife-other-results" hidden>Voir les autres résultats</a>',
+        '<a class="ife-skip-inline ife-filters__skip ife-filters__skip--others" href="#ife-other-results" hidden>', labels.get("Voir les autres résultats"), "</a>",
         '<button type="button" class="ife-filters__open" aria-haspopup="dialog" hidden>',
         '<span class="ife-filters__open-icon"><i class="bi bi-sliders" aria-hidden="true"></i></span>',
-        "<span>Filtres</span></button>",
+        "<span>", labels.get("Filtres"), "</span></button>",
         -- Colonne de la page : sans script, les filtres restent affichés. Sur mobile,
         -- filters.js la déplace dans la fenêtre qui suit (components/panel.js).
         '<div class="ife-filters__panel">',
         '<div class="ife-filters__head">',
-        '<h2 class="ife-filters__title" id="ife-filters-title" tabindex="-1">Filtres</h2>',
-        '<button type="button" class="ife-nav-toggle ife-filters__close" aria-label="Fermer les filtres" hidden>',
+        '<h2 class="ife-filters__title" id="ife-filters-title" tabindex="-1">', labels.get("Filtres"), "</h2>",
+        '<button type="button" class="ife-nav-toggle ife-filters__close" aria-label="', labels.get("Fermer les filtres"), '" hidden>',
         '<i class="bi bi-x-lg" aria-hidden="true"></i></button>',
         "</div>",
         '<form class="ife-filters__form" aria-labelledby="ife-filters-title">',
         table.concat(html),
         '<button type="submit" class="ife-btn ife-btn--solid-dark ife-filters__submit">',
-        icones.bi_icon("arrow"), "<span>Filtrer</span></button>",
+        icones.bi_icon("arrow"), "<span>", labels.get("Filtrer"), "</span></button>",
         -- Sous « Filtrer », affiché par filters.js tant qu'un filtre est appliqué.
         '<button type="button" class="ife-filters__reset" hidden>',
         '<i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>',
-        '<span>Réinitialiser<span class="visually-hidden"> les filtres</span></span></button>',
+        '<span>', labels.get("Réinitialiser"), '<span class="visually-hidden">', labels.get(" les filtres"), "</span></span></button>",
         "</form>",
         views,
         "</div>",

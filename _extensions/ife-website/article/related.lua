@@ -17,6 +17,7 @@ local ife_modules = quarto.utils.resolve_path("..") .. "/?.lua"
 if not package.path:find(ife_modules, 1, true) then package.path = ife_modules .. ";" .. package.path end
 
 local utils = require("components.utils")
+local labels = require("components.labels")
 local components = require("components.components")
 local renames = require("components.renames")
 
@@ -26,8 +27,8 @@ return renames.shortcodes({
         if not cfg then return pandoc.Str("") end
         return pandoc.RawBlock("html", components.card_section(cfg, {
             view = "cards",
-            title = "Articles similaires",
-            more_label = "En voir plus",
+            title = labels.get("Articles similaires"),
+            more_label = labels.get("En voir plus"),
             id = "articles-similaires",
         }))
     end

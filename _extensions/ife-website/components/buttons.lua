@@ -4,6 +4,7 @@
 -- Chargé par un shortcode ou un filtre, qui a déjà ajouté `ife-website/` aux chemins
 -- de `require` : les modules partagés y portent le nom `components.<module>`.
 local utils = require("components.utils")
+local labels = require("components.labels")
 local icones = require("components.icons")
 
 local boutons = {}
@@ -85,8 +86,8 @@ end
 function boutons.section_more_button(cfg, title)
     if utils.to_str(cfg.more_url) == "" then return "" end
     local label = utils.to_str(cfg.more_label)
-    if label == "" then label = "Voir tout" end
-    return boutons.cta_button(label, cfg.more_url, "outline-dark", "arrow", nil, " : " .. utils.to_str(title))
+    if label == "" then label = labels.get("Voir tout") end
+    return boutons.cta_button(label, cfg.more_url, "outline-dark", "arrow", nil, labels.get(" : ") .. utils.to_str(title))
 end
 
 return boutons

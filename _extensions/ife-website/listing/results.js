@@ -16,11 +16,14 @@
 // filtrées (`candidates` de ife:results) : jusqu'à 6 titres, qui ouvrent la publication,
 // puis jusqu'à 3 auteurs, qui lancent la recherche sur leur nom.
 (function () {
+  // Libellés dans la langue de la page : t(français, anglais).
+  var EN = document.documentElement.lang.slice(0, 2) === "en";
+  function t(fr, en) { return EN ? en : fr; }
 
   function countText(shown, total) {
-    if (!total) return "Aucun résultat";
-    var label = total > 1 ? " résultats" : " résultat";
-    return shown < total ? shown + " sur " + total + label : total + label;
+    if (!total) return t("Aucun résultat", "No results");
+    var label = total > 1 ? t(" résultats", " results") : t(" résultat", " result");
+    return shown < total ? shown + t(" sur ", " of ") + total + label : total + label;
   }
 
   function updateNav(nav, d, text) {
@@ -28,7 +31,7 @@
     nav.querySelector(".ife-pagination__count").textContent = text;
     nav.querySelector(".ife-pagination__current").innerHTML =
       '<span class="visually-hidden">Page </span>' + d.page +
-      '<span class="visually-hidden"> sur ' + d.pages + "</span>";
+      '<span class="visually-hidden">' + t(" sur ", " of ") + d.pages + "</span>";
     nav.querySelector(".ife-pagination__pages").textContent =
       d.pages + (d.pages > 1 ? " pages" : " page");
     nav.querySelector('[data-page="prev"]').disabled = d.page <= 1;
@@ -107,13 +110,13 @@
           { label: "Publications", options: titles.map(function (c) {
             return {
               text: c.title,
-              hint: /\.pdf$/i.test(c.link.pathname) ? " (PDF, nouvelle fenêtre)"
-                : c.link.target === "_blank" ? " (nouvelle fenêtre)" : "",
+              hint: /\.pdf$/i.test(c.link.pathname) ? t(" (PDF, nouvelle fenêtre)", " (PDF, new window)")
+                : c.link.target === "_blank" ? t(" (nouvelle fenêtre)", " (new window)") : "",
               // Même lien que le titre de la carte : même onglet ou nouvel onglet.
               choose: function () { c.link.click(); },
             };
           }) },
-          { label: "Auteurs", options: authors.slice(0, 3).map(function (name) {
+          { label: t("Auteurs", "Authors"), options: authors.slice(0, 3).map(function (name) {
             return {
               text: name,
               choose: function () { input.value = name; search.requestSubmit(); },

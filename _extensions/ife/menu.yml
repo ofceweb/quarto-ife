@@ -16,13 +16,14 @@
 # injectée arrive après le script général des nouveaux onglets.
 # Seules les pages qui existent ont une entrée. Outils, Bases de données et
 # Agenda mènent aux blocs de l'accueil.
+# Ecograph : `?type=` filtre la liste du blog.
 ife-menu:
   - label: Publications
     id: publications
     columns:
       - items:
-          - { label: Blog, category: blog, description: "Analyse accessible d'une question", href: "/ofce/blog2024/" }
-          - { label: Ecograph, category: ecograph, description: "Un graphique qui vaut mille mots", href: "/ofce/blog2024/#category=%C3%89cographe" }
+          - { label: Blog, category: blog, description: "Analyse accessible d'une question", href: "/blog/fr/" }
+          - { label: Ecograph, category: ecograph, description: "Un graphique qui vaut mille mots", href: "/blog/fr/?type=Ecograph" }
       - items:
           - { label: Policy brief, category: policy, description: "Analyse et évaluation de politiques publiques", href: "/ofce/publications/policy.html" }
           - { label: Lettre de l'IFE, category: lettre, description: "Analyse et évaluation de politiques publiques", href: "https://www.cepii.fr/CEPII/fr/publications/lettreIFE.asp", external: true }

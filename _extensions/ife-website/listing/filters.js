@@ -18,8 +18,11 @@
 // une sélection se partage et se retrouve au rechargement. La recherche (q) y reste ;
 // les pages (page, page-autres) repartent de 1.
 (function () {
+  // Libellés dans la langue de la page : t(français, anglais).
+  var EN = document.documentElement.lang.slice(0, 2) === "en";
+  function t(fr, en) { return EN ? en : fr; }
   // Champ vide : « - » affiché, « tous » lu par les lecteurs d'écran (filters.lua).
-  var EMPTY = '<span aria-hidden="true">-</span><span class="visually-hidden">tous</span>';
+  var EMPTY = '<span aria-hidden="true">-</span><span class="visually-hidden">' + t("tous", "all") + "</span>";
   function formatDate(value) {
     var parts = value.split("-");
     return parts.length === 3 ? parts[2] + "/" + parts[1] + "/" + parts[0] : value;
@@ -61,7 +64,7 @@
       var value = button.querySelector(".ife-select__value");
       if (checked.length === 0) value.innerHTML = EMPTY;
       else if (checked.length === 1) value.textContent = checked[0].labels[0].textContent;
-      else value.textContent = checked.length + " sélectionnés";
+      else value.textContent = checked.length + t(" sélectionnés", " selected");
     }
     selects.forEach(function (button) {
       var list = document.getElementById(button.getAttribute("aria-controls"));
@@ -98,10 +101,10 @@
         if (to) params.push([inputs[1].name, to]);
         params.forEach(function (pair) { values[pair[0]] = [pair[1]]; });
         var label = "";
-        if (from && to && from === to) label = "Le " + formatDate(from);
-        else if (from && to) label = "Du " + formatDate(from) + " au " + formatDate(to);
-        else if (from) label = "Depuis le " + formatDate(from);
-        else if (to) label = "Jusqu'au " + formatDate(to);
+        if (from && to && from === to) label = t("Le ", "On ") + formatDate(from);
+        else if (from && to) label = t("Du ", "From ") + formatDate(from) + t(" au ", " to ") + formatDate(to);
+        else if (from) label = t("Depuis le ", "Since ") + formatDate(from);
+        else if (to) label = t("Jusqu'au ", "Until ") + formatDate(to);
         if (label) filters.push({ label: label, params: params });
       });
       return { filters: filters, values: values };

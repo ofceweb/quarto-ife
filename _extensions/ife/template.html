@@ -48,6 +48,8 @@ window.Quarto = {
 </script>
 $endif$
 
+$analytics.html()$
+
 $for(css)$
 <link rel="stylesheet" href="$css$" />
 $endfor$
@@ -75,7 +77,7 @@ $for(include-before)$
 $include-before$
 $endfor$
 
-<a class="ife-skip-link" href="#quarto-document-content">Aller au contenu</a>
+<a class="ife-skip-link" href="#quarto-document-content">$if(ife-en)$Skip to content$else$Aller au contenu$endif$</a>
 
 $header.html()$
 <script>

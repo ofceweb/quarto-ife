@@ -1,0 +1,13 @@
+---
+title: "Article rangé dans son dossier"
+format:
+  ife-html:
+    toc: false
+author: "Prénom Nom"
+---
+
+{{< ife-article-band >}}
+
+L'adresse partagée est celle du dossier, sans `index.html`.
+
+{{< ife-article-share >}}

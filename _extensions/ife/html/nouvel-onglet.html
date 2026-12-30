@@ -18,15 +18,16 @@ window.ifeNewTab = function (href) {
   return !internal || FILE.test(url.pathname);
 };
 document.addEventListener("DOMContentLoaded", function () {
+  var label = document.documentElement.lang.slice(0, 2) === "en" ? "new window" : "nouvelle fenêtre";
   document.querySelectorAll("a[href]").forEach(function (a) {
     if (a.hasAttribute("target") || a.hasAttribute("download") || a.classList.contains("lightbox")) return;
     if (!window.ifeNewTab(a.href)) return;
     a.target = "_blank";
     a.rel = "noopener noreferrer";
-    if (a.textContent.indexOf("nouvelle fenêtre") === -1) {
+    if (!/nouvelle fenêtre|new window/.test(a.textContent)) {
       var hint = document.createElement("span");
       hint.className = "visually-hidden";
-      hint.textContent = " (nouvelle fenêtre)";
+      hint.textContent = " (" + label + ")";
       a.appendChild(hint);
     }
   });

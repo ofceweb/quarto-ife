@@ -12,11 +12,18 @@ rendu qu'avec les nouveaux, et même table dans renames.lua et le README.
 Boîtes : résumé lu dans `abstract`, encadrés et notes de Quarto numérotés,
 titres de section hors du sommaire, repli, ancien `.exergue` avec un avertissement.
 Liens des composants : même onglet vers ife.eco, nouvel onglet annoncé vers un autre site.
+Article avec un PDF : même source Typst avec et sans la structure de page, contenu de marge
+dans le texte, intertitres sous le titre de l'article, bibliographie dans l'article.
+Statistiques : l'identifiant de la page, et rien avant l'accord du lecteur.
+Pages anglaises : aucun libellé français entre l'en-tête et le pied de page, tous les libellés
+traduits dans labels.lua, et liens de langue de la page gardés par la bande injectée.
 """
 import collections
 import pathlib
 import re
 import sys
+from html import unescape
+from urllib.parse import unquote
 
 site = pathlib.Path(sys.argv[1])
 log = pathlib.Path(sys.argv[2]).read_text(encoding="utf-8")
@@ -378,10 +385,133 @@ for href in ("https://www.ofce.fr/", "https://www.cepii.fr/", "https://ife.econo
 expect_links("ofce.html", "https://ife.eco/", False)
 
 
+# --- Article avec un PDF --------------------------------------------------------
+# La structure de page n'atteint pas le PDF : le source Typst est celui du texte seul.
+def typst(name):
+    return (site.parent / "defauts" / f"{name}.typ").read_text(encoding="utf-8")
+
+
+if typst("article-pdf") != typst("article-pdf-nu"):
+    errors.append("defauts/article-pdf.typ : la structure de page change le PDF")
+
+page = "defauts/article-pdf.html"
+text = html(page)
+if re.search(r'class="[^"]*(?:column-margin|margin-aside|page-columns page-full)', body(page)):
+    errors.append(f"{page} : contenu resté en marge")
+headings = re.findall(r"<h([1-6])[^>]*>(Première partie|Sous-partie|Deuxième partie|Bibliographie)</h", text)
+if headings != [("2", "Première partie"), ("3", "Sous-partie"), ("2", "Deuxième partie"), ("2", "Bibliographie")]:
+    errors.append(f"{page} : intertitres {headings}")
+if not 0 < text.find("Texte de la troisième partie") < text.find('id="refs"') < text.find('class="ife-share"'):
+    errors.append(f"{page} : bibliographie hors de l'article")
+
+if ">Article\u00a0: un PDF\u00a0?</h1>" not in unescape(text) or "<title>Article : un PDF ? –" not in text:
+    errors.append(f"{page} : ponctuation du titre")
+
+page = "defauts/article-sans-citation.html"
+text = html(page)
+if ">Bibliographie</h" in text or 'id="refs"' in text:
+    errors.append(f"{page} : bibliographie vide affichée")
+toc = re.search(r'<ul class="ife-toc__list">(.*?)</ul>', text, re.S)
+entries = re.findall(r">([^<]+)</a>", toc.group(1)) if toc else []
+if entries != ["Partie A", "Partie B", "Partie C", "Voir aussi"]:
+    errors.append(f"{page} : sommaire {entries}")
+
+# Adresse partagée : sous-dossier du site (`site-path`), sans `index.html`.
+for name, url in (("defauts/dossier/index.html", "https://exemple.org/sous-site/defauts/dossier/"),
+                  ("defauts/article-pdf.html", "https://exemple.org/sous-site/defauts/article-pdf.html")):
+    shared = re.search(r'sharer\.php\?u=([^"&]*)', html(name))
+    if not shared or unquote(shared.group(1)) != url:
+        errors.append(f"{name} : adresse partagée {shared and unquote(shared.group(1))}, au lieu de {url}")
+
+
+# --- Site dans un sous-dossier -------------------------------------------------
+# Avec `ife-root`, les liens de la bande partent de la racine d'ife.eco.
+name = "defauts/anglais-liste.html"
+band = "".join(re.findall(r"<(?:header|footer)\b.*?</(?:header|footer)>", html(name), re.S))
+hrefs = re.findall(r'href="([^"]*)"', band)
+for url in ("https://ife.eco/", "https://ife.eco/blog/fr/", "https://ife.eco/#nos-outils",
+            "https://ife.eco/legal/cookies.html"):
+    if url not in hrefs:
+        errors.append(f"{name} : pas de lien vers {url} dans la bande")
+for url in hrefs:
+    if not re.match(r"https?://|mailto:|#", url):
+        errors.append(f"{name} : lien de la bande relatif au dépôt, {url}")
+
+
+# --- Audience -------------------------------------------------------------------
+# Un seul identifiant par page, et aucun script qui parte avant l'accord du lecteur.
+for page in sorted(site.rglob("*.html")):
+    name = str(page.relative_to(site))
+    text = html(name)
+    wanted = "G-TEST000000" if name == "defauts/anglais-liste.html" else "G-TRYS77TF8H"
+    if set(re.findall(r"\bG-[A-Z0-9]{10}\b", text)) != {wanted}:
+        errors.append(f"{name} : statistiques envoyées à {set(re.findall(r'G-[A-Z0-9]{10}', text))}")
+    for script in re.findall(r"<script[^>]*>[^<]*", text):
+        if re.search(r"googletagmanager|gtag\(", script) and 'type="text/plain"' not in script:
+            errors.append(f"{name} : statistiques envoyées sans accord")
+
+
+# --- Pages anglaises ------------------------------------------------------------
+EXT = ROOT / "_extensions/ife-website"
+source = (EXT / "components/labels.lua").read_text(encoding="utf-8")
+table = re.search(r"^local EN = \{\n(.*?)^\}", source, re.S | re.M).group(1)
+english = {a or b: c for a, b, c in
+           re.findall(r"""^    \[(?:"([^"]*)"|'([^']*)')\] = "([^"]*)",$""", table, re.M)}
+if len(english) != len(re.findall(r"^    \[", table, re.M)):
+    errors.append("labels.lua : une ligne de la table EN n'est pas lue par ce contrôle")
+for path in sorted(set(EXT.rglob("*.lua")) - {EXT / "components/labels.lua"}):
+    for a, b in re.findall(r"""labels\.get\((?:"([^"]*)"|'([^']*)')\)""", path.read_text(encoding="utf-8")):
+        if (a or b) not in english:
+            errors.append(f"{path.relative_to(ROOT)} : « {a or b} » sans traduction dans labels.lua")
+
+
+def labels_of(name):
+    """Textes et attributs lus de la page, entre l'en-tête et le pied de page."""
+    text = re.sub(r"<(script|style)\b.*?</\1>", "", html(name), flags=re.S)
+    text = re.search(r"</header>(.*)<footer", text, re.S).group(1)
+    skip = re.search(r'<a class="ife-skip-link"[^>]*>([^<]*)<', html(name)).group(1)
+    found = re.findall(r'\s(?:aria-label|title|placeholder|alt)="([^"]+)"', text)
+    found += re.findall(r">([^<]+)", text)
+    return [skip] + [re.sub(r"\s+", " ", s).strip() for s in found if s.strip()]
+
+
+french = {re.sub(r"<[^>]+>", "", fr).strip() for fr, en in english.items() if fr != en} - {":", "%s", ""}
+for name in ("defauts/anglais-article.html", "defauts/anglais-liste.html"):
+    texts = labels_of(name)
+    for label in sorted(french):
+        pattern = re.escape(label).replace("%s", ".+").replace("%d", r"\d+")
+        if any(re.fullmatch(pattern + r"( \(.*\))?", s) for s in texts):
+            errors.append(f"{name} : libellé français « {label} »")
+    if any("Aller " in s for s in texts):
+        errors.append(f"{name} : lien d'évitement en français")
+expect("defauts/anglais-article.html", "Published on 3 Dec. 2026", "Skip to the contents",
+       "Creative Commons licence", "deed.en", "By the same author", "Related articles")
+for name, expected in (
+    ("defauts/anglais-article.html",
+     ("Box 1. A box", "Figure 1. A caption", "Table 1. A table", "See box 1, figure 1 and table 1.")),
+    # La page a son propre `crossref`, sans les mots des encadrés.
+    ("defauts/anglais-encadre.html", ("Box 1. A box", "See box 1.")),
+):
+    numbered = unescape(re.sub(r"<[^>]+>", "", html(name))).replace("\u00a0", " ")
+    for words in expected:
+        if words not in re.sub(r"\s+", " ", numbered):
+            errors.append(f"{name} : « {words} » absent")
+expect("defauts/anglais-liste.html", "Search the publications", "Card view",
+       'lang="fr">', "External publication")
+
+# Liens de langue : ceux de la page s'il y en a, « EN (Coming soon) » sinon.
+nav = re.search(r'<nav class="ife-lang".*?</nav>', html("defauts/anglais-article.html"), re.S).group(0)
+if ("data-page-links" not in nav or 'href="article-sans-citation.html"' not in nav
+        or not re.search(r'aria-current="true" href="anglais-article.html"', nav) or "Coming soon" in nav):
+    errors.append(f"defauts/anglais-article.html : liens de langue {nav}")
+if "Coming soon" not in html("defauts/anglais-liste.html"):
+    errors.append("defauts/anglais-liste.html : « Coming soon » attendu sans liens de langue")
+
+
 if errors:
     print(f"{len(errors)} défaut(s) de structure :", file=sys.stderr)
     for line in errors:
         print("  " + line, file=sys.stderr)
     sys.exit(1)
 print("Structure : un h1 par page, identifiants uniques, sections et textes attendus, "
-      "anciens et nouveaux noms des composants, boîtes, liens des composants.")
+      "anciens et nouveaux noms des composants, boîtes, liens des composants, article avec un PDF, statistiques, pages anglaises.")

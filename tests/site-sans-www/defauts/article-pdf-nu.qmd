@@ -1,0 +1,32 @@
+---
+title: "Article : un PDF ?"
+# Le texte d'article-pdf.qmd, sans structure de page.
+author: "Prénom Nom"
+bibliography: article-pdf.bib
+format:
+  typst:
+    keep-typ: true
+    citeproc: true
+---
+
+# Première partie
+
+Texte de la première partie, avec une référence [@test2026] et une note[^1].
+
+[^1]: Texte de la note.
+
+::: {.column-margin}
+Contenu écrit en marge.
+:::
+
+## Sous-partie
+
+Texte de la sous-partie.
+
+# Deuxième partie
+
+Texte de la deuxième partie.
+
+# Troisième partie
+
+Texte de la troisième partie.

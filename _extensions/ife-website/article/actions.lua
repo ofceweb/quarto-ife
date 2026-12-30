@@ -34,7 +34,7 @@ return renames.shortcodes({
         end
         return pandoc.RawBlock("html", components.article_actions(
             item,
-            components.page_url(meta),
+            components.page_url(),
             components.read_bib(item),
             components.draft_version(meta)
         ))

@@ -1,0 +1,64 @@
+---
+title: "Article : un PDF ?"
+# Le même texte que article-pdf-nu.qmd, dans la structure d'une page d'article :
+# le PDF des deux pages est le même (scripts/check-structure.py).
+author: "Prénom Nom"
+bibliography: article-pdf.bib
+format:
+  ife-html:
+    reference-location: document
+    footnotes-hover: false
+  typst:
+    keep-typ: true
+    citeproc: true
+ife-article:
+  citation: "Nom P. (2026). « Article avec un PDF »."
+---
+
+{{< ife-article-band >}}
+
+:::::::: {.ife-article}
+::::::: {.ife-article__inner}
+:::::: {.ife-article__start}
+::::::
+
+:::::: {.ife-article__main}
+# Première partie
+
+Texte de la première partie, avec une référence [@test2026] et une note[^1].
+
+[^1]: Texte de la note.
+
+::: {.column-margin}
+Contenu écrit en marge.
+:::
+
+## Sous-partie
+
+Texte de la sous-partie.
+
+# Deuxième partie
+
+Texte de la deuxième partie.
+
+# Troisième partie
+
+Texte de la troisième partie.
+
+:::: {.content-visible when-format="html"}
+::: {.ife-links}
+## Bibliographie
+
+::: {#refs}
+:::
+:::
+::::
+
+{{< ife-article-share >}}
+::::::
+
+:::::: {.ife-article__end}
+{{< ife-article-actions >}}
+::::::
+:::::::
+::::::::

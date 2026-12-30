@@ -17,8 +17,14 @@
 -- suivant arrive sur « Aller au contenu de l'article », puis sur le sommaire.
 -- Filtre placé après les raccourcis et `article/toc.lua` (sommaire, id `ife-toc`).
 
+-- Modules partagés chargés sous un nom unique (`components.<module>`) : un seul
+-- exemplaire par page, quel que soit le dossier du shortcode qui les appelle.
+local ife_modules = quarto.utils.resolve_path("..") .. "/?.lua"
+if not package.path:find(ife_modules, 1, true) then package.path = ife_modules .. ";" .. package.path end
+
+local labels = require("components.labels")
+
 local CONTENT_ID = "ife-article-content"
-local BAND_LINK = '<a class="ife-skip-inline" href="#' .. CONTENT_ID .. '">Aller au contenu de l\'article</a>'
 
 local function skip_link(id, label)
     return pandoc.RawBlock("html", '<a class="ife-skip-inline" href="#' .. id .. '">' .. label .. "</a>")
@@ -46,6 +52,10 @@ return {
         })
         if not main_found then return nil end
 
+        local to_content = labels.get("Aller au contenu de l'article")
+        local to_toc = labels.get("Aller au sommaire")
+        local band_link = '<a class="ife-skip-inline" href="#' .. CONTENT_ID .. '">' .. to_content .. "</a>"
+
         local has_toc = has_raw(doc.blocks, 'id="ife-toc"')
         local has_author = has_raw(doc.blocks, 'id="du-meme-auteur"')
         local has_similar = has_raw(doc.blocks, 'id="articles-similaires"')
@@ -54,10 +64,10 @@ return {
         doc.blocks = doc.blocks:walk({
             RawBlock = function(raw)
                 -- Bandeau : vers le sommaire quand il existe.
-                if has_toc and raw.text:find(BAND_LINK, 1, true) then
+                if has_toc and raw.text:find(band_link, 1, true) then
                     raw.text = raw.text:gsub(
-                        BAND_LINK:gsub("%p", "%%%0"),
-                        '<a class="ife-skip-inline" href="#ife-article-start">Aller au sommaire</a>'
+                        band_link:gsub("%p", "%%%0"),
+                        '<a class="ife-skip-inline" href="#ife-article-start">' .. to_toc .. "</a>"
                     )
                     return raw
                 end
@@ -65,14 +75,14 @@ return {
                 -- bouton : le lien est masqué (`_subsite-nav.scss`).
                 if raw.text:find('<nav class="ife-subsite-nav"', 1, true) then
                     local skip = has_toc
-                        and '<a class="ife-skip-inline ife-subsite-nav__skip" href="#ife-article-start">Aller au sommaire</a>'
+                        and '<a class="ife-skip-inline ife-subsite-nav__skip" href="#ife-article-start">' .. to_toc .. "</a>"
                         or '<a class="ife-skip-inline ife-subsite-nav__skip" href="#' .. CONTENT_ID .. '">'
-                            .. (is_article and "Aller au contenu de l'article" or "Aller au contenu de la page") .. "</a>"
+                            .. (is_article and to_content or "Aller au contenu de la page") .. "</a>"
                     return pandoc.Blocks({ pandoc.RawBlock("html", skip), raw })
                 end
                 -- Avant « Du même auteur » : vers les articles similaires.
                 if has_similar and raw.text:find('id="du-meme-auteur"', 1, true) then
-                    return pandoc.Blocks({ skip_link("articles-similaires", "Aller aux articles similaires"), raw })
+                    return pandoc.Blocks({ skip_link("articles-similaires", labels.get("Aller aux articles similaires")), raw })
                 end
             end,
             Div = function(div)
@@ -83,21 +93,21 @@ return {
                 if div.classes:includes("ife-article__main") then
                     if div.identifier == "" then div.identifier = CONTENT_ID end
                     if has_actions then
-                        div.content:insert(1, skip_link("ife-article-end", "Aller au partage et au téléchargement"))
+                        div.content:insert(1, skip_link("ife-article-end", labels.get("Aller au partage et au téléchargement")))
                     end
                     return div
                 end
                 if div.classes:includes("ife-article__start") and has_toc then
                     if div.identifier == "" then div.identifier = "ife-article-start" end
-                    div.content:insert(1, skip_link(CONTENT_ID, "Aller au contenu de l'article"))
+                    div.content:insert(1, skip_link(CONTENT_ID, to_content))
                     return div
                 end
                 if div.classes:includes("ife-article__end") then
                     if has_actions and div.identifier == "" then div.identifier = "ife-article-end" end
                     if has_author then
-                        div.content:insert(1, skip_link("du-meme-auteur", "Aller à « Du même auteur »"))
+                        div.content:insert(1, skip_link("du-meme-auteur", labels.get("Aller à « Du même auteur »")))
                     elseif has_similar then
-                        div.content:insert(1, skip_link("articles-similaires", "Aller aux articles similaires"))
+                        div.content:insert(1, skip_link("articles-similaires", labels.get("Aller aux articles similaires")))
                     end
                     return div
                 end

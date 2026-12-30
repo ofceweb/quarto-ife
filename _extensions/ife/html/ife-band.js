@@ -49,6 +49,10 @@ __IFE_BAND_FRAGMENT__
 
     var oldHeader = target("header");
     var oldFooter = target("footer");
+    // Liens de langue propres à la page (métadonnée ife-lang-links) : ils restent.
+    var pageLang = oldHeader && oldHeader.querySelector("nav.ife-lang[data-page-links]");
+    var bandLang = header.querySelector("nav.ife-lang");
+    if (pageLang && bandLang) bandLang.replaceWith(document.adoptNode(pageLang));
     if (oldHeader) oldHeader.replaceWith(document.adoptNode(header));
     if (oldFooter) oldFooter.replaceWith(document.adoptNode(footer));
   }
