@@ -3,7 +3,6 @@
 //   .ife-box--abstract  résumé de l'article, shortcode `ife-article-abstract` ;
 //   .ife-box--tip       encadré, bloc Quarto `.callout-tip` (filtre `callouts.lua`) ;
 //   .ife-box--note      note, bloc Quarto `.callout-note` (filtre `callouts.lua`).
-// L'ancien bloc `.exergue` (article/exergue.lua) prend la même boîte, sans variante.
 // `.ife-box--collapsible` : repli par le script `box.js`, qui pose `.is-collapsed`.
 // Sans le script, la boîte reste ouverte.
 .ife-box {
@@ -15,10 +14,10 @@
         border: 1px solid var(--ife-primary);
         @include ife-cut-corner(sm, var(--ife-primary));
     }
-    // Le titre est un vrai titre de section (h2 à h6) ou, pour l'ancien `.exergue`, un
-    // `<p>` : même apparence quel que soit son niveau. La balise est nommée, car Quarto
+    // Le titre est un vrai titre de section (h2 à h6) : même apparence quel que soit son
+    // niveau. La balise est nommée, car Quarto
     // recopie la classe d'un titre sur la `section` qui l'entoure.
-    :is(h2, h3, h4, h5, h6, p).ife-box__title {
+    :is(h2, h3, h4, h5, h6).ife-box__title {
         margin: 0;
         @include ife-h2-sm;
     }

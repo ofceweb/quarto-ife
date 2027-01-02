@@ -26,7 +26,6 @@ if not package.path:find(ife_modules, 1, true) then package.path = ife_modules .
 
 local utils = require("components.utils")
 local components = require("components.components")
-local renames = require("components.renames")
 
 local FEATURED_COUNT = 3
 local COMPACT_COUNT = 4
@@ -48,7 +47,7 @@ local function row_html(items, featured)
     )
 end
 
-return renames.shortcodes({
+return {
     ["ife-home-featured"] = function(args, kwargs, meta)
         local cfg = utils.block_config(meta, "ife-home-featured")
         if not cfg then
@@ -83,4 +82,4 @@ return renames.shortcodes({
         )
         return pandoc.RawBlock("html", html)
     end
-})
+}

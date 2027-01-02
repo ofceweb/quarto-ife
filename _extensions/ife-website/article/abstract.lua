@@ -20,7 +20,6 @@ if not package.path:find(ife_modules, 1, true) then package.path = ife_modules .
 
 local utils = require("components.utils")
 local components = require("components.components")
-local renames = require("components.renames")
 
 --- Texte de `abstract` en blocs Pandoc, ou nil s'il est vide.
 local function abstract_blocks(value)
@@ -30,7 +29,7 @@ local function abstract_blocks(value)
     return pandoc.read(pandoc.utils.stringify(value), "markdown").blocks
 end
 
-return renames.shortcodes({
+return {
     ["ife-article-abstract"] = function(args, kwargs, meta)
         local content = abstract_blocks(meta.abstract)
         if not content then return pandoc.Blocks({}) end
@@ -41,4 +40,4 @@ return renames.shortcodes({
         end
         return components.box("abstract", header, content, utils.to_str(kwargs.collapse) ~= "false")
     end
-})
+}

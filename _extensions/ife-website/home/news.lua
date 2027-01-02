@@ -26,7 +26,6 @@ if not package.path:find(ife_modules, 1, true) then package.path = ife_modules .
 
 local utils = require("components.utils")
 local components = require("components.components")
-local renames = require("components.renames")
 
 local CARD_COUNT = 3
 local LINE_COUNT = 3
@@ -146,7 +145,7 @@ local function list_html(items, create_fn, class_name)
     )
 end
 
-return renames.shortcodes({
+return {
     ["ife-home-news"] = function(args, kwargs, meta)
         local cfg = utils.block_config(meta, "ife-home-news")
         if not cfg then
@@ -188,4 +187,4 @@ return renames.shortcodes({
         )
         return pandoc.RawBlock("html", html)
     end
-})
+}

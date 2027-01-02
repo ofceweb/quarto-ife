@@ -19,8 +19,8 @@
 --   Repli : la boîte est repliable sauf `collapse="false"` (l'inverse de Quarto). Le
 --     script `box.js` la replie si elle dépasse deux lignes, avec « Lire la suite ».
 -- Le filtre donne aussi un identifiant au corps de chaque boîte, cible du bouton, et
--- ajoute `box.js` à la page dès qu'elle a une boîte repliable, y compris le résumé et
--- l'ancien `.exergue` construits par ife-website.
+-- ajoute `box.js` à la page dès qu'elle a une boîte repliable, y compris le résumé
+-- construit par ife-website.
 --
 -- Lancé après les filtres de Quarto (`at: post-quarto`) : les renvois sont déjà résolus
 -- vers l'identifiant du bloc, que la boîte garde. Quarto n'a pas encore écrit

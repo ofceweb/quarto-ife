@@ -20,7 +20,6 @@ if not package.path:find(ife_modules, 1, true) then package.path = ife_modules .
 
 local utils = require("components.utils")
 local components = require("components.components")
-local renames = require("components.renames")
 
 -- Logo dessiné en CSS (masque), doublé d'un texte masqué lu à sa place (RGAA 10.2).
 local LOGOS = {
@@ -72,7 +71,7 @@ local function create_banner(item)
     )
 end
 
-return renames.shortcodes({
+return {
     ["ife-band-info"] = function(args, kwargs, meta)
         local cfg = utils.block_config(meta, "ife-band-info")
         if not cfg then
@@ -83,4 +82,4 @@ return renames.shortcodes({
         end
         return pandoc.RawBlock("html", create_banner(cfg.items[1]))
     end
-})
+}

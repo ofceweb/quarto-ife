@@ -3,8 +3,8 @@ pagetitle: "Noms des composants"
 format:
   ife-html:
     toc: false
-# La page anciens-noms.qmd, écrite avec les nouveaux noms. Les deux pages
-# doivent donner le même contenu (scripts/check-structure.py).
+# Tous les composants, avec leurs arguments, leurs clés et leurs réglages
+# (scripts/check-structure.py).
 ife-subsite:
   title: "Prévisions"
   author: "Département Analyse et Prévision"

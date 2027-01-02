@@ -16,7 +16,6 @@ if not package.path:find(ife_modules, 1, true) then package.path = ife_modules .
 
 local utils = require("components.utils")
 local components = require("components.components")
-local renames = require("components.renames")
 
 local function create_card(item)
     local title = utils.pick(item, "title")
@@ -81,7 +80,7 @@ local function draw_cards(items)
     return cards
 end
 
-return renames.shortcodes({
+return {
     ["ife-home-databases"] = function(args, kwargs, meta)
         local cfg = utils.block_config(meta, "ife-home-databases")
         if not cfg then
@@ -106,4 +105,4 @@ return renames.shortcodes({
         if title == "" then title = "Nos outils" end
         return pandoc.RawBlock("html", create_band(cfg.items, title, "nos-outils"))
     end
-})
+}

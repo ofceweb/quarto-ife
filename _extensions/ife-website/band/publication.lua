@@ -35,7 +35,6 @@ if not package.path:find(ife_modules, 1, true) then package.path = ife_modules .
 
 local utils = require("components.utils")
 local components = require("components.components")
-local renames = require("components.renames")
 
 local MAX_CARDS = 3
 
@@ -99,7 +98,7 @@ local function create_cards(items)
     ]], #cards, table.concat(cards))
 end
 
-return renames.shortcodes({
+return {
     ["ife-band-publication"] = function(args, kwargs, meta)
         local cfg = utils.block_config(meta, "ife-band-publication")
         if not cfg then
@@ -128,4 +127,4 @@ return renames.shortcodes({
             )
         )
     end
-})
+}

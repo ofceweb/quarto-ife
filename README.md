@@ -121,119 +121,24 @@ Les visites sont comptées dans la propriété Google Analytics d'ife.eco. Un d�
 
 ## Noms des composants
 
-Les pages appellent les composants par des noms anglais préfixés par `ife-` : shortcodes (`{{< ife-band-info >}}`), clés de l'en-tête (`ife-subsite:`), réglages des blocs sous `extensions: ife-website:`, classes (`::: {.ife-links}`) et attributs. Un nom de plusieurs mots s'écrit avec des tirets (`more-url`). Les fichiers JSON de données gardent leurs noms (`intro_title`, `last_name`).
+Les pages appellent les composants par des noms anglais préfixés par `ife-` : shortcodes (`{{< ife-band-info >}}`), clés de l'en-tête (`ife-subsite:`), réglages des blocs sous `extensions: ife-website:`, classes (`::: {.ife-links}`). Un nom de plusieurs mots s'écrit avec des tirets (`more-url`). Les fichiers JSON de données gardent leurs noms (`intro_title`, `last_name`).
 
-Les anciens noms français marchent encore pendant une version : ils donnent le même résultat, et le rendu affiche un avertissement qui nomme la page, l'ancien nom et le nouveau. La table ci-dessous est celle de `_extensions/ife-website/components/renames.lua`, et `scripts/check-structure.py` vérifie qu'elles disent la même chose.
+Le commentaire en tête du fichier d'un shortcode, dans `_extensions/ife-website/<famille>/`, décrit ses arguments, ses réglages et les clés d'en-tête qu'il lit. `scripts/check-structure.py` vérifie que la table ci-dessous liste les shortcodes de l'extension.
 
-**Shortcodes**, et leur bloc de réglages sous `extensions: ife-website:`
-
-| Ancien nom | Nouveau nom |
+| Famille | Shortcodes |
 |---|---|
-| `bandeauinformatif` | `ife-band-info` |
-| `bandeauspecial` | `ife-band-special` |
-| `bandeaupublication` | `ife-band-publication` |
-| `bandeaupresentation` | `ife-band-presentation` |
-| `ecograph` | `ife-band-ecograph` |
-| `bandeauexplorer` | `ife-band-explorer` |
-| `bandeaulisting` | `ife-band-listing` |
-| `bandeausoussite` | `ife-band-subsite` |
-| `bandeaurubrique` | `ife-band-section` |
-| `bandeaupersonne` | `ife-band-person` |
-| `menusoussite` | `ife-subsite-menu` |
-| `indicateurs` | `ife-subsite-indicators` |
-| `actionsdonnees` | `ife-subsite-data-actions` |
-| `rubriques` | `ife-subsite-pager` |
-| `filtreslisting` | `ife-listing-filters` |
-| `entetelisting` | `ife-listing-header` |
-| `resultatslisting` | `ife-listing-results` |
-| `pagination` | `ife-listing-pagination` |
-| `autresresultats` | `ife-listing-others` |
-| `sectionslisting` | `ife-listing-sections` |
-| `sommairelisting` | `ife-listing-toc` |
-| `alaune` | `ife-home-featured` |
-| `actualite` | `ife-home-news` |
-| `publications` | `ife-home-publications` |
-| `outils` | `ife-home-tools` |
-| `basesdedonnees` | `ife-home-databases` |
-| `bandeauarticle` | `ife-article-band` |
-| `infosarticle` | `ife-article-info` |
-| `auteursarticle` | `ife-article-authors` |
-| `partagerarticle` | `ife-article-share` |
-| `actionsarticle` | `ife-article-actions` |
-| `dumemeauteur` | `ife-article-same-author` |
-| `articlessimilaires` | `ife-article-related` |
-| `publicationspersonne` | `ife-person-publications` |
+| `band/`, bandeaux pleine largeur | `ife-band-ecograph`, `ife-band-explorer`, `ife-band-info`, `ife-band-listing`, `ife-band-person`, `ife-band-presentation`, `ife-band-publication`, `ife-band-section`, `ife-band-special`, `ife-band-subsite` |
+| `home/`, blocs de l'accueil | `ife-home-databases`, `ife-home-featured`, `ife-home-news`, `ife-home-publications`, `ife-home-tools` |
+| `listing/`, page de listing | `ife-listing-filters`, `ife-listing-header`, `ife-listing-others`, `ife-listing-pagination`, `ife-listing-results`, `ife-listing-sections`, `ife-listing-toc` |
+| `article/`, page d'article | `ife-article-abstract`, `ife-article-actions`, `ife-article-authors`, `ife-article-band`, `ife-article-info`, `ife-article-related`, `ife-article-same-author`, `ife-article-share` |
+| `subsite/`, sous-site | `ife-subsite-data-actions`, `ife-subsite-indicators`, `ife-subsite-menu`, `ife-subsite-pager` |
+| `person/`, page d'une personne | `ife-person-publications` |
 
-**Arguments des shortcodes, et leurs valeurs**
+L'en-tête d'une page remplit les composants par les clés `ife-article`, `ife-person`, `ife-section`, `ife-subsite`, `ife-subsite-indicators`, `ife-subsite-menu` et `ife-subsite-pager`.
 
-| Ancien nom | Nouveau nom |
-|---|---|
-| `titre` | `title` |
-| `fixe` | `fixed` |
-| `bouton` | `button` |
-| `categorie` | `category` |
-| `masquer` | `hide-title` |
-| `toutes` | `all-url` |
-| `passer` | `skip-label` |
-| `par` | `group-by` |
-| `group-by="lettre"` | `group-by="letter"` |
-| `paginer` | `paginate` |
-| `donnees` | `data` |
-| `sujet` | `subject` |
+Un article écrit son titre, ses dates, ses auteurs, ses mots-clés, sa catégorie JEL, son image et sa langue avec les clés standard de Quarto (`title`, `date`, `date-modified`, `author`, `keywords`, `jel`, `image`, `lang`), comme les documents de l'OFCE. Le bloc `ife-article` ne garde que ce que Quarto n'a pas : `type`, `source`, `region`, `collection`, `reading-time`, `citation`, `bibtex`, `downloads` et `annexes`. Le bandeau de l'article porte le titre de la page, et le format n'affiche pas le titre de Quarto au-dessus. Le format garde les dates en ISO (`date-format: iso`) : les composants les écrivent eux-mêmes en français.
 
-**Clés de l'en-tête**
-
-| Ancien nom | Nouveau nom |
-|---|---|
-| `article` | `ife-article` |
-| `personne` | `ife-person` |
-| `soussite` | `ife-subsite` |
-| `soussite: titre` | `ife-subsite: title` |
-| `soussite: auteur` | `ife-subsite: author` |
-| `soussite: auteur_url` | `ife-subsite: author-url` |
-| `soussite: categorie` | `ife-subsite: category` |
-| `soussite: titre_carte` | `ife-subsite: card-title` |
-| `soussite: resume` | `ife-subsite: summary` |
-| `rubrique` | `ife-section` |
-| `rubrique: titre` | `ife-section: title` |
-| `rubrique: chapeau` | `ife-section: lead` |
-| `rubrique: reading_time` | `ife-section: reading-time` |
-| `rubriques` | `ife-subsite-pager` |
-| `rubriques: precedente` | `ife-subsite-pager: previous` |
-| `rubriques: suivante` | `ife-subsite-pager: next` |
-| `rubriques: precedente: titre` | `ife-subsite-pager: previous: title` |
-| `indicateurs` | `ife-subsite-indicators` |
-| `indicateurs: titre` | `ife-subsite-indicators: title` |
-| `indicateurs: valeur` | `ife-subsite-indicators: value` |
-| `indicateurs: icone` | `ife-subsite-indicators: icon` |
-| `indicateurs: couleur` | `ife-subsite-indicators: color` |
-| `indicateurs: texte` | `ife-subsite-indicators: text` |
-| `menusoussite` | `ife-subsite-menu` |
-| `article: reading_time` | `ife-article: reading-time` |
-
-Un article écrit son titre, ses dates, ses auteurs, ses mots-clés, sa catégorie JEL, son image et sa langue avec les clés standard de Quarto (`title`, `date`, `date-modified`, `author`, `keywords`, `jel`, `image`, `lang`), comme les documents de l'OFCE. Le bloc `ife-article` ne garde que ce que Quarto n'a pas : `type`, `source`, `region`, `collection`, `reading-time`, `citation`, `bibtex`, `downloads` et `annexes`. Le bandeau de l'article porte le titre de la page, et le format n'affiche pas le titre de Quarto au-dessus. Un article écrit avec l'ancien bloc `article` est lu tel quel, avec un avertissement. Le format garde les dates en ISO (`date-format: iso`) : les composants les écrivent eux-mêmes en français.
-
-**Réglages des blocs, sous `extensions: ife-website: <shortcode>:`**
-
-| Ancien nom | Nouveau nom |
-|---|---|
-| `more_url` | `more-url` |
-| `more_label` | `more-label` |
-| `intro_title` | `intro-title` |
-| `intro_text` | `intro-text` |
-
-**Classes et attributs que les pages écrivent**
-
-| Ancien nom | Nouveau nom |
-|---|---|
-| `.champ-libre` | `.ife-free-text` |
-| `.liens` | `.ife-links` |
-| `.exergue`, avec `titre` et `repliable` | résumé `{{< ife-article-abstract >}}` ou encadré `.callout-tip` (voir « Résumé, encadré et note ») |
-| `.personne-body` | `.ife-person-body` |
-| `.qui-sommes-nous-body` | `.ife-about-body` |
-| `donnees` (graphique ou tableau) | `data` |
-
-Les classes `.section` et `.outils`, que seuls les composants écrivent, deviennent `.ife-section-block` et `.ife-tools`, sans transition.
+Quatre classes habillent un texte écrit dans la page : `.ife-free-text` (texte libre en fin d'article), `.ife-links` (liste de liens ou bibliographie), `.ife-person-body` (page d'une personne) et `.ife-about-body` (« Qui sommes-nous ? »). Un graphique ou un tableau d'article prend les attributs `source` et `data`.
 
 ## Mettre à jour l'extension
 

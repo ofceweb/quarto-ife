@@ -13,21 +13,20 @@ if not package.path:find(ife_modules, 1, true) then package.path = ife_modules .
 
 local utils = require("components.utils")
 local components = require("components.components")
-local renames = require("components.renames")
 
-return renames.shortcodes({
+return {
     ["ife-subsite-data-actions"] = function(args, kwargs, meta)
         local citation = pandoc.utils.stringify(kwargs["citation"] or "")
         if citation ~= "" then
             citation = utils.rich_inline(citation)
         end
         local html = components.data_actions({
-            data = pandoc.utils.stringify(renames.arg(kwargs, "data") or ""),
-            subject = pandoc.utils.stringify(renames.arg(kwargs, "subject") or ""),
+            data = pandoc.utils.stringify(kwargs.data or ""),
+            subject = pandoc.utils.stringify(kwargs.subject or ""),
             vintages = pandoc.utils.stringify(kwargs["vintages"] or ""),
             citation = citation,
         })
         if html == "" then return pandoc.Str("") end
         return pandoc.RawBlock("html", html)
     end
-})
+}

@@ -20,7 +20,6 @@ if not package.path:find(ife_modules, 1, true) then package.path = ife_modules .
 
 local utils = require("components.utils")
 local components = require("components.components")
-local renames = require("components.renames")
 
 -- Rôle d'un titre du texte selon son niveau d'écriture (`##` partie, `###` sous-partie…).
 local ROLES = { [2] = "part", [3] = "subpart", [4] = "subsubpart" }
@@ -29,9 +28,9 @@ return {
     {
         Pandoc = function(doc)
             local meta = doc.meta
-            local info = renames.meta(meta, "ife-subsite")
+            local info = meta["ife-subsite"]
             if type(info) ~= "table" then return nil end
-            local menu = renames.meta(meta, "ife-subsite-menu")
+            local menu = meta["ife-subsite-menu"]
             local subsite = utils.to_str(info.title)
             local entry, link = components.current_section(menu)
 

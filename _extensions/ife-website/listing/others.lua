@@ -24,14 +24,13 @@ if not package.path:find(ife_modules, 1, true) then package.path = ife_modules .
 
 local utils = require("components.utils")
 local components = require("components.components")
-local renames = require("components.renames")
 
-return renames.shortcodes({
+return {
     ["ife-listing-others"] = function(args, kwargs, meta)
         local cfg = utils.block_config(meta, "ife-listing-others")
         if not cfg or #cfg.items == 0 then
             return pandoc.Str("")
         end
-        return pandoc.RawBlock("html", components.listing_others(cfg.items, utils.to_str(renames.arg(kwargs, "title"))))
+        return pandoc.RawBlock("html", components.listing_others(cfg.items, utils.to_str(kwargs.title)))
     end
-})
+}

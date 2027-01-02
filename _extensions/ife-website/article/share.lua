@@ -1,12 +1,12 @@
 -- Bloc Partager d'un article : réseaux, citation, référence BibTeX, licence.
--- Rendu par `components.article_share`. Les champs viennent de la clé `article`
--- de l'en-tête YAML de la page. Le bloc s'affiche en fin d'article ; le bouton
+-- Rendu par `components.article_share`. Les champs viennent de la clé `title`
+-- et du bloc `ife-article` de l'en-tête de la page. Le bloc s'affiche en fin d'article ; le bouton
 -- « Partage & Citation » de la colonne d'actions l'ouvre aussi en fenêtre
 -- (raccourci `ife-article-actions`).
 --
 -- YAML (en-tête de la page) :
---   article:
---     title: "Titre de l'article"
+--   title: "Titre de l'article"
+--   ife-article:
 --     citation: "Largier B. (2026). « Titre », *La Lettre de l'IFE* n°27."
 --     bibtex: "largier2026.bib"
 -- `citation` (Markdown inline accepté) est saisie telle quelle. `bibtex` est un fichier
@@ -20,9 +20,8 @@ local ife_modules = quarto.utils.resolve_path("..") .. "/?.lua"
 if not package.path:find(ife_modules, 1, true) then package.path = ife_modules .. ";" .. package.path end
 
 local components = require("components.components")
-local renames = require("components.renames")
 
-return renames.shortcodes({
+return {
     ["ife-article-share"] = function(args, kwargs, meta)
         local item = components.article_item(meta)
         -- Brouillon (`draft: true`) : ni citation ni partage.
@@ -35,4 +34,4 @@ return renames.shortcodes({
             components.read_bib(item)
         ))
     end
-})
+}

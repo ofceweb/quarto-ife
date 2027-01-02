@@ -18,7 +18,7 @@
 -- `value` (facultatif) : valeur de l'option dans l'adresse de la page ; le libellé sinon.
 --
 -- Shortcode : {{< ife-listing-filters >}}
--- `passer` : libellé du lien d'évitement vers les résultats (« Voir les publications »
+-- `skip-label` : libellé du lien d'évitement vers les résultats (« Voir les publications »
 -- par défaut ; « Voir les chercheurs »…).
 -- Sans `ife-listing-filters` dans le YAML, seul le choix de la vue est rendu, sans titre
 -- « Filtres » (Gouvernance, sous son sommaire).
@@ -33,9 +33,8 @@ if not package.path:find(ife_modules, 1, true) then package.path = ife_modules .
 
 local utils = require("components.utils")
 local components = require("components.components")
-local renames = require("components.renames")
 
-return renames.shortcodes({
+return {
     ["ife-listing-filters"] = function(args, kwargs, meta)
         local cfg = utils.block_config(meta, "ife-listing-filters")
         local fields = {}
@@ -46,7 +45,7 @@ return renames.shortcodes({
             fields = cfg.json.filters
         end
         return pandoc.RawBlock("html", components.listing_filters(fields, {
-            skip_label = utils.to_str(renames.arg(kwargs, "skip-label")),
+            skip_label = utils.to_str(kwargs["skip-label"]),
         }))
     end
-})
+}

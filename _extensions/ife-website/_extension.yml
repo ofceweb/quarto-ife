@@ -1,6 +1,6 @@
 title: IFE Website
 author: IFE
-version: 0.5.1
+version: 0.6.0
 quarto-required: ">=1.9.38"
 
 contributes:
@@ -26,14 +26,11 @@ contributes:
       - ife-website
 
   filters:
-    # Avant les autres : renomme les classes écrites avec leur ancien nom.
-    - old-classes.lua
     # Avant Quarto : la structure d'article ne concerne que la page, pas le PDF.
     - path: article/page-layout.lua
       at: pre-ast
     # Avant les raccourcis : dit si la page est un article (titre de Quarto masqué).
     - article/page.lua
-    - article/exergue.lua
     - article/note.lua
     - article/figure.lua
     - article/links.lua

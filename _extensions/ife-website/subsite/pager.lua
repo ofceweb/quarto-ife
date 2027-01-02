@@ -20,7 +20,6 @@ local ife_modules = quarto.utils.resolve_path("..") .. "/?.lua"
 if not package.path:find(ife_modules, 1, true) then package.path = ife_modules .. ";" .. package.path end
 
 local components = require("components.components")
-local renames = require("components.renames")
 
 -- Rubriques voisines de la rubrique en cours, dans l'ordre du menu secondaire.
 local function from_menu(menu)
@@ -38,16 +37,16 @@ local function from_menu(menu)
     return nil
 end
 
-return renames.shortcodes({
+return {
     ["ife-subsite-pager"] = function(args, kwargs, meta)
-        local prev, next = from_menu(renames.meta(meta, "ife-subsite-menu"))
-        local pager = renames.meta(meta, "ife-subsite-pager")
+        local prev, next = from_menu(meta["ife-subsite-menu"])
+        local pager = meta["ife-subsite-pager"]
         if not prev and not next and type(pager) == "table" then
-            prev = renames.subkeys(pager.previous, "ife-subsite-pager-link")
-            next = renames.subkeys(pager.next, "ife-subsite-pager-link")
+            prev = pager.previous
+            next = pager.next
         end
         local html = components.article_rubriques(prev, next)
         if html == "" then return pandoc.Str("") end
         return pandoc.RawBlock("html", html)
     end
-})
+}

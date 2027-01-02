@@ -22,7 +22,6 @@ if not package.path:find(ife_modules, 1, true) then package.path = ife_modules .
 
 local utils = require("components.utils")
 local components = require("components.components")
-local renames = require("components.renames")
 
 local function heading_text(item)
     local title = utils.pick(item, "title")
@@ -32,7 +31,7 @@ local function heading_text(item)
     return "L'Ecograph n°" .. number
 end
 
-return renames.shortcodes({
+return {
     ["ife-band-ecograph"] = function(args, kwargs, meta)
         local cfg = utils.block_config(meta, "ife-band-ecograph")
         if not cfg then
@@ -52,4 +51,4 @@ return renames.shortcodes({
             )
         )
     end
-})
+}

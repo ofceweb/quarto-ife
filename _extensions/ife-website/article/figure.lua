@@ -26,7 +26,6 @@ if not package.path:find(ife_modules, 1, true) then package.path = ife_modules .
 local utils = require("components.utils")
 local labels = require("components.labels")
 local boutons = require("components.buttons")
-local renames = require("components.renames")
 
 -- Numérotation propre à chaque type, comme celle de Quarto.
 local KINDS = {
@@ -90,7 +89,7 @@ return {
         -- Style IFE pour tout graphique ou tableau numéroté, même sans source ni données.
         float.classes:insert("ife-graph")
         local source = utils.to_str(float.attributes["source"])
-        local data = utils.to_str(renames.attr(float.attributes, "data"))
+        local data = utils.to_str(float.attributes.data)
         if source == "" and data == "" then return float end
         float.attributes["source"] = nil
         float.attributes["data"] = nil

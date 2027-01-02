@@ -1,4 +1,4 @@
-// Boîte repliable (résumé, encadré, note, ancien exergue) : montre les premières lignes,
+// Boîte repliable (résumé, encadré, note) : montre les premières lignes,
 // puis un bouton « Lire la suite ». Le texte replié reste dans la page et lisible par
 // les lecteurs d'écran : seul l'affichage est tronqué. Le bouton annonce son état
 // (aria-expanded, RGAA 7.1). Sans ce script, la boîte reste ouverte.
@@ -20,7 +20,7 @@
 
     // Par sa balise : avec section-divs, Pandoc donne aussi la classe à la section qui
     // englobe toute la boîte.
-    var title = box.querySelector(":is(h2, h3, h4, h5, h6, p).ife-box__title");
+    var title = box.querySelector(":is(h2, h3, h4, h5, h6).ife-box__title");
     var icon = document.createElement("i");
     icon.setAttribute("aria-hidden", "true");
     var label = document.createElement("span");

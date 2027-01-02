@@ -5,8 +5,6 @@
 
 local utils = {}
 
--- Anciens noms des shortcodes, arguments et clés, acceptés pendant une version.
-local renames = require("components.renames")
 local labels = require("components.labels")
 
 -- Dossier où Quarto copie les images de l'extension (ife/assets/img/) : la
@@ -181,13 +179,12 @@ function utils.load_items(block_data)
 end
 
 --- Lit la config d'un shortcode sous `extensions: ife-website: <key>:`
---- (l'ancien nom du shortcode y est encore lu, avec un avertissement).
 --- @param meta table Métadonnées Pandoc du document
 --- @param key string Nom du shortcode (`ife-band-special`, `ife-home-featured`, ...)
 --- @return table|nil `{ items, title, url, more_url, more_label,
 ---                     intro_title, intro_text, json, raw }`
 function utils.block_config(meta, key)
-    local data = renames.config(meta, key)
+    local data = meta["extensions.ife-website." .. key]
     if not data then return nil end
 
     local title, url, more_url, more_label = "", "", "", ""

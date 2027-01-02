@@ -9,15 +9,13 @@
 local ife_modules = quarto.utils.resolve_path("..") .. "/?.lua"
 if not package.path:find(ife_modules, 1, true) then package.path = ife_modules .. ";" .. package.path end
 
-local renames = require("components.renames")
 
 local has_band = false
 
 return {
     {
         Shortcode = function(sc)
-            local name = renames.SHORTCODES[sc.name] or sc.name
-            if name == "ife-article-band" then has_band = true end
+            if sc.name == "ife-article-band" then has_band = true end
         end
     },
     {

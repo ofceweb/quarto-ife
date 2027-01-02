@@ -5,10 +5,10 @@
 -- sur mobile, elle devient une barre fixée en bas de l'écran.
 --
 -- YAML (en-tête de la page), en plus des champs du bloc Partager :
---   draft: true                  # facultatif, hors de `article` ; brouillon : message
+--   draft: true                  # facultatif, hors d'`ife-article` ; brouillon : message
 --   version: "v0"                # au-dessus des boutons, Partage et Télécharger
 --                                # inactifs, pas de bloc Partager
---   article:
+--   ife-article:
 --     downloads:               # facultatif ; un seul format : lien direct
 --       - format: "PDF"
 --         file: "article.pdf"    # fichier à côté de la page ; son poids est calculé
@@ -24,9 +24,8 @@ local ife_modules = quarto.utils.resolve_path("..") .. "/?.lua"
 if not package.path:find(ife_modules, 1, true) then package.path = ife_modules .. ";" .. package.path end
 
 local components = require("components.components")
-local renames = require("components.renames")
 
-return renames.shortcodes({
+return {
     ["ife-article-actions"] = function(args, kwargs, meta)
         local item = components.article_item(meta)
         if not item then
@@ -39,4 +38,4 @@ return renames.shortcodes({
             components.draft_version(meta)
         ))
     end
-})
+}

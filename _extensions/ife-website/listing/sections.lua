@@ -30,17 +30,16 @@ if not package.path:find(ife_modules, 1, true) then package.path = ife_modules .
 
 local utils = require("components.utils")
 local components = require("components.components")
-local renames = require("components.renames")
 
-return renames.shortcodes({
+return {
     ["ife-listing-sections"] = function(args, kwargs, meta)
         local cfg = utils.block_config(meta, "ife-listing-sections")
         if not cfg or #cfg.items == 0 then
             return pandoc.Str("")
         end
         return pandoc.RawBlock("html", components.listing_groups(cfg.items, {
-            by = renames.value("group-by", renames.arg(kwargs, "group-by")) == "letter" and "letter" or "group",
-            paged = pandoc.utils.stringify(renames.arg(kwargs, "paginate") or "") == "true",
+            by = utils.to_str(kwargs["group-by"]) == "letter" and "letter" or "group",
+            paged = pandoc.utils.stringify(kwargs.paginate or "") == "true",
         }))
     end
-})
+}

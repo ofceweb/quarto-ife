@@ -20,11 +20,10 @@ if not package.path:find(ife_modules, 1, true) then package.path = ife_modules .
 
 local utils = require("components.utils")
 local components = require("components.components")
-local renames = require("components.renames")
 
-return renames.shortcodes({
+return {
     ["ife-band-person"] = function(args, kwargs, meta)
-        local item = renames.meta(meta, "ife-person")
+        local item = meta["ife-person"]
         if type(item) ~= "table" or utils.pick(item, "title") == "" then
             return pandoc.Str("")
         end
@@ -33,4 +32,4 @@ return renames.shortcodes({
             components.person_band(item, utils.band_heading_level(meta))
         )
     end
-})
+}

@@ -21,7 +21,6 @@ if not package.path:find(ife_modules, 1, true) then package.path = ife_modules .
 
 local utils = require("components.utils")
 local components = require("components.components")
-local renames = require("components.renames")
 
 local MAX_ITEMS = 3
 local EXPLORER_URL = "/publications/explorer.html"
@@ -34,10 +33,10 @@ local function has_author(item, name)
     return false
 end
 
-return renames.shortcodes({
+return {
     ["ife-person-publications"] = function(args, kwargs, meta)
         local cfg = utils.block_config(meta, "ife-person-publications")
-        local person = renames.meta(meta, "ife-person")
+        local person = meta["ife-person"]
         local name = type(person) == "table" and utils.pick(person, "title") or ""
         if not cfg or name == "" then return pandoc.Str("") end
         local items = {}
@@ -60,4 +59,4 @@ return renames.shortcodes({
             more_hint = name,
         }))
     end
-})
+}

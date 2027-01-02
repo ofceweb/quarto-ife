@@ -8,7 +8,6 @@ local labels = require("components.labels")
 local etiquettes = require("components.badges")
 local boutons = require("components.buttons")
 local icones = require("components.icons")
-local renames = require("components.renames")
 local project = require("components.project")
 
 local article = {}
@@ -221,18 +220,12 @@ end
 --- (`title`, `date`, `date-modified`, `author`, `keywords`, `jel`, `image`, `lang`),
 --- complétées par le bloc `ife-article` (`type`, `source`, `region`, `collection`,
 --- `reading-time`, `citation`, `bibtex`, `downloads`, `annexes`). Sans bloc, l'article
---- est lu dans les seules clés de Quarto. Une page écrite avec l'ancien bloc `article`
---- est lue telle quelle, avec un avertissement.
+--- est lu dans les seules clés de Quarto.
 --- @param meta table Métadonnées du document
 --- @return table Champs de l'article
 function article.article_item(meta)
-    local block = renames.meta(meta, "ife-article")
-    if type(block) ~= "table" then
-        block = {}
-    elseif meta["ife-article"] == nil then
-        -- Ancien bloc `article` : il porte lui-même titre, auteurs et dates.
-        return block
-    end
+    local block = meta["ife-article"]
+    if type(block) ~= "table" then block = {} end
     return {
         title = meta.title,
         date = meta.date,
@@ -489,20 +482,19 @@ function article.toc_html(entries)
 end
 
 
--- ------ Boîte : résumé, ancien exergue --------------------------------------
+-- ------ Boîte du résumé -----------------------------------------------------
 
 --- Boîte grise bordée, coin coupé (style `ife/sass/composants/article/_box.scss`).
 --- Même structure que les encadrés et les notes que construit le filtre du format
 --- (`ife/callouts.lua`), qui donne aussi un identifiant au corps de chaque boîte et
 --- ajoute le script de repli `box.js` à la page.
---- @param kind string|nil Variante (`abstract`), ou nil pour l'ancien `.exergue`
+--- @param kind string Variante (`abstract`)
 --- @param title any Titre : bloc `Header` ou `RawBlock`, ou nil sans titre
 --- @param content any Blocs du texte
 --- @param collapsible boolean Repliée au-delà de deux lignes, avec « Lire la suite »
 --- @return pandoc.Div
 function article.box(kind, title, content, collapsible)
-    local classes = { "ife-box" }
-    if kind then table.insert(classes, "ife-box--" .. kind) end
+    local classes = { "ife-box", "ife-box--" .. kind }
     if collapsible then table.insert(classes, "ife-box--collapsible") end
     local box = {}
     if title then table.insert(box, title) end

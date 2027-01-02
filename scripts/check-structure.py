@@ -7,10 +7,9 @@ Toutes les pages : un seul h1, aucun identifiant en double ni avec un chemin, au
 lien de sommaire vers une section sans nom. Pages de tests/site-sans-www/defauts/ : textes gardés
 tels qu'écrits, initiales accentuées rangées avec leur lettre de base, fiches
 incomplètes dans la dernière section « Autres », avec un avertissement au rendu.
-Noms des composants : anciens noms acceptés avec un avertissement, même
-rendu qu'avec les nouveaux, et même table dans renames.lua et le README.
+Noms des composants : tous rendus, et les mêmes shortcodes dans l'extension et le README.
 Boîtes : résumé lu dans `abstract`, encadrés et notes de Quarto numérotés,
-titres de section hors du sommaire, repli, ancien `.exergue` avec un avertissement.
+titres de section hors du sommaire, repli.
 Liens des composants : même onglet vers ife.eco, nouvel onglet annoncé vers un autre site.
 Article avec un PDF : même source Typst avec et sans la structure de page, contenu de marge
 dans le texte, intertitres sous le titre de l'article, bibliographie dans l'article.
@@ -53,23 +52,6 @@ for page in sorted(site.rglob("*.html")):
 
 
 # --- Textes -------------------------------------------------------------------
-def strip_div(text, cls):
-    """Texte sans les blocs `<div class="cls…">`, sous-blocs compris."""
-    out, pos = [], 0
-    while True:
-        m = re.compile(rf'<div(?: id="[^"]*")? class="{cls}').search(text, pos)
-        if not m:
-            return "".join(out) + text[pos:]
-        start = m.start()
-        out.append(text[pos:start])
-        depth, pos = 0, len(text)
-        for m in re.finditer(r"<(/?)(?:div|section)[\s>]", text[start:]):
-            depth += -1 if m.group(1) else 1
-            if depth == 0:
-                pos = start + m.end()
-                break
-
-
 def expect(name, *parts):
     text = html(name)
     for part in parts:
@@ -143,88 +125,31 @@ if "ife-listing__section" not in cols["ife-listing__results"]:
 
 
 # --- Noms des composants ------------------------------------------------------
+# Section « Noms des composants » du README : les shortcodes que l'extension déclare.
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-LUA = (ROOT / "_extensions/ife-website/components/renames.lua").read_text(encoding="utf-8")
-PAIR = r'(?:\["([^"]+)"\]|([\w-]+)) = "([^"]+)"'
-
-
-def lua_table(name):
-    """Table `renames.<name>` de renames.lua : [(clé, valeur ou sous-table)]."""
-    body = re.search(r"^renames\." + name + r" = \{\n(.*?)^\}", LUA, re.S | re.M).group(1)
-    items = []
-    for m in re.finditer(r'^    (?:\["([^"]+)"\]|([\w-]+)) = (\{.*?\}|"[^"]*"),?$', body, re.S | re.M):
-        key, value = m.group(1) or m.group(2), m.group(3)
-        if value.startswith("{"):
-            value = {(a or b): c for a, b, c in re.findall(PAIR, value)}
-        else:
-            value = value.strip('"')
-        items.append((key, value))
-    return items
-
-
-lua_pairs = set()
-for name in ("SHORTCODES", "ARGS", "KEYS", "ATTRS"):
-    lua_pairs |= set(lua_table(name))
-lua_pairs |= {("." + old, "." + new) for old, new in lua_table("CLASSES")}
-for _, sub in lua_table("SUBKEYS"):
-    lua_pairs |= set(sub.items())
-for arg, sub in lua_table("VALUES"):
-    lua_pairs |= {(f'{arg}="{old}"', f'{arg}="{new}"') for old, new in sub.items()}
-
-# Section « Noms des composants » du README : dernier mot de chaque cellule.
+declared = {name for path in (ROOT / "_extensions/ife-website").rglob("*.lua")
+            for name in re.findall(r'^    \["(ife-[\w-]+)"\] = function', path.read_text(encoding="utf-8"), re.M)}
 readme = (ROOT / "README.md").read_text(encoding="utf-8")
 names = readme.split("## Noms des composants", 1)[1].split("\n## ", 1)[0]
-readme_pairs = set()
-for old, new in re.findall(r"^\| `([^`]+)`[^|]* \| `([^`]+)` \|$", names, re.M):
-    # `soussite: titre` et `.exergue titre` donnent `titre`.
-    readme_pairs.add((old.split(" ")[-1], new.split(" ")[-1]))
-for pair in sorted(lua_pairs - readme_pairs):
-    errors.append(f"README : {pair[0]} → {pair[1]} manque dans « Noms des composants »")
-for pair in sorted(readme_pairs - lua_pairs):
-    errors.append(f"renames.lua : {pair[0]} → {pair[1]} du README n'y est pas")
+table = names.split("| Famille | Shortcodes |", 1)[1].split("\n\n", 1)[0]
+listed = set(re.findall(r"`(ife-[\w-]+)`", table))
+for name in sorted(declared - listed):
+    errors.append(f"README : {name} manque dans « Noms des composants »")
+for name in sorted(listed - declared):
+    errors.append(f"README : {name} n'est pas un shortcode de l'extension")
 
-# Chaque ancien nom donne un avertissement sur la page qui les écrit tous, et sur
-# elle seule.
-OLD_PAGES = {"defauts/anciens-noms.qmd", "defauts/ancien-article.qmd"}
-warned = set(re.findall(r"(\S+) : « ([^»]+) » est un ancien nom, utilisez « ([^»]+) »", log))
-for page, old, new in sorted(warned):
-    if page not in OLD_PAGES:
-        errors.append(f"rendu : {page} écrit l'ancien nom « {old} »")
-pairs_warned = {(old.split(": ")[-1], new.split(": ")[-1]) for page, old, new in warned}
-for old, new in sorted(lua_pairs):
-    if (old, new) not in pairs_warned:
-        errors.append(f"{sorted(OLD_PAGES)} : pas d'avertissement pour « {old} » → « {new} »")
-
-# Même rendu avec les anciens et les nouveaux noms ; une clé écrite des deux façons
-# garde la nouvelle.
-def body(name):
-    text = html(name)
-    return re.sub(r"<title>.*?</title>", "", text.split("<body", 1)[1], flags=re.S)
-
-
-# L'adresse de la page, partagée par le bloc Partager, diffère seule.
-# L'ancien `.exergue` et l'encadré qui le remplace ont chacun leur boîte, vérifiée plus
-# bas : la comparaison les retire.
-if (strip_div(body("defauts/anciens-noms.html"), "ife-box").replace("anciens-noms", "nouveaux-noms")
-        != strip_div(body("defauts/nouveaux-noms.html"), "ife-box")):
-    errors.append("defauts/anciens-noms.html et nouveaux-noms.html diffèrent")
-expect("defauts/nouveaux-noms.html", "Prévisions", "Chapeau de la rubrique", "1,2 %",
+expect("defauts/composants.html", "Prévisions", "Chapeau de la rubrique", "1,2 %",
        "Rubrique avant", "Toutes les publications", "Titre de l", "Prénom Nom",
        "Source : test.", "ife-free-text", "ife-person-body", "ife-about-body")
-if "Ancienne personne" in html("defauts/anciens-noms.html"):
-    errors.append("defauts/anciens-noms.html : l'ancienne clé l'emporte sur la nouvelle")
-
-# Article écrit avec les clés standard de Quarto : même contenu qu'avec l'ancien bloc
-# `article`, auteurs en liste ou en texte, et un seul h1 (vérifié pour toutes les pages).
-def main_block(name):
-    return re.search(r"<main.*?</main>", html(name), re.S).group(0)
 
 
-# L'adresse de la page, partagée par le bloc Partager, diffère seule.
-if (main_block("defauts/ancien-article.html").replace("ancien-article", "nouvel-article")
-        != main_block("defauts/nouvel-article.html")):
-    errors.append("defauts/ancien-article.html et nouvel-article.html diffèrent")
-expect("defauts/nouvel-article.html", "Article de test", "Prénom Nom", "Autre Nom",
+def body(name):
+    return html(name).split("<body", 1)[1]
+
+
+# Article écrit avec les clés standard de Quarto, auteurs en liste ou en texte, et un seul
+# h1 (vérifié pour toutes les pages).
+expect("defauts/article.html", "Article de test", "Prénom Nom", "Autre Nom",
        "F13, F14", "Lettre n°27", "Working paper")
 expect("sous/article.html", "ife-band-article", "Prénom Nom", "Autre Nom")
 # Sans bloc `ife-article` : l'article est lu dans les seules clés de Quarto.
@@ -344,18 +269,9 @@ chunk = re.search(r"\] defauts/boites-sans-resume\.qmd(.*?)(?:\[\s*\d+/\d+\]|\Z)
 if chunk and re.search(r"WARNING|\(W\)", chunk.group(1)):
     errors.append("rendu : avertissement pour defauts/boites-sans-resume.qmd")
 
-# Ancien `.exergue` : la boîte d'aujourd'hui, titre en <p>, et un avertissement qui
-# propose le résumé ou l'encadré.
-page = "defauts/anciens-noms.html"
-found = boxes(page)
-if len(found) != 1 or "ife-box--collapsible" not in found[0][0] or title(found[0][1]) != ("p", "Encadré 1"):
-    errors.append(f"{page} : ancien .exergue mal rendu : {[b[0] for b in found]}")
-if not re.search(r"defauts/anciens-noms\.qmd : « \.exergue » est un ancien nom, utilisez "
-                 r"« \{\{< ife-article-abstract >\}\} » .*« \.callout-tip »", log):
-    errors.append("rendu : pas d'avertissement pour .exergue qui propose le résumé et l'encadré")
-found = boxes("defauts/nouveaux-noms.html")
+found = boxes("defauts/composants.html")
 if len(found) != 1 or "ife-box--tip" not in found[0][0]:
-    errors.append("defauts/nouveaux-noms.html : encadré absent")
+    errors.append("defauts/composants.html : encadré absent")
 
 
 # --- Liens des composants : même onglet ou nouvel onglet ----------------------
@@ -528,4 +444,4 @@ if errors:
         print("  " + line, file=sys.stderr)
     sys.exit(1)
 print("Structure : un h1 par page, identifiants uniques, sections et textes attendus, "
-      "anciens et nouveaux noms des composants, boîtes, liens des composants, article avec un PDF, statistiques, pages anglaises.")
+      "noms des composants, boîtes, liens des composants, article avec un PDF, statistiques, pages anglaises.")

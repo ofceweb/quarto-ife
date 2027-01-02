@@ -4,9 +4,9 @@
 --
 -- Shortcode (corps de la page) :
 --   {{< ife-band-explorer image="/www/ecograph_image.png" >}}
--- `image` (facultatif) : image de fond, décorative. `titre` (facultatif) : titre par
+-- `image` (facultatif) : image de fond, décorative. `title` (facultatif) : titre par
 -- défaut, « Explorer » sinon.
--- `fixe="true"` (facultatif) : le titre reste celui de la page quand on filtre, sans
+-- `fixed="true"` (facultatif) : le titre reste celui de la page quand on filtre, sans
 -- badges des filtres actifs (Gouvernance, Chercheurs).
 
 -- Modules partagés chargés sous un nom unique (`components.<module>`) : un seul
@@ -16,15 +16,14 @@ if not package.path:find(ife_modules, 1, true) then package.path = ife_modules .
 
 local utils = require("components.utils")
 local components = require("components.components")
-local renames = require("components.renames")
 
-return renames.shortcodes({
+return {
     ["ife-band-explorer"] = function(args, kwargs, meta)
         return pandoc.RawBlock("html", components.explorer_band(
             pandoc.utils.stringify(kwargs["image"] or ""),
-            pandoc.utils.stringify(renames.arg(kwargs, "title") or ""),
-            pandoc.utils.stringify(renames.arg(kwargs, "fixed") or "") == "true",
+            pandoc.utils.stringify(kwargs.title or ""),
+            pandoc.utils.stringify(kwargs.fixed or "") == "true",
             utils.band_heading_level(meta)
         ))
     end
-})
+}

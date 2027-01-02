@@ -23,16 +23,15 @@ if not package.path:find(ife_modules, 1, true) then package.path = ife_modules .
 
 local utils = require("components.utils")
 local components = require("components.components")
-local renames = require("components.renames")
 
-return renames.shortcodes({
+return {
     ["ife-subsite-menu"] = function(args, kwargs, meta)
-        local items = components.menu_items(renames.meta(meta, "ife-subsite-menu"))
+        local items = components.menu_items(meta["ife-subsite-menu"])
         if #items == 0 then return pandoc.Str("") end
-        local subsite = renames.meta(meta, "ife-subsite")
+        local subsite = meta["ife-subsite"]
         local title = type(subsite) == "table" and utils.to_str(subsite.title) or ""
         local html = components.subsite_menu({ title = title, items = items })
         if html == "" then return pandoc.Str("") end
         return pandoc.RawBlock("html", html)
     end
-})
+}
