@@ -24,10 +24,10 @@
      du site n'existe pas : il revient avec lui, avec le filtre header/search.lua
      d'ife-website. -->
       <div class="ife-brand-btns">
-        <a class="ife-brand-btn ife-brand-btn--ofce" href="https://www.ofce.fr/" target="_blank" rel="noopener noreferrer">
+        <a class="ife-brand-btn ife-brand-btn--ofce" href="/ofce/">
 <!--          <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> -->
           <span class="ife-brand-btn__logo" aria-hidden="true"></span>
-          <span class="visually-hidden">Site de l’OFCE (nouvelle fenêtre)</span>
+          <span class="visually-hidden">Site de l’OFCE</span>
         </a>
         <a class="ife-brand-btn ife-brand-btn--cepii" href="https://www.cepii.fr/" target="_blank" rel="noopener noreferrer">
 <!--          <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> -->
@@ -174,10 +174,10 @@ et adresse</a></li>
     </a>
     <div class="ife-footer__end">
       <div class="ife-brand-btns">
-        <a class="ife-brand-btn ife-brand-btn--ofce" href="https://www.ofce.fr/" target="_blank" rel="noopener noreferrer">
+        <a class="ife-brand-btn ife-brand-btn--ofce" href="/ofce/">
 <!--          <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> -->
           <span class="ife-brand-btn__logo" aria-hidden="true"></span>
-          <span class="visually-hidden">Site de l’OFCE (nouvelle fenêtre)</span>
+          <span class="visually-hidden">Site de l’OFCE</span>
         </a>
         <a class="ife-brand-btn ife-brand-btn--cepii" href="https://www.cepii.fr/" target="_blank" rel="noopener noreferrer">
 <!--          <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> -->

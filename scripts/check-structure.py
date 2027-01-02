@@ -384,6 +384,20 @@ for href in ("https://www.ofce.fr/", "https://www.cepii.fr/", "https://ife.econo
     expect_links("index.html", href, True)
 expect_links("ofce.html", "https://ife.eco/", False)
 
+# Boutons de marque de l'en-tête et du pied de page : la page de l'OFCE est sur
+# ife.eco et reste dans l'onglet, le site du CEPII est un autre site.
+for name, ofce in (("index.html", r"(?:\./|/)?ofce/"),
+                   ("defauts/anglais-liste.html", r"https://ife\.eco/ofce/")):
+    for part in ("header", "footer"):
+        chrome = re.search(rf'<{part} class="ife-chrome.*?</{part}>', html(name), re.S)
+        for brand, href, new_tab in (("ofce", ofce, False), ("cepii", r"https://www\.cepii\.fr/", True)):
+            button = chrome and re.search(rf'<a class="[^"]*ife-brand-btn--{brand}"([^>]*)>(.*?)</a>', chrome[0], re.S)
+            if not button or not re.search(rf'href="{href}"', button[1]):
+                errors.append(f"{name} : bouton {brand} du {part} absent ou vers une autre adresse")
+            elif ("target=" in button[1]) != new_tab or ("(nouvelle fenêtre)" in button[2]) != new_tab:
+                where = "un nouvel onglet" if new_tab else "le même onglet"
+                errors.append(f"{name} : le bouton {brand} du {part} ne s'ouvre pas dans {where}")
+
 
 # --- Article avec un PDF --------------------------------------------------------
 # La structure de page n'atteint pas le PDF : le source Typst est celui du texte seul.
